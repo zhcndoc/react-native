@@ -181,7 +181,7 @@ export default App;
 </TabItem>
 </Tabs>
 
-> 默认情况下，iOS 9.0 或更高版本强制实施 App Transport Security (ATS)。ATS 要求任何 HTTP 连接使用 HTTPS。如果你需要从明文 URL（以 `http` 开头的 URL）获取内容，你将首先需要 [添加 ATS 例外](integration-with-existing-apps.md#test-your-integration)。如果你提前知道需要访问哪些域，仅为这些域添加例外会更安全；如果域直到运行时才知道，你可以 [完全禁用 ATS](publishing-to-app-store.md#1-enable-app-transport-security)。但请注意，从 2017 年 1 月起，[Apple 的 App Store 审核将要求提供禁用 ATS 的合理理由](https://forums.developer.apple.com/thread/48979)。请参阅 [Apple 的文档](https://developer.apple.com/library/ios/documentation/General/Reference/InfoPlistKeyReference/Articles/CocoaKeys.html#//apple_ref/doc/uid/TP40009251-SW33) 以获取更多信息。
+> 默认情况下，iOS 强制执行应用传输安全（ATS）策略，要求所有 HTTP 连接使用 HTTPS。如果需要从明文 URL（以 `http` 开头）获取数据，必须在 `Info.plist` 文件中通过 [`NSAppTransportSecurity`](https://developer.apple.com/documentation/bundleresources/information_property_list/nsapptransportsecurity) 配置 ATS 例外。建议仅使用 `NSExceptionDomains` 为特定域名添加例外，避免全局禁用 ATS（`NSAllowsArbitraryLoads`），因为 Apple 的 App Store 审核要求说明禁用 ATS 的理由。详情请参阅 Apple 的[防止不安全的网络连接](https://developer.apple.com/documentation/security/preventing_insecure_network_connections)文档。
 
 > 在 Android 上，从 API Level 28 开始，明文流量默认也被阻止。此行为可以通过在应用清单文件中设置 [`android:usesCleartextTraffic`](https://developer.android.com/guide/topics/manifest/application-element#usesCleartextTraffic) 来覆盖。
 
@@ -244,8 +244,8 @@ ws.onclose = e => {
 - `redirect:manual`
 - `credentials:omit`
 
-* 在 Android 上具有相同名称的头部将导致仅存在最后一个头部。临时解决方案可在此处找到：https://github.com/facebook/react-native/issues/18837#issuecomment-398779994。
-* 基于 Cookie 的身份验证目前不稳定。你可以查看此处提出的一些问题：https://github.com/facebook/react-native/issues/23185
+* 在 Android 上具有相同名称的头部将导致仅存在最后一个头部。临时解决方案可在此处找到：https://github.com/react/react-native/issues/18837#issuecomment-398779994。
+* 基于 Cookie 的身份验证目前不稳定。你可以查看此处提出的一些问题：https://github.com/react/react-native/issues/23185
 * 至少在 iOS 上，当通过 `302` 重定向时，如果存在 `Set-Cookie` 头部，Cookie 将无法正确设置。由于无法手动处理重定向，如果重定向是由于会话过期导致的，这可能会导致发生无限请求的情况。
 
 ## 在 iOS 上配置 NSURLSession

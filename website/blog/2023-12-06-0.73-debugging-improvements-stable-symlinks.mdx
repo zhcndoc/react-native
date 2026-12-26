@@ -137,10 +137,10 @@ React Native 0.73 是最后一个支持 Android 5.0（API 级别 21）的版本�
 
 远程 JavaScript 调试是将外部网页浏览器（Chrome）连接至应用，并在网页（即 `http://localhost:8081/debugger-ui`）内运行 JavaScript 代码的传统调试模式。该模式可能导致调试时应用行为不一致，与新架构下的原生模块不兼容。
 
-在 0.73 中，远程 JavaScript 调试被[弃用](https://github.com/react-native-community/discussions-and-proposals/discussions/734)，并从开发菜单中移除。启用远程调试器现在必须通过 `NativeDevSettings` API 手动完成，具体请参阅[其他调试方法文档](/docs/next/other-debugging-methods#remote-js-debugging)。
+在 0.73 中，远程 JavaScript 调试被[弃用](https://github.com/react-native-community/discussions-and-proposals/discussions/734)，并从开发菜单中移除。启用远程调试器现在必须通过 `NativeDevSettings` API 手动完成，具体请参阅[其他调试方法文档](https://reactnative.dev/docs/0.78/other-debugging-methods#remote-javascript-debugging-deprecated)。
 
 :::info
-远程 JavaScript 调试曾是使用 JavaScriptCore (JSC) 的应用的默认调试方式。我们推荐 iOS 应用使用[Safari 开发者工具（直接 JSC 调试）](/docs/next/other-debugging-methods#safari-developer-tools-direct-jsc-debugging)。
+远程 JavaScript 调试曾是使用 JavaScriptCore (JSC) 的应用的默认调试方式。我们推荐 iOS 应用使用[Safari 开发者工具（直接 JSC 调试）](/docs/next/other-debugging-features#safari-developer-tools-direct-jsc-debugging)。
 
 我们推荐使用 [Hermes](/docs/hermes) 以获得跨平台一致的调试体验。
 :::
@@ -164,15 +164,15 @@ React Native 0.73 是最后一个支持 Android 5.0（API 级别 21）的版本�
 
 ### 其他重大变更
 
-以下是 0.73 中一些关键的破坏性变更。完整列表请查看[完整变更日志](https://github.com/facebook/react-native/blob/main/CHANGELOG.md)。
+以下是 0.73 中一些关键的破坏性变更。完整列表请查看[完整变更日志](https://github.com/react/react-native/blob/main/CHANGELOG.md)。
 
-- Node.js 最低版本提升至 18.x （[#37709](https://github.com/facebook/react-native/pull/37709)）（参见[Node.js 16 终止支持](https://nodejs.org/en/blog/announcements/nodejs16-eol)）。
-- 模板升级至 TypeScript 5.0（[#36862](https://github.com/facebook/react-native/pull/36862)）。
+- Node.js 最低版本提升至 18.x （[#37709](https://github.com/react/react-native/pull/37709)）（参见[Node.js 16 终止支持](https://nodejs.org/en/blog/announcements/nodejs16-eol)）。
+- 模板升级至 TypeScript 5.0（[#36862](https://github.com/react/react-native/pull/36862)）。
   - React Native 类型仍兼容 TypeScript 4.8。
 - **Android**：构建安卓应用需使用 Java 17（见上文[#Java 17 和 Android Gradle 插件升级](#java-17-and-android-gradle-plugin-upgrade)）。
-- **Android**：Fresco 依赖升级至 3.0（[#38275](https://github.com/facebook/react-native/pull/38275)）。
-- **iOS**：最低 iOS 版本提升至 13.4（[#36795](https://github.com/facebook/react-native/pull/36795)）。
-- **iOS**：通过 Xcode 构建时不再自动启动 Metro（[#38242](https://github.com/facebook/react-native/pull/38242)）。
+- **Android**：Fresco 依赖升级至 3.0（[#38275](https://github.com/react/react-native/pull/38275)）。
+- **iOS**：最低 iOS 版本提升至 13.4（[#36795](https://github.com/react/react-native/pull/36795)）。
+- **iOS**：通过 Xcode 构建时不再自动启动 Metro（[#38242](https://github.com/react/react-native/pull/38242)）。
 
 针对库开发者：
 
@@ -198,7 +198,7 @@ React Native 0.73 是最后一个支持 Android 5.0（API 级别 21）的版本�
 
 ## 致谢
 
-React Native 0.73 包含了 68 名贡献者的超过 [2259 次提交](https://github.com/facebook/react-native/compare/v0.72.7...v0.73.0)。感谢大家的辛勤付出！
+React Native 0.73 包含了 68 名贡献者的超过 [2259 次提交](https://github.com/react/react-native/compare/v0.72.7...v0.73.0)。感谢大家的辛勤付出！
 
 ## 升级至 0.73
 

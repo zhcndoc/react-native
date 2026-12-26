@@ -606,6 +606,16 @@ React Native 仍然有样式继承的概念，但仅限于文本子树。在这�
 
 ---
 
+### `onStartShouldSetResponder`
+
+如果 `Text` 元素希望在触摸开始时成为响应者，则返回 `true`。
+
+| 类型   |
+| --------------------------------------------------------- |
+| `md ({nativeEvent: [PressEvent](pressevent)}) => boolean` |
+
+---
+
 ### `onStartShouldSetResponderCapture`
 
 如果父 `View` 想要防止子 `View` 在触摸开始时成为响应者，它应该具有此处理程序并返回 `true`。

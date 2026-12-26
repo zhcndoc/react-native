@@ -144,7 +144,7 @@ Android 和 iOS 的方法略有不同，因此 React Native 的实现可能因�
 - **image** 当元素应被视为图像时使用。可以与按钮或链接组合。
 - **imagebutton** 当元素应被视为按钮且也是图像时使用。
 - **keyboardkey** 当元素充当键盘键时使用。
-- **link** 当元素应被视为链接时使用。
+- **link** 表示应将元素视为链接，具体用于在浏览器中打开外部 URL 或网页的交互元素。对于应用内的页面导航或操作，请改用 `button`。
 - **menu** 当组件是选项菜单时使用。
 - **menubar** 当组件是多个菜单的容器时使用。
 - **menuitem** 用于代表菜单中的一项。
@@ -383,7 +383,7 @@ Android 和 iOS 的方法略有不同，因此 React Native 的实现可能因�
 - **grid** 与 ScrollView、VirtualizedList、FlatList 或 SectionList 一起使用以代表网格。将进出网格的公告添加到 Android 的 GridView。
 - **heading** 当元素充当内容部分的标题时使用（例如导航栏的标题）。
 - **img** 当元素应被视为图像时使用。例如，可以与按钮或链接组合。
-- **link** 当元素应被视为链接时使用。
+- **link** 表示应将元素视为链接，具体用于在浏览器中打开外部 URL 或网页的交互元素。对于应用内的页面导航或操作，请改用 `button`。
 - **list** 用于标识项目列表。
 - **listitem** 用于标识列表中的一项。
 - **menu** 当组件是选项菜单时使用。

@@ -104,6 +104,8 @@ export default App;
 
 ---
 
+<a id="requiredrenderitem"></a>
+
 ### <div className="label required basic">必需</div>**`renderItem`**
 
 每个分区中每个项的默认渲染器。可以在每个分区的基础上覆盖。应返回一个 React 元素。
@@ -362,6 +364,6 @@ scrollToLocation(params: SectionListScrollParams);
 | --------------------------------------------------------- | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | data <div className="label basic required">必需</div> | array              | 用于渲染此部分中项的数据。对象数组，很像 [`FlatList` 的 data 属性](flatlist#required-data)。                                         |
 | key                                                       | string             | 可选的键，用于跟踪部分重新排序。如果您不打算重新排序部分，默认将使用数组索引。                              |
-| renderItem                                                | function           | 可选为此部分定义任意项渲染器，覆盖列表的默认 [`renderItem`](sectionlist#renderitem)。                          |
+| renderItem                                                | function           | 可选为此部分定义任意项渲染器，覆盖列表的默认 [`renderItem`](sectionlist#requiredrenderitem)。                          |
 | ItemSeparatorComponent                                    | component, element | 可选为此部分定义任意项分隔符，覆盖列表的默认 [`ItemSeparatorComponent`](sectionlist#itemseparatorcomponent)。 |
 | keyExtractor                                              | function           | 可选为此部分定义任意键提取器，覆盖列表的默认 [`keyExtractor`](sectionlist#keyextractor)。                                   |

@@ -251,7 +251,7 @@ Config 是一个对象，可能具有以下选项。
 
 请注意，你只能定义 bounciness/speed、tension/friction 或 stiffness/damping/mass 中的一组，而不能定义多组：
 
-friction/tension 或 bounciness/speed 选项匹配 [`Facebook Pop`](https://github.com/facebook/pop)、[Rebound](https://github.com/facebookarchive/rebound) 和 [Origami](https://origami.design/) 中的弹簧模型。
+friction/tension 或 bounciness/speed 选项匹配 [`Facebook Pop`](https://github.com/facebookarchive/pop)、[Rebound](https://github.com/facebookarchive/rebound) 和 [Origami](https://origami.design/) 中的弹簧模型。
 
 - `friction`：控制“弹性”/过冲。默认 7。
 - `tension`：控制速度。默认 40。
@@ -538,3 +538,21 @@ Makes any React component animatable. Used to create `Animated.View` and similar
 ### `attachNativeEvent`
 
 An imperative API for attaching animated values to events on a view. When possible, `Animated.event` with `useNativeDriver: true` is preferred.
+
+---
+
+## Hooks
+
+此 Hook 只创建一次动画值，并在每次渲染时返回同一个实例，因此你无需使用 `useRef` 或 `useMemo`。
+
+### `useAnimatedValue()`
+
+```tsx
+useAnimatedValue(initialValue: number, config?: AnimatedConfig): Animated.Value;
+```
+
+返回一个使用 `initialValue` 初始化的 [`Animated.Value`](animatedvalue)。
+
+```tsx
+const opacity = useAnimatedValue(0);
+```

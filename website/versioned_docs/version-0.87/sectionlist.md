@@ -362,6 +362,6 @@ scrollToLocation(params: SectionListScrollParams);
 | --------------------------------------------------------- | ---------- | ----------------------------------------------------------------------------------------------------------------- |
 | data <div className="label basic required">Required</div> | 数组       | 用于渲染此分区中项目的数据。由对象组成的数组，类似于 [`FlatList` 的 data 属性](flatlist#required-data)。          |
 | key                                                       | 字符串     | 用于跟踪分区重新排序的可选 key。如果不计划对分区重新排序，则默认使用数组索引                                      |
-| renderItem                                                | 函数       | 可选地为此分区定义任意项目渲染器，以覆盖列表默认的 [`renderItem`](sectionlist#renderitem)                         |
+| renderItem                                                | 函数       | 可选地为此分区定义任意项目渲染器，以覆盖列表默认的 [`renderItem`](sectionlist#requiredrenderitem)                         |
 | ItemSeparatorComponent                                    | 组件、元素 | 可选地为此分区定义任意项目分隔线，以覆盖列表默认的 [`ItemSeparatorComponent`](sectionlist#itemseparatorcomponent) |
 | keyExtractor                                              | 函数       | 可选地为此分区定义任意 key 提取器，以覆盖默认的 [`keyExtractor`](sectionlist#keyextractor)                        |

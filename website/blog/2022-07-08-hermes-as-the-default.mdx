@@ -75,11 +75,11 @@ Hermes 为 Meta 内部的 React Native 带来了巨大价值，我们相信开�
 
 ## React Native 与 Hermes 集成
 
-我们解决了一个长期存在的问题 —— 这个问题导致兼容性困难，并且在发布新版本 React Native 时反复出现：React Native 之前依赖通过 CocoaPods 和 npm 分发的 Hermes 预构建二进制文件，可能引发 API 或 [ABI 不兼容](https://github.com/react-native-community/discussions-and-proposals/issues/257)。为了解决此问题，React Native 0.69 起，Hermes 作为每个 React Native 版本的一部分一同构建。这样确保了和 React Native 各版本的完全兼容，也实现了更紧密的集成。这将加快功能迭代和修复速度，使我们更加自信地实施 Hermes 的重大变更。关于这种新集成的详细信息，请见[这里](https://github.com/facebook/react-native-website/pull/3159/files)。
+我们解决了一个长期存在的问题 —— 这个问题导致兼容性困难，并且在发布新版本 React Native 时反复出现：React Native 之前依赖通过 CocoaPods 和 npm 分发的 Hermes 预构建二进制文件，可能引发 API 或 [ABI 不兼容](https://github.com/react-native-community/discussions-and-proposals/issues/257)。为了解决此问题，React Native 0.69 起，Hermes 作为每个 React Native 版本的一部分一同构建。这样确保了和 React Native 各版本的完全兼容，也实现了更紧密的集成。这将加快功能迭代和修复速度，使我们更加自信地实施 Hermes 的重大变更。关于这种新集成的详细信息，请见[这里](https://github.com/react/react-native-website/pull/3159/files)。
 
 ## iOS Intl 支持
 
-我们完成了 iOS 端对 [`Intl`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl) 的实现，Intl 是 ECMAScript 国际化 API，提供丰富的语言相关功能。这是一个长期存在的[缺口](https://github.com/facebook/hermes/issues/23)，阻碍一些开发者使用 Hermes。Android 版本则是与微软合作，于 React Native 0.65 中推出的。随着 React Native 0.70 发布，开发者将在两个平台上均享有本地支持。
+我们完成了 iOS 端对 [`Intl`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl) 的实现，Intl 是 ECMAScript 国际化 API，提供丰富的语言相关功能。这是一个长期存在的[缺口](https://github.com/meta/hermes/issues/23)，阻碍一些开发者使用 Hermes。Android 版本则是与微软合作，于 React Native 0.65 中推出的。随着 React Native 0.70 发布，开发者将在两个平台上均享有本地支持。
 
 通常 `Intl` 的实现需要引入庞大的查找表或数据，如 [Unicode CLDR](https://cldr.unicode.org/index)。但这可能会导致体积增长多达 6MB。为了避免 Hermes 二进制膨胀，我们采用了调用 iOS 自身暴露的 API 实现 `Intl`，利用了 iOS 已自带的地区和国际化数据。
 
@@ -89,8 +89,8 @@ Hermes 为 Meta 内部的 React Native 带来了巨大价值，我们相信开�
 
 - 让开发者能直接从 Chrome 开发者工具 UI 运行采样分析器。
 - 支持 [`BigInt`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/BigInt)，这是一项社区长期请求的特性，因其无法通过 Polyfill 实现，影响部分开发者使用 Hermes。
-- 支持 [`WeakRef`](https://github.com/facebook/hermes/issues/658)，为开发者开放新的内存管理控制权。
+- 支持 [`WeakRef`](https://github.com/meta/hermes/issues/658)，为开发者开放新的内存管理控制权。
 
 ## 总结
 
-Hermes 成为默认引擎标志着一段长期旅程的开始。我们正致力于新的功能开发，助力社区在未来多年编写高效应用。我们也鼓励开发者在我们的[GitHub 仓库](https://github.com/facebook/react-native)上反馈任何错误、提出问题、分享建议或想法！我们已创建了一个 `hermes` 标签，方便针对 Hermes 相关内容的讨论。
+Hermes 成为默认引擎标志着一段长期旅程的开始。我们正致力于新的功能开发，助力社区在未来多年编写高效应用。我们也鼓励开发者在我们的[GitHub 仓库](https://github.com/react/react-native)上反馈任何错误、提出问题、分享建议或想法！我们已创建了一个 `hermes` 标签，方便针对 Hermes 相关内容的讨论。

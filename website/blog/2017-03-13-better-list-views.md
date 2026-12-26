@@ -55,7 +55,7 @@ tags: [engineering]
 
 - 滚动加载（`onEndReached`）。
 - 下拉刷新（`onRefresh` / `refreshing`）。
-- [可配置的](https://github.com/facebook/react-native/blob/master/Libraries/CustomComponents/Lists/ViewabilityHelper.js) 可视回调（VPV）（`onViewableItemsChanged` / `viewabilityConfig`）。
+- [可配置的](https://github.com/react/react-native/blob/master/Libraries/CustomComponents/Lists/ViewabilityHelper.js) 可视回调（VPV）（`onViewableItemsChanged` / `viewabilityConfig`）。
 - 横向模式（`horizontal`）。
 - 智能的行与分区分割线。
 - 多列支持（`numColumns`）。

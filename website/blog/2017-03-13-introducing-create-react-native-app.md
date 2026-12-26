@@ -32,4 +32,4 @@ $ npm start
 
 ## 有疑问？反馈？
 
-Create React Native App 现在已足够稳定可供通用，欢迎大家分享使用体验！你可以在 [Twitter](https://twitter.com/dika10sune) 上找到我，或者在 [GitHub 仓库](https://github.com/react-community/create-react-native-app) 提交问题。欢迎贡献代码！
+Create React Native App 现在已经足够稳定，可以广泛使用了，我们非常期待听到你的使用体验！你可以[在 GitHub 上](https://github.com/dikaiosune)找到我，也可以在 [GitHub 仓库](https://github.com/react-community/create-react-native-app)中提交问题。非常欢迎提交拉取请求！

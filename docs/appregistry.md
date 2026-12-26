@@ -5,7 +5,7 @@ title: AppRegistry
 
 <div className="banner-native-code-required">
   <h3>Project with Native Code Required</h3>
-  <p>If you are using the managed Expo workflow there is only ever one entry component registered with <code>AppRegistry</code> and it is handled automatically (or through <a href="https://docs.expo.dev/versions/latest/sdk/register-root-component/">registerRootComponent</a>). You do not need to use this API.</p>
+  <p>If you are using the managed Expo workflow there is only ever one entry component registered with <code>AppRegistry</code> and it is handled automatically (or through <a href="https://docs.expo.dev/versions/latest/sdk/expo/#registerrootcomponentcomponent">registerRootComponent</a>). You do not need to use this API.</p>
 </div>
 
 `AppRegistry` is the JS entry point to running all React Native apps. App root components should register themselves with `AppRegistry.registerComponent`, then the native system can load the bundle for the app and then actually run the app when it's ready by invoking `AppRegistry.runApplication`.
@@ -115,18 +115,34 @@ Register a headless task which can be cancelled. A headless task is a bit of cod
 ```tsx
 static registerComponent(
   appKey: string,
-  getComponentFunc: ComponentProvider,
-  section?: boolean,
+  componentProvider: ComponentProvider,
+  rootConfigOrDeprecatedSection?: RootConfig | boolean,
 ): string;
 ```
 
+为指定的应用键注册根组件。随后，原生系统可以使用同一个键调用 `runApplication` 来运行应用。
+
 **Parameters:**
 
-| Name                                                                   | Type              |
-| ---------------------------------------------------------------------- | ----------------- |
-| appKey <div className="label basic required">Required</div>            | string            |
-| componentProvider <div className="label basic required">Required</div> | ComponentProvider |
-| section                                                                | boolean           |
+| Name                                                                   | Type                                                     | Description                                                                                     |
+| ---------------------------------------------------------------------- | -------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| appKey <div className="label basic required">必填</div> | string | 用于运行应用的键。 |
+| componentProvider <div className="label basic required">必填</div> | ComponentProvider | 返回根组件的函数。 |
+| rootConfigOrDeprecatedSection | [RootConfig](appregistry#rootconfig) <br/>或<br/>boolean | 为此应用创建的 React 根节点的配置选项。未指定的选项保留默认值。 |
+
+例如，要将未捕获的渲染错误发送到自己的错误报告服务：
+
+```tsx
+AppRegistry.registerComponent('Appname', () => App, {
+  onUncaughtError(error, errorInfo) {
+    reportError(error, errorInfo.componentStack);
+  },
+});
+```
+
+:::warning[Deprecated]
+通过将布尔值作为第三个参数来注册分区的方式已弃用，并会记录警告。请改用 [`registerSection()`](appregistry#registersection)。
+:::
 
 ---
 
@@ -187,15 +203,19 @@ static registerRunnable(appKey: string, func: Runnable): string;
 static registerSection(
   appKey: string,
   component: ComponentProvider,
+  renderRootOptions?: RootConfig,
 );
 ```
 
+将组件注册为可导航的分区。
+
 **Parameters:**
 
-| Name                                                           | Type              |
-| -------------------------------------------------------------- | ----------------- |
-| appKey <div className="label basic required">Required</div>    | string            |
-| component <div className="label basic required">Required</div> | ComponentProvider |
+| Name                                                           | Type                                 |
+| -------------------------------------------------------------- | ------------------------------------ |
+| appKey <div className="label basic required">必填</div>    | string                               |
+| component <div className="label basic required">必填</div> | ComponentProvider                    |
+| renderRootOptions                                              | [RootConfig](appregistry#rootconfig) |
 
 ---
 
@@ -233,8 +253,8 @@ static setComponentProviderInstrumentationHook(
 A valid `hook` function accepts the following as arguments:
 
 | Name                                                                         | Type               |
-| ---------------------------------------------------------------------------- | ------------------ |
-| component <div className="label basic required">Required</div>               | ComponentProvider  |
+| ---------------------------------------------------------------------------- | -------------------------------------------------- |
+| component <div className="label basic required">必填</div> | [ComponentProvider](appregistry#componentprovider) |
 | scopedPerformanceLogger <div className="label basic required">Required</div> | IPerformanceLogger |
 
 The function must also return a React Component.
@@ -252,8 +272,8 @@ static setWrapperComponentProvider(
 **Parameters:**
 
 | Name                                                          | Type              |
-| ------------------------------------------------------------- | ----------------- |
-| provider <div className="label basic required">Required</div> | ComponentProvider |
+| ------------------------------------------------------------- | ---------------------------------------------------------------- |
+| provider <div className="label basic required">必填</div> | [WrapperComponentProvider](appregistry#wrappercomponentprovider) |
 
 ---
 
@@ -305,16 +325,40 @@ Application configuration for the `registerConfig` method.
 
 **Properties:**
 
-| Name                                                        | Type              |
-| ----------------------------------------------------------- | ----------------- |
-| appKey <div className="label basic required">Required</div> | string            |
-| component                                                   | ComponentProvider |
-| run                                                         | function          |
-| section                                                     | boolean           |
+| Name                                                        | Type                                               |
+| ----------------------------------------------------------- | -------------------------------------------------- |
+| appKey <div className="label basic required">必填</div> | string                                             |
+| component                                                   | [ComponentProvider](appregistry#componentprovider) |
+| run                                                         | function                                           |
+| section                                                     | boolean                                            |
+| renderRootOptions                                           | [RootConfig](appregistry#rootconfig)               |
 
 :::note
-Every config is expected to set either `component` or `run` function.
+每个配置都应设置 `component` 或 `run` 函数。`renderRootOptions` 仅对设置了 `component` 的配置生效。
 :::
+
+### AppParameters
+
+传给 [`Runnable`](appregistry#runnable) 和 [`WrapperComponentProvider`](appregistry#wrappercomponentprovider) 的对象。
+
+| Type   |
+| ------ |
+| object |
+
+**Properties:**
+
+| Name         | Type               |
+| ------------ | ------------------ |
+| initialProps | object             |
+| rootTag      | [RootTag](roottag) |
+
+### ComponentProvider
+
+返回 React 组件的函数。
+
+| Type     |
+| -------- |
+| function |
 
 ### Registry
 
@@ -329,6 +373,27 @@ Every config is expected to set either `component` or `run` function.
 | runnables | array of [Runnables](appregistry#runnable) |
 | sections  | array of strings                           |
 
+### RootConfig
+
+React Native 运行已注册的组件时，会创建一个 React 根节点。这些选项用于配置该根节点，对应于 React 的 [`createRoot`](https://react.dev/reference/react-dom/client/createRoot#parameters) 中的 `identifierPrefix` 和错误处理选项。如果不提供某个选项，React Native 会使用其默认值。
+
+| Type   |
+| ------ |
+| object |
+
+**Properties:**
+
+| Name               | Type     | Description                                                                                                                                                                                      |
+| ------------------ | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| onUncaughtError | function | 当抛出的错误未被错误边界捕获时调用。接收错误和一个包含 `componentStack` 的对象。默认情况下，React Native 会将此错误报告为致命异常。 |
+| onCaughtError | function | 当错误边界捕获错误时调用。接收错误和一个包含 `componentStack` 和 `errorBoundary` 的对象。默认情况下，React Native 会将此错误报告为非致命异常。 |
+| onRecoverableError | function | 当 React 自动从错误中恢复时调用。接收错误和一个包含 `componentStack` 的对象。默认情况下，React Native 会将此错误记录为警告。 |
+| identifierPrefix | string | [`useId`](https://react.dev/reference/react/useId) 生成的 ID 的前缀。可用于避免同时运行多个根节点时出现 ID 冲突。默认为空字符串。 |
+
+:::note
+自定义处理函数会替换默认处理函数。例如，如果提供了 `onUncaughtError`，React Native 就不会再将未捕获的错误报告为致命异常，因此这些错误不会显示在 LogBox 中。你的处理函数负责报告这些错误。
+:::
+
 ### Runnable
 
 | Type   |
@@ -338,8 +403,8 @@ Every config is expected to set either `component` or `run` function.
 **Properties:**
 
 | Name      | Type              |
-| --------- | ----------------- |
-| component | ComponentProvider |
+| --------- | -------------------------------------------------- |
+| component | [ComponentProvider](appregistry#componentprovider) |
 | run       | function          |
 
 ### Runnables
@@ -381,3 +446,18 @@ A valid `TaskProvider` is a function that returns a [`Task`](appregistry#task).
 | Type     |
 | -------- |
 | function |
+
+### WrapperComponentProvider
+
+返回 React 组件的函数，该组件用于包裹根组件。
+
+| Type     |
+| -------- |
+| function |
+
+**Parameters:**
+
+| Name          | Type                                       | Description                                                 |
+| ------------- | ------------------------------------------ | ----------------------------------------------------------- |
+| appParameters | [AppParameters](appregistry#appparameters) | 正在渲染的应用的参数。 |
+| appKey | string | 注册正在渲染的应用时所用的键。 |

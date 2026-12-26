@@ -97,7 +97,7 @@ module.exports = {
 
 ## 添加 TypeScript 测试基础设施
 
-React Native 默认附带 [Jest](https://github.com/facebook/jest)，所以要用 TypeScript 测试 React Native 应用，我们需要向 `devDependencies` 添加 [ts-jest](https://www.npmjs.com/package/ts-jest)。
+React Native 默认附带 [Jest](https://github.com/jestjs/jest)，所以要用 TypeScript 测试 React Native 应用，我们需要向 `devDependencies` 添加 [ts-jest](https://www.npmjs.com/package/ts-jest)。
 
 ```sh
 yarn add --dev ts-jest
@@ -298,7 +298,7 @@ it('renders correctly with defaults', () => {
 });
 ```
 
-首次运行测试时，会生成组件渲染的快照并存储于 `components/__tests__/__snapshots__/Hello.tsx.snap` 文件。当你修改组件时，需要更新快照并审查改动，避免不经意的变更。你可以在[这里了解更多关于测试 React Native 组件的信息](https://facebook.github.io/jest/docs/en/tutorial-react-native.html)。
+首次运行测试时，会生成组件渲染的快照并存储于 `components/__tests__/__snapshots__/Hello.tsx.snap` 文件。当你修改组件时，需要更新快照并审查改动，避免不经意的变更。你可以在[这里了解更多关于测试 React Native 组件的信息](https://jestjs.io/docs/tutorial-react-native)。
 
 ## 下一步
 

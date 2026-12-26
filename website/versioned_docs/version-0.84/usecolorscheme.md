@@ -45,4 +45,4 @@ const styles = StyleSheet.create({
 export default App;
 ```
 
-你可以在 [`AppearanceExample.js`](https://github.com/facebook/react-native/blob/main/packages/rn-tester/js/examples/Appearance/AppearanceExample.js) 中找到一个完整示例，该示例演示了如何将此钩子与 React 上下文配合使用，为你的应用添加对浅色和深色主题的支持。
+你可以在 [`AppearanceExample.js`](https://github.com/react/react-native/blob/main/packages/rn-tester/js/examples/Appearance/AppearanceExample.js) 中找到一个完整示例，该示例演示了如何将此钩子与 React 上下文配合使用，为你的应用添加对浅色和深色主题的支持。

@@ -48,4 +48,4 @@ export default LotsOfStyles;
 
 ## 已知问题
 
-- [react-native#29308](https://github.com/facebook/react-native/issues/29308#issuecomment-792864162)：在某些情况下，React Native 的行为与网页上的 CSS 不一致，例如触摸区域不会超出父视图范围，且在 Android 上不支持负边距。
+- [react-native#29308](https://github.com/react/react-native/issues/29308#issuecomment-792864162)：在某些情况下，React Native 的行为与网页上的 CSS 不一致，例如触摸区域不会超出父视图范围，且在 Android 上不支持负边距。

@@ -3,7 +3,7 @@ id: fast-refresh
 title: 快速刷新
 ---
 
-Fast Refresh 是 React Native 的一项功能，允许你对 React 组件的更改获得近乎即时的反馈。Fast Refresh 默认启用，你可以在 [React Native 开发菜单](/docs/debugging#accessing-the-in-app-developer-menu) 中切换“启用 Fast Refresh"。启用 Fast Refresh 后，大多数编辑应该在一两秒内可见。
+Fast Refresh 是 React Native 的一项功能，允许你对 React 组件的更改获得近乎即时的反馈。Fast Refresh 默认启用，你可以在 [React Native 开发菜单](debugging.md#opening-the-dev-menu) 中切换“启用 Fast Refresh"。启用 Fast Refresh 后，大多数编辑应该在一两秒内可见。
 
 ## 工作原理
 

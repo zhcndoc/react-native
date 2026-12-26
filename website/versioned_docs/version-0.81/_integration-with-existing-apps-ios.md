@@ -446,7 +446,7 @@ class ViewController: UIViewController {
 </TabItem>
 </Tabs>
 
-确保禁用 Sandbox scripting。为此，在 Xcode 中点击你的应用，然后进入 build settings。筛选 script，并将 `User Script Sandboxing` 设置为 `NO`。此步骤对于正确在 React Native 附带的 [Hermes 引擎](https://github.com/facebook/hermes/blob/main/README.md) 的 Debug 和 Release 版本之间切换是必要的。
+确保禁用 Sandbox scripting。为此，在 Xcode 中点击你的应用，然后进入 build settings。筛选 script，并将 `User Script Sandboxing` 设置为 `NO`。此步骤对于正确在 React Native 附带的 [Hermes 引擎](https://github.com/meta/hermes/blob/main/README.md) 的 Debug 和 Release 版本之间切换是必要的。
 
 ![禁用沙盒](/docs/assets/disable-sandboxing.png)
 

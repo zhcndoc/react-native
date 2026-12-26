@@ -76,7 +76,7 @@ Console 和 Sources 面板将允许你检查 React Native 代码。
 <Tabs groupId="platform" defaultValue={constants.defaultPlatform} values={constants.platforms} className="pill-tabs">
 <TabItem value="ios">
 
-在 iOS 设备上，打开文件 [`RCTWebSocketExecutor.mm`](https://github.com/facebook/react-native/blob/master/packages/react-native/React/CoreModules/RCTWebSocketExecutor.mm) 并将"localhost"更改为你计算机的 IP 地址。
+在 iOS 设备上，打开文件 [`RCTWebSocketExecutor.mm`](https://github.com/react/react-native/blob/master/packages/react-native/React/CoreModules/RCTWebSocketExecutor.mm) 并将"localhost"更改为你计算机的 IP 地址。
 
 </TabItem>
 <TabItem value="android">

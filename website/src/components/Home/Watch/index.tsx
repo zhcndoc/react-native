@@ -33,11 +33,7 @@ function Watch() {
             了解最新动态，请关注{' '}
             <a href="https://bsky.app/profile/reactnative.dev">
               Bluesky
-            </a> 和{' '}
-            <a href="https://twitter.com/intent/follow?screen_name=reactnative&region=follow_link">
-              X
-            </a>
-            .
+            </a> 和 <a href="https://x.com/reactnative">X</a>。
           </>
         }
       />

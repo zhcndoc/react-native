@@ -55,7 +55,7 @@ tags: [engineering]
 
 `- (void)insertReactSubview:(UIView *)subview atIndex:(NSInteger)atIndex`
 
-将所有子视图导入一个新的 UIView 层级即可。第 2 点上，我们为 `<InputAccessoryView>` 设置了一个新的 [RCTTouchHandler](https://github.com/facebook/react-native/blob/master/React/Base/RCTTouchHandler.h)。状态更新通过常规事件回调完成。第 3 和第 4 点，我们通过 [nativeID](https://github.com/facebook/react-native/blob/master/React/Views/UIView%2BReact.h#L28) 字段，在创建 `<TextInput>` 组件时，通过原生代码定位辅助视图的 UIView 层级。相关函数使用了底层的原生文本输入的 `.inputAccessoryView` 属性，从而实现了在 ObjC 层面的 `<InputAccessoryView>` 与 `<TextInput>` 关联。
+将所有子视图导入一个新的 UIView 层级即可。第 2 点上，我们为 `<InputAccessoryView>` 设置了一个新的 [RCTTouchHandler](https://github.com/react/react-native/blob/master/React/Base/RCTTouchHandler.h)。状态更新通过常规事件回调完成。第 3 和第 4 点，我们通过 [nativeID](https://github.com/react/react-native/blob/master/React/Views/UIView%2BReact.h#L28) 字段，在创建 `<TextInput>` 组件时，通过原生代码定位辅助视图的 UIView 层级。相关函数使用了底层的原生文本输入的 `.inputAccessoryView` 属性，从而实现了在 ObjC 层面的 `<InputAccessoryView>` 与 `<TextInput>` 关联。
 
 支持粘性文本输入（场景 2）则有更多约束。因为该设计中，输入辅助视图有一个文本输入作为子视图，无法通过 nativeID 关联。相反，我们将一个通用的、位于屏幕外的 `UIView` 的 `.inputAccessoryView` 设置为我们的原生 `<InputAccessoryView>` 层级，通过手动让这个通用 `UIView` 变成第一响应者，响应者架构将会挂载该层级。这个概念在前文提到的博客文章中有详细解释。
 
@@ -73,7 +73,7 @@ tags: [engineering]
 
 另一个棘手的 bug 是避免遮挡 iPhone X 的 Home Pill（底部指示条）。你可能会想，“Apple 为此专门开发了 [safeAreaLayoutGuide](https://developer.apple.com/documentation/uikit/uiview/2891102-safearealayoutguide?language=objc)，这不简单吗？”。我们也曾天真这样想。第一个问题是，原生 `<InputAccessoryView>` 实现直到即将显示时才有 window 可供锚定。没关系，我们可以重写 `-(BOOL)becomeFirstResponder` 方法，在那里强制执行布局约束。遵循这些约束会将输入辅助视图上移，但出现了另一个 bug：<img src="/blog/assets/input-accessory-5.gif" style={{float: 'left', paddingRight: 70, paddingTop: 20}} />
 
-输入辅助视图成功避开了 Home Pill，但不安全区域背后的内容会显示出来。解决方案见这个 [Radar](https://www.openradar.me/34411433)。我用一个不遵守 `safeAreaLayoutGuide` 约束的容器包裹了原生 `<InputAccessoryView>` 层级。原生容器覆盖了不安全区域的内容，而 `<InputAccessoryView>` 保持在安全区边界以内。
+输入辅助视图成功避开了 Home Pill，但不安全区域背后的内容会显示出来。解决方案见这个 [Radar](https://openradar.appspot.com/34411433)。我用一个不遵守 `safeAreaLayoutGuide` 约束的容器包裹了原生 `<InputAccessoryView>` 层级。原生容器覆盖了不安全区域的内容，而 `<InputAccessoryView>` 保持在安全区边界以内。
 
 <hr style={{clear: 'both', marginBottom: 20}} />
 
@@ -117,10 +117,10 @@ class TextInputAccessoryViewExample extends React.Component<
 }
 ```
 
-另一个关于 [粘性文本输入的示例可以在仓库中找到](https://github.com/facebook/react-native/blob/84ef7bc372ad870127b3e1fb8c13399fe09ecd4d/RNTester/js/InputAccessoryViewExample.js)。
+另一个关于 [粘性文本输入的示例可以在仓库中找到](https://github.com/react/react-native/blob/84ef7bc372ad870127b3e1fb8c13399fe09ecd4d/RNTester/js/InputAccessoryViewExample.js)。
 
 ## 什么时候可以使用？
 
-该功能的完整提交记录在 [这里](https://github.com/facebook/react-native/commit/38197c8230657d567170cdaf8ff4bbb4aee732b8)。[`<InputAccessoryView>`](/docs/next/inputaccessoryview) 将在即将发布的 v0.55.0 版本中提供。
+该功能的完整提交记录在 [这里](https://github.com/react/react-native/commit/38197c8230657d567170cdaf8ff4bbb4aee732b8)。[`<InputAccessoryView>`](/docs/next/inputaccessoryview) 将在即将发布的 v0.55.0 版本中提供。
 
 祝你输入顺畅 :)

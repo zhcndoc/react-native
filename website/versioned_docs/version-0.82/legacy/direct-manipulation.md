@@ -18,7 +18,7 @@ import Tabs from '@theme/Tabs'; import TabItem from '@theme/TabItem'; import con
 
 ## 将 `setNativeProps` 与 `TouchableOpacity` 一起使用
 
-[TouchableOpacity](https://github.com/facebook/react-native/blob/main/packages/react-native/Libraries/Components/Touchable/TouchableOpacity.js) 内部使用 `setNativeProps` 来更新其子组件的透明度：
+[TouchableOpacity](https://github.com/react/react-native/blob/main/packages/react-native/Libraries/Components/Touchable/TouchableOpacity.js) 内部使用 `setNativeProps` 来更新其子组件的透明度：
 
 ```tsx
 const viewRef = useRef<View>();
@@ -57,7 +57,7 @@ return (
 
 与前面的示例相比，这样的计算开销更大——每次透明度变化时，React 都需要重新渲染组件层级，即使视图及其子组件的其他属性并没有改变。通常这类开销不会成为问题，但在执行连续动画和响应手势时，谨慎地优化组件可以提升动画的保真度。
 
-如果你查看 [NativeMethodsMixin](https://github.com/facebook/react-native/blob/main/packages/react-native/Libraries/Renderer/implementations/ReactNativeRenderer-prod.js) 中 `setNativeProps` 的实现，会发现它只是对 `RCTUIManager.updateView` 的一层封装——这正是重新渲染时最终调用的同一个函数——参见 [ReactNativeBaseComponent 中的 receiveComponent](https://github.com/facebook/react-native/blob/fb2ec1ea47c53c2e7b873acb1cb46192ac74274e/Libraries/Renderer/oss/ReactNativeRenderer-prod.js#L5793-L5813)。
+如果你查看 [NativeMethodsMixin](https://github.com/react/react-native/blob/main/packages/react-native/Libraries/Renderer/implementations/ReactNativeRenderer-prod.js) 中 `setNativeProps` 的实现，会发现它只是对 `RCTUIManager.updateView` 的一层封装——这正是重新渲染时最终调用的同一个函数——参见 [ReactNativeBaseComponent 中的 receiveComponent](https://github.com/react/react-native/blob/fb2ec1ea47c53c2e7b873acb1cb46192ac74274e/Libraries/Renderer/oss/ReactNativeRenderer-prod.js#L5793-L5813)。
 
 ## 复合组件与 setNativeProps
 

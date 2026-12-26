@@ -3,7 +3,7 @@ id: viewtoken
 title: ViewToken 对象类型
 ---
 
-`ViewToken` 对象作为 `onViewableItemsChanged` 回调中的属性之一返回（例如，在 [FlatList](flatlist) 组件中）。它由 [`ViewabilityHelper.js`](https://github.com/facebook/react-native/blob/main/packages/react-native/Libraries/Lists/ViewabilityHelper.js) 导出。
+`ViewToken` 对象作为 `onViewableItemsChanged` 回调参数的一个属性返回（例如在 [FlatList](flatlist) 组件中）。它定义在 [`ViewabilityHelper.js`](https://github.com/react/react-native/blob/main/packages/virtualized-lists/Lists/ViewabilityHelper.js) 中，由 `react-native` 包以 `ListViewToken` 的名称导出。
 
 ## 示例
 

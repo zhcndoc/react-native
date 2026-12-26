@@ -4,7 +4,7 @@ title: '🗑️ ImageBackground'
 ---
 
 :::warning[Deprecated]
-请改用包含绝对定位 [`Image`](image.md) 的 [`View`](view.md)。
+请改用 [`View`](view.md)，并配合 [`backgroundImage`](view-style-props.md#backgroundimage) 样式和 `url()` 函数。
 :::
 
 熟悉 Web 的开发者常常需要使用 `background-image`。要处理这种场景，可以使用 `<ImageBackground>` 组件。它拥有与 `<Image>` 相同的 props，并可添加任意子元素叠加在图像上。

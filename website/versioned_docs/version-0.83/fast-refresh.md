@@ -3,7 +3,7 @@ id: fast-refresh
 title: 快速刷新
 ---
 
-快速刷新是 React Native 的一项功能，允许你几乎即时地看到对 React 组件所做更改的反馈。快速刷新默认启用，你可以在 [React Native 开发者菜单](/docs/debugging#accessing-the-in-app-developer-menu) 中切换“启用快速刷新”。启用快速刷新后，大多数编辑更改应在一两秒内显示。
+快速刷新是 React Native 的一项功能，允许你几乎即时地看到对 React 组件所做更改的反馈。快速刷新默认启用，你可以在 [React Native 开发者菜单](debugging.md#opening-the-dev-menu) 中切换“启用快速刷新”。启用快速刷新后，大多数编辑更改应在一两秒内显示。
 
 ## 工作原理
 

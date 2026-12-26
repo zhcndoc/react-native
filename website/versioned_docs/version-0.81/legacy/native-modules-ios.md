@@ -283,7 +283,7 @@ NativeCalendarModule.createCalendarEvent('foo', 'bar');
 > - Number -> CGFloat
 > - Number -> float
 
-对于 iOS，你还可以使用 `RCTConvert` 类支持的任何参数类型编写原生模块方法（详见 [RCTConvert](https://github.com/facebook/react-native/blob/main/packages/react-native/React/Base/RCTConvert.h) 了解支持的内容）。RCTConvert 辅助函数都接受一个 JSON 值作为输入，并将其映射到原生 Objective-C 类型或类。
+对于 iOS，你还可以使用 `RCTConvert` 类支持的任何参数类型编写原生模块方法（详见 [RCTConvert](https://github.com/react/react-native/blob/main/packages/react-native/React/Base/RCTConvert.h) 了解支持的内容）。RCTConvert 辅助函数都接受一个 JSON 值作为输入，并将其映射到原生 Objective-C 类型或类。
 
 ### 导出常量
 
@@ -351,7 +351,7 @@ const onSubmit = () => {
 };
 ```
 
-原生模块应该只调用其回调一次。但是，它可以存储回调并在以后调用它。这种模式通常用于包装需要 delegates 的 iOS API——参见 [`RCTAlertManager`](https://github.com/facebook/react-native/blob/main/packages/react-native/React/CoreModules/RCTAlertManager.mm) 示例。如果从未调用回调，则会泄漏一些内存。
+原生模块应该只调用其回调一次。但是，它可以存储回调并在以后调用它。这种模式通常用于包装需要 delegates 的 iOS API——参见 [`RCTAlertManager`](https://github.com/react/react-native/blob/main/packages/react-native/React/CoreModules/RCTAlertManager.mm) 示例。如果从未调用回调，则会泄漏一些内存。
 
 有两种处理回调错误的方法。第一种是遵循 Node 的约定，将传递给回调数组的第一个参数视为错误对象。
 
@@ -416,7 +416,7 @@ const onPress = () => {
 };
 ```
 
-如果你想将类似错误的对象传递给 JavaScript，请使用 [`RCTUtils.h.`](https://github.com/facebook/react-native/blob/main/packages/react-native/React/Base/RCTUtils.h) 中的 `RCTMakeError`。目前这只会将一个 Error 形状的字典传递给 JavaScript，但 React Native 旨在将来自动生成真正的 JavaScript Error 对象。你还可以提供一个 `RCTResponseErrorBlock` 参数，它用于错误回调并接受一个 `NSError \* object`。请注意，此参数类型在 TurboModules 中将不受支持。
+如果你想将类似错误的对象传递给 JavaScript，请使用 [`RCTUtils.h.`](https://github.com/react/react-native/blob/main/packages/react-native/React/Base/RCTUtils.h) 中的 `RCTMakeError`。目前这只会将一个 Error 形状的字典传递给 JavaScript，但 React Native 旨在将来自动生成真正的 JavaScript Error 对象。你还可以提供一个 `RCTResponseErrorBlock` 参数，它用于错误回调并接受一个 `NSError \* object`。请注意，此参数类型在 TurboModules 中将不受支持。
 
 ### Promises
 
@@ -606,7 +606,7 @@ RCT_EXTERN_METHOD(addEvent:(NSString *)name location:(NSString *)location date:(
 #import <React/RCTBridgeModule.h>
 ```
 
-你还可以使用 `RCT_EXTERN_REMAP_MODULE` 和 `_RCT_EXTERN_REMAP_METHOD` 来更改你导出的模块或方法的 JavaScript 名称。更多信息请参阅 [`RCTBridgeModule`](https://github.com/facebook/react-native/blob/main/packages/react-native/React/Base/RCTBridgeModule.h)。
+你还可以使用 `RCT_EXTERN_REMAP_MODULE` 和 `_RCT_EXTERN_REMAP_METHOD` 来更改你导出的模块或方法的 JavaScript 名称。更多信息请参阅 [`RCTBridgeModule`](https://github.com/react/react-native/blob/main/packages/react-native/React/Base/RCTBridgeModule.h)。
 
 > 制作第三方模块时的重要事项：带有 Swift 的静态库仅在 Xcode 9 及更高版本中受支持。为了在使用模块中包含的 iOS 静态库中的 Swift 时构建 Xcode 项目，你的主应用项目必须包含 Swift 代码和桥接头文件。如果你的应用项目不包含任何 Swift 代码，解决方法可以是单个空的 .swift 文件和空的桥接头文件。
 
@@ -614,4 +614,4 @@ RCT_EXTERN_METHOD(addEvent:(NSString *)name location:(NSString *)location date:(
 
 #### invalidate()
 
-原生模块可以通过实现 `invalidate()` 方法在 iOS 上符合 [RCTInvalidating](https://github.com/facebook/react-native/blob/main/packages/react-native/React/Base/RCTInvalidating.h) 协议。当原生桥接失效时（即：在开发模式重载时），此方法 [可以被调用](https://github.com/facebook/react-native/blob/0.62-stable/ReactCommon/turbomodule/core/platform/ios/RCTTurboModuleManager.mm#L456)。请根据需要此机制为你的原生模块执行所需的清理工作。
+原生模块可以通过实现 `invalidate()` 方法在 iOS 上符合 [RCTInvalidating](https://github.com/react/react-native/blob/main/packages/react-native/React/Base/RCTInvalidating.h) 协议。当原生桥接失效时（即：在开发模式重载时），此方法 [可以被调用](https://github.com/react/react-native/blob/0.62-stable/ReactCommon/turbomodule/core/platform/ios/RCTTurboModuleManager.mm#L456)。请根据需要此机制为你的原生模块执行所需的清理工作。

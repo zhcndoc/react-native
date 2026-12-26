@@ -9,6 +9,8 @@ import Tabs from '@theme/Tabs'; import TabItem from '@theme/TabItem'; import con
 调试功能，例如 Dev Menu、LogBox 和 React Native DevTools，在发布（生产）构建中已禁用
 :::
 
+<a id="opening-the-dev-menu"></a>
+
 ## 打开 Dev Menu
 
 React Native 提供了一个应用内开发者菜单，可访问调试功能。你可以通过摇晃设备或使用键盘快捷键访问 Dev Menu：

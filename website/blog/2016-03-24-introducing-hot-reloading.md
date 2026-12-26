@@ -120,7 +120,7 @@ module.exports = log;
 
 ## HMR API
 
-React Native 中的 HMR 扩展了模块系统，新增了 `hot` 对象。该 API 基于 [webpack](https://webpack.github.io/hot-module-replacement.md) 的实现。`hot` 对象暴露了 `accept` 函数，允许你定义模块被热替换时调用的回调。例如，如果我们修改 `time`，每次保存时，控制台都会输出 “time changed”：
+React Native 中的 HMR 扩展了模块系统，新增了 `hot` 对象。该 API 基于 [webpack](https://webpack.js.org/concepts/hot-module-replacement/) 的实现。`hot` 对象暴露了 `accept` 函数，允许你定义模块被热替换时调用的回调。例如，如果我们修改 `time`，每次保存时，控制台都会输出 “time changed”：
 
 ```
 // time.js
@@ -168,13 +168,13 @@ module.exports = time;
 
 ## React 组件
 
-React 组件更难支持热重载，因为不能简单替换旧代码否则会丢失组件状态。对于 React Web 应用，[Dan Abramov](https://twitter.com/dan_abramov) 实现了 babel [transform](https://gaearon.github.io/react-hot-loader/)，结合 webpack 的 HMR API 解决了这个问题。简而言之，他的方案是在 _transform 阶段_ 为每个 React 组件创建一个代理。这些代理持有组件状态，并将生命周期方法委托给实际组件，后者是被热重载的目标：
+React 组件更难支持热重载，因为不能简单替换旧代码否则会丢失组件状态。对于 React Web 应用，[Dan Abramov](https://bsky.app/profile/danabra.mov) 实现了 babel [transform](https://gaearon.github.io/react-hot-loader/)，结合 webpack 的 HMR API 解决了这个问题。简而言之，他的方案是在 _transform 阶段_ 为每个 React 组件创建一个代理。这些代理持有组件状态，并将生命周期方法委托给实际组件，后者是被热重载的目标：
 
 ![](/blog/assets/hmr-proxy.png)
 
 除了创建代理组件，该 transform 还定义了 `accept` 函数，代码强制 React 重新渲染组件。这样，我们就能在不丢失任何应用状态的前提下热重载渲染代码。
 
-React Native 默认的 [transformer](https://github.com/facebook/react-native/blob/master/packager/transformer.js#L92-L95) 使用 `babel-preset-react-native`，其中 [配置](https://github.com/facebook/react-native/blob/master/babel-preset/configs/hmr.js#L24-L31) 了 `react-transform`，用法与 React Web + webpack 项目相同。
+React Native 默认的 [transformer](https://github.com/react/react-native/blob/master/packager/transformer.js#L92-L95) 使用 `babel-preset-react-native`，其中 [配置](https://github.com/react/react-native/blob/master/babel-preset/configs/hmr.js#L24-L31) 了 `react-transform`，用法与 React Web + webpack 项目相同。
 
 ## Redux Store
 
@@ -208,6 +208,6 @@ export default function configureStore(initialState) {
 
 ## 总结
 
-如果你有兴趣帮助改进热重载，建议阅读 [Dan Abramov 关于热重载未来的文章](https://medium.com/@dan_abramov/hot-reloading-in-react-1140438583bf#.jmivpvmz4) 并参与贡献。例如，Johny Days 正在 [实现支持多客户端连接](https://github.com/facebook/react-native/pull/6179)。我们期待大家一起维护和改进这项功能。
+如果你有兴趣帮助改进热重载，建议阅读 [Dan Abramov 关于热重载未来的文章](https://medium.com/@dan_abramov/hot-reloading-in-react-1140438583bf#.jmivpvmz4) 并参与贡献。例如，Johny Days 正在 [实现支持多客户端连接](https://github.com/react/react-native/pull/6179)。我们期待大家一起维护和改进这项功能。
 
 React Native 给了我们机会重新思考构建应用的方式，以打造极佳的开发体验。热重载只是拼图中的一片，还有哪些疯狂的黑科技，我们能让开发体验更好呢？

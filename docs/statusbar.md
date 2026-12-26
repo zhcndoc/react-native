@@ -291,6 +291,26 @@ export default App;
 
 ## 方法
 
+### `getVerticalBarEdgeIOS()` <div className="label ios">iOS</div>
+
+```tsx
+static getVerticalBarEdgeIOS(): 'leading' | 'trailing' | null;
+```
+
+承载状态栏的竖栏所在的边缘。返回 `'leading'` 或 `'trailing'`。没有竖栏、在其他平台上或使用 iOS 27.1 之前的版本时，返回 `null`。
+
+---
+
+### `useVerticalBarEdgeIOS()` <div className="label ios">iOS</div>
+
+```tsx
+function useVerticalBarEdgeIOS(): 'leading' | 'trailing' | null;
+```
+
+承载状态栏的竖栏所在的边缘，会随位置变化而更新。返回 `'leading'` 或 `'trailing'`。没有竖栏、在其他平台上或使用 iOS 27.1 之前的版本时，返回 `null`。
+
+---
+
 ### `popStackEntry()`
 
 ```tsx

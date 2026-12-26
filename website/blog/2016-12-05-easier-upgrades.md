@@ -2,7 +2,7 @@
 title: 借助 Git 使升级更简单
 author: Nicolas Cuillery
 authorTitle: Zenika 的 JavaScript 顾问与培训师
-authorURL: 'https://twitter.com/ncuillery'
+authorURL: 'https://github.com/ncuillery'
 authorImageURL: 'https://fr.gravatar.com/userimage/78328995/184460def705a160fd8edadc04f60eaf.jpg?size=128'
 authorTwitter: ncuillery
 tags: [announcement]
@@ -115,7 +115,7 @@ React Native 自带一个全局 CLI（[react-native-cli](https://www.npmjs.com/p
 
 ## 试试看并提供反馈
 
-总结一句，尽情享用该功能，欢迎随时[提出改进建议、报告问题](https://github.com/facebook/react-native/issues)，尤其是[提交 Pull Request](https://github.com/facebook/react-native/pulls)。每种环境和每个 React Native 项目都各不相同，我们需要你的反馈，让这个工具为更多人顺利工作。
+总结一句，尽情享用该功能，欢迎随时[提出改进建议、报告问题](https://github.com/react/react-native/issues)，尤其是[提交 Pull Request](https://github.com/react/react-native/pulls)。每种环境和每个 React Native 项目都各不相同，我们需要你的反馈，让这个工具为更多人顺利工作。
 
 ### 感谢！
 

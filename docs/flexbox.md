@@ -2587,7 +2587,7 @@ export default WidthHeightBasics;
 
 - `absolute` 当采用绝对定位时，元素不会参与正常的布局流。它会独立于兄弟元素进行布局。其位置由 `top`、`right`、`bottom` 和 `left` 的值决定。这些值会将元素相对于其包含块进行定位。
 
-- `static` 当采用静态定位时，元素会按照布局的正常流进行定位，并会忽略 `top`、`right`、`bottom` 和 `left` 的值。这个 `position` 还会导致该元素不会为绝对定位的后代形成包含块，除非存在其他覆盖性的样式属性（例如 `transform`）。这使得 `absolute` 元素可以相对于不是其父元素的对象进行定位。请注意，**`static` 仅在新架构中可用**。
+- `static` 使用静态定位时，元素按照正常布局流定位，并忽略 `top`、`right`、`bottom` 和 `left` 的值。使用此 `position` 值还会使元素无法为绝对定位的后代元素建立包含块，除非存在其他优先级更高的样式属性（例如 `transform`）。这样，采用 `absolute` 定位的元素就能相对于父元素以外的元素定位。请注意，**`static` 仅在新架构中可用**。
 
 <Tabs groupId="language" queryString defaultValue={constants.defaultSnackLanguage} values={constants.snackLanguages}>
 <TabItem value="javascript">

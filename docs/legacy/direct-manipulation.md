@@ -16,6 +16,8 @@ import Tabs from '@theme/Tabs'; import TabItem from '@theme/TabItem'; import con
 在使用它之前，请先尝试用 `setState` 和 [`shouldComponentUpdate`](https://react.dev/reference/react/Component#shouldcomponentupdate) 来解决问题。
 :::
 
+<a id="setnativeprops-with-touchableopacity"></a>
+
 ## 在 TouchableOpacity 中使用 setNativeProps
 
 [TouchableOpacity](https://github.com/react/react-native/blob/main/packages/react-native/Libraries/Components/Touchable/TouchableOpacity.js) 内部使用 `setNativeProps` 来更新其子组件的不透明度：

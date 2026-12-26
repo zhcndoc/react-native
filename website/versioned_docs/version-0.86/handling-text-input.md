@@ -3,7 +3,7 @@ id: handling-text-input
 title: 处理文本输入
 ---
 
-[`TextInput`](textinput#content) 是一个 [核心组件](intro-react-native-components)，允许用户输入文本。它有一个 `onChangeText` 属性，每次文本发生变化时都会调用一个函数；还有一个 `onSubmitEditing` 属性，在提交文本时会调用一个函数。
+[`TextInput`](textinput) 是一个 [核心组件](intro-react-native-components)，允许用户输入文本。它有一个 `onChangeText` 属性，每次文本发生变化时都会调用一个函数；还有一个 `onSubmitEditing` 属性，在提交文本时会调用一个函数。
 
 例如，假设用户在输入时，你正在把他们的话翻译成另一种语言。在这种新语言中，每个单词都用同一种方式书写：🍕。所以句子 "Hello there Bob" 会被翻译成 "🍕 🍕 🍕"。
 

@@ -188,7 +188,7 @@ export default App;
 </Tabs>
 
 :::info
-默认情况下，iOS 9.0 或更高版本会强制执行 App Transport Security（ATS）。ATS 要求任何 HTTP 连接都必须使用 HTTPS。如果你需要从明文 URL（以 `http` 开头的 URL）获取内容，你首先需要[添加 ATS 例外](integration-with-existing-apps.md#test-your-integration)。如果你提前知道自己需要访问哪些域名，为这些域名单独添加例外会更安全；如果直到运行时才知道这些域名，你可以[完全禁用 ATS](publishing-to-app-store.md#1-enable-app-transport-security)。但请注意，从 2017 年 1 月起，[Apple 的 App Store 审核会要求对禁用 ATS 提供合理说明](https://forums.developer.apple.com/thread/48979)。更多信息请参见 [Apple 的文档](https://developer.apple.com/library/ios/documentation/General/Reference/InfoPlistKeyReference/Articles/CocoaKeys.html#//apple_ref/doc/uid/TP40009251-SW33)。
+默认情况下，iOS 强制执行应用传输安全（ATS）策略，要求所有 HTTP 连接使用 HTTPS。如果需要从明文 URL（以 `http` 开头）获取数据，必须在 `Info.plist` 文件中通过 [`NSAppTransportSecurity`](https://developer.apple.com/documentation/bundleresources/information_property_list/nsapptransportsecurity) 配置 ATS 例外。建议仅使用 `NSExceptionDomains` 为特定域名添加例外，避免全局禁用 ATS（`NSAllowsArbitraryLoads`），因为 Apple 的 App Store 审核要求说明禁用 ATS 的理由。详情请参阅 Apple 的[防止不安全的网络连接](https://developer.apple.com/documentation/security/preventing_insecure_network_connections)文档。
 :::
 
 :::tip
@@ -256,8 +256,8 @@ ws.onclose = e => {
 - `redirect:manual`
 - `credentials:omit`
 
-* 在 Android 上，具有相同名称的请求头只会保留最新的那个。这里可以找到一个临时解决方案：https://github.com/facebook/react-native/issues/18837#issuecomment-398779994。
-* 基于 cookie 的身份验证目前不稳定。你可以在这里查看一些相关问题：https://github.com/facebook/react-native/issues/23185
+* 在 Android 上，具有相同名称的请求头只会保留最新的那个。这里可以找到一个临时解决方案：https://github.com/react/react-native/issues/18837#issuecomment-398779994。
+* 基于 cookie 的身份验证目前不稳定。你可以在这里查看一些相关问题：https://github.com/react/react-native/issues/23185
 * 在 iOS 上，至少在通过 `302` 重定向时，如果存在 `Set-Cookie` 请求头，cookie 不会被正确设置。由于无法手动处理重定向，如果重定向是由于会话过期导致的，这可能会造成无限请求的场景。
 
 ## 在 iOS 上配置 NSURLSession

@@ -88,7 +88,7 @@ static addEventListener(
 ): EventSubscription;
 ```
 
-添加一个事件处理器。支持的事件：
+添加事件处理函数。返回一个 [`EventSubscription`](eventsubscription)。支持以下事件：
 
 | 事件名称                                                                              | 描述                                                                                                                                                                         |
 | ------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -100,6 +100,7 @@ static addEventListener(
 | `reduceMotionChanged`                                                                 | 当减弱动态效果切换状态变化时触发。事件处理器的参数是一个布尔值。当启用减弱动态效果（或“开发者选项”中的“过渡动画缩放”为“动画关闭”）时布尔值为 `true`，否则为 `false`。        |
 | `reduceTransparencyChanged`<br/><div className="label two-lines ios">iOS</div>        | 当降低透明度切换状态变化时触发。事件处理器的参数是一个布尔值。当启用降低透明度时布尔值为 `true`，否则为 `false`。                                                            |
 | `screenReaderChanged`                                                                 | 当屏幕阅读器状态变化时触发。事件处理器的参数是一个布尔值。当启用屏幕阅读器时布尔值为 `true`，否则为 `false`。                                                                |
+| `showBordersChanged`<br/><div className="label two-lines ios">iOS</div> | “显示边框”设置更改时触发（在 iOS 26.1 之前称为“按钮形状”）。事件处理函数会收到一个布尔值，启用时为 `true`，否则为 `false`。 |
 
 ---
 
@@ -224,6 +225,16 @@ static isScreenReaderEnabled(): Promise<boolean>;
 ```
 
 查询当前是否启用了屏幕阅读器。返回一个解析为布尔值的 Promise。当启用屏幕阅读器时结果为 `true`，否则为 `false`。
+
+---
+
+### `isShowBordersEnabled()` <div className="label ios">iOS</div>
+
+```tsx
+static isShowBordersEnabled(): Promise<boolean>;
+```
+
+查询是否启用了“显示边框”设置。此设置会为可轻点的控件添加轮廓，在 iOS 26.1 之前称为“按钮形状”。启用时，Promise 解析为 `true`，否则解析为 `false`。在 Android 上，Promise 解析为 `false`。
 
 ---
 

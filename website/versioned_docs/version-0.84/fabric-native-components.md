@@ -115,7 +115,7 @@ export default (codegenNativeComponent<NativeProps>(
 - `NativeProps` 定义了组件可接受的 props。
 - `codegenNativeComponent` 语句用于生成自定义组件代码，并定义组件名以匹配原生实现。
 
-和原生模块类似，你可以在 `specs/` 目录下拥有多个规范文件。有关可用类型及其对应平台类型的更多信息，请参见[附录](appendix.md#codegen-typings)。
+和原生模块类似，你可以在 `specs/` 目录下拥有多个规范文件。有关可用类型及其对应平台类型的更多信息，请参见[附录](appendix.md#ii-codegen-typings)。
 
 ## 2. 配置 Codegen 运行
 

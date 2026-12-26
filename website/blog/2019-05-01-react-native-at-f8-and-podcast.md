@@ -29,7 +29,7 @@ Eli 的演讲以介绍我们近期的开源工作收尾。我们在三月时进�
 #### 播客亮点：
 
 - 我们谈到了 Facebook 的 React Native 团队如何看待开源，以及我们如何建设一个可持续且能应对 React Native 这样[庞大项目规模](https://octoverse.github.com/projects#repositories)的社区。
-- 作为 [Lean Core](https://github.com/facebook/react-native/issues/23313) 计划的一部分，我们正按计划移除多个模块。许多模块如 WebView 和 React Native CLI 自被拆分以来已收到超过 100 个 Pull Request。
+- 作为 [Lean Core](https://github.com/react/react-native/issues/23313) 计划的一部分，我们正按计划移除多个模块。许多模块如 WebView 和 React Native CLI 自被拆分以来已收到超过 100 个 Pull Request。
 - 接下来，我们将重点改版 React Native 网站和文档，敬请期待！
 
 你很快就能在喜欢的播客应用中找到本期节目，或者你也可以直接在这里收听录音：

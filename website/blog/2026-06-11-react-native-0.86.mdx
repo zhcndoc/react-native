@@ -75,7 +75,7 @@ React Native 0.86 **没有面向用户的破坏性变更**。
 - **Animated 挂载层同步**：启用了挂载层同步，因此 Native Animated 的同步更新不会被后续的 React 提交覆盖。这修复了一个闪烁问题：动画视图可能会短暂跳回动画前的值。
 - **文本测量崩溃**：修复了在已经停止的 surface 上测量文本时发生的崩溃。
 - **不可逆变换触摸修复**：具有不可逆变换（例如 `scaleX: 0` 或 `scaleY: 0`）的视图在 Android 或 iOS 上不再接收触摸事件。命中测试现在会检测变换矩阵是否无法逆转，并跳过这些视图。
-- **Yoga 布局修复**：修复了多个与 Yoga 相关的布局回归问题，例如 Android 上绝对定位元素中的文本换行（[#56651](https://github.com/facebook/react-native/pull/56651)）、Android 的 `BoringLayout.isBoring()` 在负宽度下的崩溃（[#56007](https://github.com/facebook/react-native/pull/56007)），以及 `display: contents` 节点的所有权问题（[#56422](https://github.com/facebook/react-native/pull/56422)）。
+- **Yoga 布局修复**：修复了多个与 Yoga 相关的布局回归问题，例如 Android 上绝对定位元素中的文本换行（[#56651](https://github.com/react/react-native/pull/56651)）、Android 的 `BoringLayout.isBoring()` 在负宽度下的崩溃（[#56007](https://github.com/react/react-native/pull/56007)），以及 `display: contents` 节点的所有权问题（[#56422](https://github.com/react/react-native/pull/56422)）。
 
 ### 无障碍
 

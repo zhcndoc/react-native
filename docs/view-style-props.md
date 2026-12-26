@@ -75,13 +75,21 @@ export default App;
 
 ### `backgroundImage`
 
-`backgroundImage` 提供了使用类似 Web 的语法绘制 [`linear-gradient()`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/gradient/linear-gradient) 和 [`radial-gradient()`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/gradient/radial-gradient) 的能力。
+`backgroundImage` 支持使用类似 Web 的语法，通过 [`url()`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/url_function) 绘制图片，或使用 [`linear-gradient()`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/gradient/linear-gradient)、[`radial-gradient()`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/gradient/radial-gradient) 或 [`conic-gradient()`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/gradient/conic-gradient) 绘制渐变。
 
 ```tsx
 // 简单用法：
+<View style={{ backgroundImage: 'url("https://example.com/image.png")' }} />
+
+// Gradients usage:
 <View style={{ backgroundImage: 'linear-gradient(45deg, blue, red)' }} />
 
 <View style={{ backgroundImage: 'radial-gradient(ellipse farthest-corner at 30% 40%, red, blue)' }} />
+
+<View style={{ backgroundImage: 'conic-gradient(from 45deg at 30% 70%, red, blue, red)' }} />
+
+// Combine multiple layers (the first one is drawn on top):
+<View style={{ backgroundImage: 'linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.6)), url("https://example.com/image.png")' }} />
 
 // 也支持 PlatformColor：
 <View
@@ -111,10 +119,11 @@ style={{
 
 - <a href={`https://github.com/react/react-native/blob/${getCoreBranchNameForCurrentVersion()}/packages/rn-tester/js/examples/LinearGradient/LinearGradientExample.js`}>LinearGradientExample.js</a>
 - <a href={`https://github.com/react/react-native/blob/${getCoreBranchNameForCurrentVersion()}/packages/rn-tester/js/examples/RadialGradient/RadialGradientExample.js`}>RadialGradientExample.js</a>
+- <a href={`https://github.com/react/react-native/blob/${getCoreBranchNameForCurrentVersion()}/packages/rn-tester/js/examples/BackgroundImage/BackgroundImageExample.js`}>BackgroundImageExample.js</a>
 
 | 类型                                                                                                                                                                                               |
-| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| string, array of objects: `{type: 'linear-gradient', direction: string, colorStops: object[] }`, `{type: 'radial-gradient', shape: string, position: object, size: string, colorStops: object[] }` |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 字符串、对象数组：`{type: 'linear-gradient', direction: string, colorStops: object[] }`、`{type: 'radial-gradient', shape: string, position: object, size: string, colorStops: object[] }`、`{type: 'conic-gradient', from: string, position: object, colorStops: object[] }` |
 
 ---
 
@@ -410,8 +419,8 @@ style={{
 ### `borderTopWidth`
 
 | 类型                     |
-| ------------------------ |
-| 数字，字符串（百分比值） |
+| ------ |
+| 数字 |
 
 ---
 
@@ -449,7 +458,7 @@ style={{
 
 ### `elevation` <div className="label android">Android</div>
 
-设置视图的高程，使用 Android 底层的 [elevation API](https://developer.android.com/training/material/shadows-clipping.html#Elevation)。这会给项目添加投影并影响重叠视图的 Z 轴顺序。仅支持 Android 5.0+，在早期版本上无效。
+设置视图的高程，使用 Android 底层的 [elevation API](https://developer.android.com/develop/ui/views/theming/shadows-clipping#Elevation)。这会给项目添加投影并影响重叠视图的 Z 轴顺序。仅支持 Android 5.0+，在早期版本上无效。
 
 | 类型 |
 | ---- |
@@ -529,17 +538,17 @@ style={{
 - `luminosity`: 创建一种具有源颜色亮度以及背景颜色色相和饱和度的颜色。这会产生与 Color 模式相反的效果。
 - `plus-lighter`: 将源色彩通道与目标色彩通道相加，并将每个通道限制在最大值。
 
-| 类型                                                                                                                                                                                                                                                   |
-| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| enum(`'normal'`, `'multiply'`, `'screen'`, `'overlay'`, `'darken'`, `'lighten'`, `'color-dodge'`, `'color-burn'`, `'hard-light'`, `'soft-light'`, `'difference'`, `'exclusion'`, `'hue'`, `'saturation'`, `'color'`, `'luminosity'`, `'plus-lighter'`) |
+| 类型 | 默认值 |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- |
+| enum(`'normal'`, `'multiply'`, `'screen'`, `'overlay'`, `'darken'`, `'lighten'`, `'color-dodge'`, `'color-burn'`, `'hard-light'`, `'soft-light'`, `'difference'`, `'exclusion'`, `'hue'`, `'saturation'`, `'color'`, `'luminosity'`, `'plus-lighter'`) | `'normal'` |
 
 ---
 
 ### `opacity`
 
-| 类型 |
-| ---- |
-| 数字 |
+| 类型 | 默认值 |
+| ------ | ------- |
+| number | `1.0`   |
 
 ---
 
@@ -579,9 +588,9 @@ style={{
 
 设置元素轮廓的样式。有关更多详细信息，请参阅 [Web 文档](https://developer.mozilla.org/en-US/docs/Web/CSS/outline-style)。
 
-| 类型                                     |
-| ---------------------------------------- |
-| 枚举 (`'solid'`, `'dotted'`, `'dashed'`) |
+| 类型 | 默认值 |
+| --------------------------------------- | --------- |
+| enum(`'solid'`, `'dotted'`, `'dashed'`) | `'solid'` |
 
 ---
 

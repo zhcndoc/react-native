@@ -45,4 +45,4 @@ const styles = StyleSheet.create({
 export default App;
 ```
 
-A complete example can be found in [`AppearanceExample.js`](https://github.com/facebook/react-native/blob/main/packages/rn-tester/js/examples/Appearance/AppearanceExample.js), which demonstrates using this hook together with React context to add support for light and dark themes to your app.
+A complete example can be found in [`AppearanceExample.js`](https://github.com/react/react-native/blob/main/packages/rn-tester/js/examples/Appearance/AppearanceExample.js), which demonstrates using this hook together with React context to add support for light and dark themes to your app.

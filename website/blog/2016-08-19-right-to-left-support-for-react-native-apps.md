@@ -9,7 +9,7 @@ tags: [engineering]
 
 发布应用到应用商店后，国际化是进一步扩大受众范围的下一步。全球有 20 多个国家和众多用户使用从右到左（RTL）语言。因此，支持 RTL 对他们来说非常必要。
 
-我们很高兴地宣布，React Native 已经改进，支持 RTL 布局。该功能现已在 [react-native](https://github.com/facebook/react-native) 主分支可用，并将在下一个发行候选版本中提供：[ `v0.33.0-rc`](https://github.com/facebook/react-native/releases)。
+我们很高兴地宣布，React Native 已经改进，支持 RTL 布局。该功能现已在 [react-native](https://github.com/react/react-native) 主分支可用，并将在下一个发行候选版本中提供：[ `v0.33.0-rc`](https://github.com/react/react-native/releases)。
 
 这涉及修改 [css-layout](https://github.com/facebook/css-layout) —— RN 使用的核心布局引擎，以及 RN 核心实现和特定的 OSS JS 组件以支持 RTL。
 
@@ -34,7 +34,7 @@ tags: [engineering]
 
 - [css-layout 对绝对定位的 RTL 支持](https://github.com/facebook/css-layout/commit/46c842c71a1232c3c78c4215275d104a389a9a0f)
 - 在 RN 核心实现中将 `left` 和 `right` 映射为 `start` 和 `end`，用于 shadow nodes
-- 并暴露了一个[桥接的工具模块](https://github.com/facebook/react-native/blob/f0fb228ec76ed49e6ed6d786d888e8113b8959a2/Libraries/Utilities/I18nManager.js)来帮助控制 RTL 布局
+- 并暴露了一个[桥接的工具模块](https://github.com/react/react-native/blob/f0fb228ec76ed49e6ed6d786d888e8113b8959a2/Libraries/Utilities/I18nManager.js)来帮助控制 RTL 布局
 
 有了这个更新，当你允许你的应用使用 RTL 布局时：
 
@@ -80,7 +80,7 @@ tags: [engineering]
 
 <img src="/blog/assets/rtl-demo-listitem-rtl.png" width="300" />
 
-不过，有些情况需要留意，你可能需要用到 [`I18nManager`](https://github.com/facebook/react-native/blob/f0fb228ec76ed49e6ed6d786d888e8113b8959a2/Libraries/Utilities/I18nManager.js)。 [`I18nManager`](https://github.com/facebook/react-native/blob/f0fb228ec76ed49e6ed6d786d888e8113b8959a2/Libraries/Utilities/I18nManager.js) 中有一个常量 `isRTL`，可以判断当前应用布局是否为 RTL，据此你可以做相应调整。
+不过，有些情况需要留意，你可能需要用到 [`I18nManager`](https://github.com/react/react-native/blob/f0fb228ec76ed49e6ed6d786d888e8113b8959a2/Libraries/Utilities/I18nManager.js)。 [`I18nManager`](https://github.com/react/react-native/blob/f0fb228ec76ed49e6ed6d786d888e8113b8959a2/Libraries/Utilities/I18nManager.js) 中有一个常量 `isRTL`，可以判断当前应用布局是否为 RTL，据此你可以做相应调整。
 
 #### 带有方向意义的图标
 
@@ -117,9 +117,9 @@ tags: [engineering]
 
 #### 手势和动画
 
-在 Android 和 iOS 开发中，当切换到 RTL 布局时，手势和动画会与 LTR 布局相反。当前在 RN 中，手势和动画不在核心代码层支持，而是在组件层。好消息是，部分组件今天已支持 RTL，如 [`SwipeableRow`](https://github.com/facebook/react-native/blob/38a6eec0db85a5204e85a9a92b4dee2db9641671/Libraries/Experimental/SwipeableRow/SwipeableRow.js) 和 [`NavigationExperimental`](https://github.com/facebook/react-native/tree/master/Libraries/NavigationExperimental)。但其他带有手势的组件还需手动支持 RTL。
+在 Android 和 iOS 开发中，当切换到 RTL 布局时，手势和动画会与 LTR 布局相反。当前在 RN 中，手势和动画不在核心代码层支持，而是在组件层。好消息是，部分组件今天已支持 RTL，如 [`SwipeableRow`](https://github.com/react/react-native/blob/38a6eec0db85a5204e85a9a92b4dee2db9641671/Libraries/Experimental/SwipeableRow/SwipeableRow.js) 和 [`NavigationExperimental`](https://github.com/react/react-native/tree/master/Libraries/NavigationExperimental)。但其他带有手势的组件还需手动支持 RTL。
 
-下面的示例说明了手势 RTL 支持，以 [`SwipeableRow`](https://github.com/facebook/react-native/blob/38a6eec0db85a5204e85a9a92b4dee2db9641671/Libraries/Experimental/SwipeableRow/SwipeableRow.js) 为例：
+下面的示例说明了手势 RTL 支持，以 [`SwipeableRow`](https://github.com/react/react-native/blob/38a6eec0db85a5204e85a9a92b4dee2db9641671/Libraries/Experimental/SwipeableRow/SwipeableRow.js) 为例：
 
 <p align="center">
   <img src="/blog/assets/rtl-demo-swipe-ltr.png" width={280} style={{margin: 10}} />
@@ -159,7 +159,7 @@ _animateBounceBack(duration: number): void {
 
 ## 维护支持 RTL 的应用
 
-即使在初始支持 RTL 的版本上线后，你可能还需对新功能进行迭代。为提高开发效率，[`I18nManager`](https://github.com/facebook/react-native/blob/f0fb228ec76ed49e6ed6d786d888e8113b8959a2/Libraries/Utilities/I18nManager.js) 提供了 `forceRTL()` 方法，可快速测试 RTL，无需修改设备语言。你可以在应用里提供一个简单开关。以下是 RNTester 中 RTL 示例的例子：
+即使在初始支持 RTL 的版本上线后，你可能还需对新功能进行迭代。为提高开发效率，[`I18nManager`](https://github.com/react/react-native/blob/f0fb228ec76ed49e6ed6d786d888e8113b8959a2/Libraries/Utilities/I18nManager.js) 提供了 `forceRTL()` 方法，可快速测试 RTL，无需修改设备语言。你可以在应用里提供一个简单开关。以下是 RNTester 中 RTL 示例的例子：
 
 <p align="center">
   <img src="/blog/assets/rtl-demo-forcertl.png" width="300" />
@@ -211,6 +211,6 @@ RTL 支持应该涵盖大部分应用用户体验，但目前仍有一些限制�
 
 ## 尝试一下吧！
 
-查看 `RNTester` 中的 [`RTLExample`](https://github.com/facebook/react-native/blob/master/packages/rn-tester/js/examples/RTL/RTLExample.js)，深入理解 RTL 支持，并告诉我们你的使用体验！
+查看 `RNTester` 中的 [`RTLExample`](https://github.com/react/react-native/blob/master/packages/rn-tester/js/examples/RTL/RTLExample.js)，深入理解 RTL 支持，并告诉我们你的使用体验！
 
 最后，感谢阅读！希望 React Native 的 RTL 支持能助你让应用走向国际，更好地成长！

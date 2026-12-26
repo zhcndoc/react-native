@@ -252,7 +252,7 @@ static spring(value, config): CompositeAnimation;
 
 请注意，你只能定义 bounciness/speed、tension/friction 或 stiffness/damping/mass 中的一组，而不能同时定义多组：
 
-friction/tension 或 bounciness/speed 选项与 [`Facebook Pop`](https://github.com/facebook/pop)、[Rebound](https://github.com/facebookarchive/rebound) 和 [Origami](https://origami.design/) 中的弹簧模型相匹配。
+friction/tension 或 bounciness/speed 选项与 [`Facebook Pop`](https://github.com/facebookarchive/pop)、[Rebound](https://github.com/facebookarchive/rebound) 和 [Origami](https://origami.design/) 中的弹簧模型相匹配。
 
 - `friction`：控制“弹性”/超调。默认 7。
 - `tension`：控制速度。默认 40。
@@ -539,3 +539,119 @@ static reset();
 ### `attachNativeEvent`
 
 用于将动画值以命令式 API 绑定到视图上的事件。若可能，优先使用带有 `useNativeDriver: true` 的 `Animated.event`。
+
+---
+
+## Hooks
+
+这些 Hook 只创建一次动画值，并在每次渲染时返回同一个实例，因此你无需使用 `useRef` 或 `useMemo`。
+
+### `useAnimatedColor()`
+
+```tsx
+useAnimatedColor(
+  initialValue?: ColorValue | RgbaAnimatedValue | RgbaValue | null,
+  config?: {useNativeDriver: boolean},
+): Animated.Color;
+```
+
+返回一个 `Animated.Color`，其值可通过 [`timing()`](animated#timing) 或 [`spring()`](animated#spring) 以动画方式过渡到另一个 `Animated.Color`，也可用于颜色样式属性。`initialValue` 的类型为 [`InputValue`](#inputvalue)，可以是颜色（例如 `'#ff0000'` 或 `'rgba(0, 0, 0, 0.5)'`），也可以是包含 `r`、`g`、`b` 和 `a` 值的对象。
+
+```tsx
+const backgroundColor = useAnimatedColor('#ffffff');
+
+Animated.timing(backgroundColor, {
+  toValue: new Animated.Color('#000000'),
+  duration: 300,
+  useNativeDriver: false,
+}).start();
+```
+
+---
+
+### `useAnimatedValue()`
+
+```tsx
+useAnimatedValue(initialValue: number, config?: AnimatedConfig): Animated.Value;
+```
+
+返回一个使用 `initialValue` 初始化的 [`Animated.Value`](animatedvalue)。
+
+```tsx
+const opacity = useAnimatedValue(0);
+```
+
+---
+
+### `useAnimatedValueXY()`
+
+```tsx
+useAnimatedValueXY(
+  initialValue: {x: number, y: number},
+  config?: AnimatedConfig,
+): Animated.ValueXY;
+```
+
+返回一个使用 `initialValue` 初始化的 [`Animated.ValueXY`](animatedvaluexy)。
+
+```tsx
+const position = useAnimatedValueXY({x: 0, y: 0});
+```
+
+---
+
+## 类型定义
+
+### InputValue
+
+[`useAnimatedColor()`](#useanimatedcolor) 和 `Animated.Color` 构造函数所接受的 `initialValue` 的类型。可以是[颜色](colors)、包含 `r`、`g`、`b` 和 `a` 数值的对象、包含 `r`、`g`、`b` 和 `a` 动画值的对象，也可以是 `null`/`undefined`。
+
+**示例：**
+
+```tsx
+// A color
+useAnimatedColor('rgba(255, 0, 0, 0.5)');
+
+// An RgbaValue
+useAnimatedColor({r: 255, g: 0, b: 0, a: 1});
+
+// An RgbaAnimatedValue
+useAnimatedColor({
+  r: new Animated.Value(255),
+  g: new Animated.Value(0),
+  b: new Animated.Value(0),
+  a: new Animated.Value(1),
+});
+```
+
+**取值：**
+
+#### `ColorValue`
+
+任意[颜色](colors)引用，例如颜色字符串（`'#ff0000'`、`'rgba(0, 0, 0, 0.5)'`）、[`PlatformColor`](platformcolor) 或 [`DynamicColorIOS`](dynamiccolorios) 值。
+
+#### `RgbaValue`
+
+包含颜色的红、绿、蓝和透明度通道的对象。所有键均为必填项。
+
+| 键 | 类型 | 可选 |
+| --- | ------ | -------- |
+| `r` | number | 否 |
+| `g` | number | 否 |
+| `b` | number | 否 |
+| `a` | number | 否 |
+
+#### `RgbaAnimatedValue`
+
+包含颜色的红、绿、蓝和透明度通道的对象，每个通道都是一个 [`Animated.Value`](animatedvalue)。所有键均为必填项。
+
+| 键 | 类型 | 可选 |
+| --- | ------------------------------- | -------- |
+| `r` | [Animated.Value](animatedvalue) | 否 |
+| `g` | [Animated.Value](animatedvalue) | 否 |
+| `b` | [Animated.Value](animatedvalue) | 否 |
+| `a` | [Animated.Value](animatedvalue) | 否 |
+
+#### `null` 和 `undefined`
+
+如果未指定值，颜色默认为不透明的黑色（`{r: 0, g: 0, b: 0, a: 1}`）。

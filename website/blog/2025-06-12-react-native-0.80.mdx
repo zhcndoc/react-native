@@ -83,7 +83,7 @@ React Native 的新架构自 [0.76 版本起默认启用](/blog/2024/10/23/the-n
 
 本次 React Native 发布随附最新稳定版 React：19.1.0。
 
-你可以在[发行说明](https://github.com/facebook/react/releases/tag/v19.1.0)中阅读 React 19.1.0 引入的新功能和 bug 修复详情。
+你可以在[发行说明](https://github.com/react/react/releases/tag/v19.1.0)中阅读 React 19.1.0 引入的新功能和 bug 修复详情。
 
 :::warning
 
@@ -105,7 +105,7 @@ React Native 0.80 是首个支持 React Native iOS 依赖部分预构建的版�
 
 根据我们在 M4 设备上的基准测试，启用该预构建后，iOS 构建速度大约提升了 12%。
 
-我们还观察到不少用户反馈的构建问题源于 React Native 第三方依赖（如 [#39568](https://github.com/facebook/react-native/issues/39568)），
+我们还观察到不少用户反馈的构建问题源于 React Native 第三方依赖（如 [#39568](https://github.com/react/react-native/issues/39568)），
 预构建第三方依赖有助于解决这类构建问题。
 
 请注意，这次预构建并非覆盖整个 React Native，而仅针对 Meta 并不直接控制的库，如 Folly 和 GLog。
@@ -172,7 +172,7 @@ React Native 0.80 是最后一个官方支持 JSC 的版本。未来 JSC 支持�
 
 在 0.80 版本中，该映射仍默认暴露 **所有 JavaScript 子路径**，因此不会造成较大的破坏性变更。但这可能会微妙地影响模块解析方式：
 
-- 在 Metro 打包器中，[平台特定扩展名](https://metrobundler.dev/docs/package-exports#replacing-platform-specific-extensions)不会自动对 `"exports"` 匹配进行扩展。我们提供了一些 shim 模块来兼容 ([#50426](https://github.com/facebook/react-native/pull/50426))。
+- 在 Metro 打包器中，[平台特定扩展名](https://metrobundler.dev/docs/package-exports#replacing-platform-specific-extensions)不会自动对 `"exports"` 匹配进行扩展。我们提供了一些 shim 模块来兼容 ([#50426](https://github.com/react/react-native/pull/50426))。
 - 在 Jest 中，深度导入的模拟能力可能受影响，可能需要更新测试。
 
 ### 其他破坏性变更
@@ -181,7 +181,7 @@ React Native 0.80 是最后一个官方支持 JSC 的版本。未来 JSC 支持�
 
 ### JS
 
-- 我们将 `eslint-plugin-react-hooks` 从 v4.6.0 升级到 v5.2.0（完整[更新日志](https://github.com/facebook/react/blob/main/packages/eslint-plugin-react-hooks/CHANGELOG.md)）。`react-hooks` 相关的 ESLint 规则可能新增错误提示，你需要修复或抑制这些警告。
+- 我们将 `eslint-plugin-react-hooks` 从 v4.6.0 升级到 v5.2.0（完整[更新日志](https://github.com/react/react/blob/main/packages/eslint-plugin-react-hooks/CHANGELOG.md)）。`react-hooks` 相关的 ESLint 规则可能新增错误提示，你需要修复或抑制这些警告。
 
 ### Android
 
@@ -201,7 +201,7 @@ React Native 0.80 是最后一个官方支持 JSC 的版本。未来 JSC 支持�
 
 - 删除了 RCTUtils.h 中的 `RCTFloorPixelValue` 字段 —— 该方法未被 React Native 使用，故已移除。
 
-更多细小的破坏性变更请参考 [0.80 版本 CHANGELOG](https://github.com/facebook/react-native/blob/main/CHANGELOG.md#v0800)。
+更多细小的破坏性变更请参考 [0.80 版本 CHANGELOG](https://github.com/react/react-native/blob/main/CHANGELOG.md#v0800)。
 
 ## 致谢
 

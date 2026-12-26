@@ -14,7 +14,7 @@ React Native 允许社区在新功能设计和实现接近完成时，即使还�
 此外，React Native 不使用 `@canary` 或 `@experimental` 这些 NPM 标签，因为发布级别适用于 React Native 的稳定版本和夜间版本。
 :::
 
-另外，将发布级别设置为 `EXPERIMENTAL` 或 `CANARY` 并不会导致使用 `react@nightly` 或 `react@canary`，这是由于 react-native 如何使用 React 版本的机制决定的（[你可以在这里了解更多](https://github.com/facebook/react-native/blob/main/packages/react-native/Libraries/Renderer/README.md#react--react-native-versions)）。
+另外，将发布级别设置为 `EXPERIMENTAL` 或 `CANARY` 并不会导致使用 `react@nightly` 或 `react@canary`，这是由于 react-native 如何使用 React 版本的机制决定的（[你可以在这里了解更多](https://github.com/react/react-native/blob/main/packages/react-native/Libraries/Renderer/README.md#react--react-native-versions)）。
 
 ## 何时使用各发布级别
 

@@ -21,7 +21,7 @@ title: 内置 Hermes
 
 历史上，React Native 和 Hermes 有两个 **独立的发布流程** 和不同的版本号。不同的发布版本及版本号引起了社区混淆，因为不清楚某个 Hermes 版本是否兼容某个 React Native 版本（例如你需要知道 Hermes 0.11.0 只兼容 React Native 0.68.0 等）。
 
-Hermes 和 React Native 共享 JSI 代码（[Hermes 代码位置](https://github.com/facebook/hermes/tree/main/API/jsi/jsi) 和 [React Native 代码位置](https://github.com/react/react-native/tree/main/packages/react-native/ReactCommon/jsi/jsi)）。如果两个仓库中的 JSI 版本不同步，Hermes 构建版本将无法兼容 React Native 构建版本。你可以在[此处](https://github.com/react-native-community/discussions-and-proposals/issues/257)了解更多关于 ABI 不兼容问题的信息。
+Hermes 和 React Native 共享 JSI 代码（[Hermes 代码位置](https://github.com/meta/hermes/tree/main/API/jsi/jsi) 和 [React Native 代码位置](https://github.com/react/react-native/tree/main/packages/react-native/ReactCommon/jsi/jsi)）。如果两个仓库中的 JSI 版本不同步，Hermes 构建版本将无法兼容 React Native 构建版本。你可以在[此处](https://github.com/react-native-community/discussions-and-proposals/issues/257)了解更多关于 ABI 不兼容问题的信息。
 
 为了解决这个问题，我们扩展了 React Native 的发布流程以下载和构建 Hermes，确保构建 Hermes 时只使用一份 JSI 代码。
 
@@ -166,6 +166,6 @@ Hermes 会作为 CircleCI 上 `build_hermes_macos` 任务的一部分构建。�
 
 我们强调这本质是 Hermes 构建位置以及两个仓库代码同步方式的组织变更，上层用户体验应该是完全透明的。
 
-历史上，我们会为特定 React Native 版本切分 Hermes 发布版本（例如 [`v0.11.0 用于 RN0.68.x`](https://github.com/facebook/hermes/releases/tag/v0.11.0)）。
+历史上，我们会为特定 React Native 版本切分 Hermes 发布版本（例如 [`v0.11.0 用于 RN0.68.x`](https://github.com/meta/hermes/releases/tag/v0.11.0)）。
 
 采用“内置 Hermes”后，你可以依赖一个 tag，代表某个 React Native 版本对应的 Hermes 版本。

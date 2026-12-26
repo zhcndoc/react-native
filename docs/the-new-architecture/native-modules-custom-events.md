@@ -249,7 +249,7 @@ export default App;
 
 有几个相关的改动值得关注：
 
-1. 你需要从 `react-native` 导入 `EventSubscription` 类型来处理 `EventSubscription`
+1. 你需要从 `react-native` 导入 [`EventSubscription`](../eventsubscription) 类型来处理 `EventSubscription`
 2. 你需要使用 `useRef` 来跟踪 `EventSubscription` 引用
 3. 你通过 `useEffect` Hook 注册监听器。`onKeyAdded` 函数接收一个参数为 `KeyValuePair` 类型对象的回调函数。
 4. 添加到 `onKeyAdded` 的回调会在事件从 Native 发到 JS 的每一次触发时执行。

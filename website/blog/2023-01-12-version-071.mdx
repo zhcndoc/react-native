@@ -19,7 +19,7 @@ date: 2023-01-12
 {/* truncate */}
 
 :::info
-完整更新列表请查看 [CHANGELOG.md](https://github.com/facebook/react-native/blob/main/CHANGELOG.md#v071)。
+完整更新列表请查看 [CHANGELOG.md](https://github.com/react/react-native/blob/main/CHANGELOG.md#v071)。
 :::
 
 ## 默认使用 TypeScript
@@ -80,7 +80,7 @@ date: 2023-01-12
 
 我们也新增了 `aria-hidden`、`aria-live`、`role` 和 `tabIndex` 的等效 Web 行为。
 
-详情请参见此 [issue](https://github.com/facebook/react-native/issues/34424)。
+详情请参见此 [issue](https://github.com/react/react-native/issues/34424)。
 
 #### 组件特定行为
 
@@ -89,7 +89,7 @@ date: 2023-01-12
 - **Image** 组件新增属性：`alt`、`tintColor`、`crossOrigin`、`height`、`referrerPolicy`、`src`、`srcSet`、`width`。
 - **TextInput** 组件新增属性：`autoComplete`、`enterKeyHint`、`inputMode`、`readOnly`、`rows`。
 
-详情请参见此 [issue](https://github.com/facebook/react-native/issues/34424)。
+详情请参见此 [issue](https://github.com/react/react-native/issues/34424)。
 
 #### 样式
 
@@ -107,7 +107,7 @@ date: 2023-01-12
 - [`userSelect`](https://developer.mozilla.org/en-US/docs/Web/CSS/user-select)
 - [`verticalAlign`](https://reactnative.dev/docs/text-style-props#verticalalign-android)
 
-详情请参见此 [issue](https://github.com/facebook/react-native/issues/34425)。
+详情请参见此 [issue](https://github.com/react/react-native/issues/34425)。
 
 #### 事件
 
@@ -146,7 +146,7 @@ ReactNativeFeatureFlags.shouldPressibilityUseW3CPointerEventsForHover =
 
 React Native 的 PropTypes 类型，如 `ViewPropTypes` 和 `Text.propTypes`，在 0.66 版本时被废弃，访问它们会打印弃用警告。而在 0.68 版本移除后，许多开发者在升级到最新版本时遇到了报错。
 
-经过调查，我们发现两个问题导致社区对该弃用警告采取行动不够。一是弃用警告并不总是明确有效，用户因此忽视了它们（[问题一](https://github.com/facebook/react-native/pull/34650)、[问题二](https://github.com/react-native-community/cli/pull/1699)）。二是弃用警告被 `LogBox.ignoreLogs` 错误地过滤了（[相关提交](https://github.com/facebook/react-native/commit/fa2842d)）。这两个问题现已修复，但我们希望用户有更多时间升级并迁移代码以避免使用已废弃的接口。
+经过调查，我们发现两个问题导致社区对该弃用警告采取行动不够。一是弃用警告并不总是明确有效，用户因此忽视了它们（[问题一](https://github.com/react/react-native/pull/34650)、[问题二](https://github.com/react-native-community/cli/pull/1699)）。二是弃用警告被 `LogBox.ignoreLogs` 错误地过滤了（[相关提交](https://github.com/react/react-native/commit/fa2842d)）。这两个问题现已修复，但我们希望用户有更多时间升级并迁移代码以避免使用已废弃的接口。
 
 因此，本次版本中我们恢复了 React Native 的 PropTypes，以方便用户升级和迁移。`deprecated-react-native-prop-types` 包也更新支持 0.71 的所有 PropTypes。未来我们仍计划继续废弃并再次移除这些类型，届时社区遇到的问题预期会大幅减少。
 
@@ -180,9 +180,11 @@ React Native 的 PropTypes 类型，如 `ViewPropTypes` 和 `Text.propTypes`，�
 
 - **改进 Source Maps**：通过 Metro 从网络加载 Source Maps，我们恢复了在最近版本的 Chrome DevTools（不依赖 Flipper）中使用 Source Maps 的能力。
 - **提升 `JSON.parse` 性能**：此次升级包括对 `JSON.parse` 性能的优化，最高提升可达 30%。
-- **支持 `.at()` 方法**：Hermes 现支持 [String](https://github.com/facebook/hermes/issues/823)、`TypedArray` 和 `Array` 的 `.at()` 方法。
+- **支持 `.at()` 方法**：Hermes 现支持 [String](https://github.com/meta/hermes/issues/823)、`TypedArray` 和 `Array` 的 `.at()` 方法。
 
 完整更新列表请参考 [Road to 71 issue](https://github.com/reactwg/react-native-releases/discussions/41#discussioncomment-4089256)。
+
+<a id="new-architecture"></a>
 
 ### 新架构
 
@@ -204,9 +206,9 @@ React Native 的 PropTypes 类型，如 `ViewPropTypes` 和 `Text.propTypes`，�
 
 ## 破坏性变更
 
-- **控制台日志行为变更**：`LogBox.ignoreLog` 不再过滤控制台日志。你之前用 LogBox 静音的日志将重新显示。详情见 [该评论](https://github.com/facebook/react-native/pull/34476#issuecomment-1240667794)。
-- **移除 AsyncStorage 和 MaskedViewIOS**：这两个组件自 [0.59](https://github.com/facebook/react-native/blob/main/CHANGELOG.md#deprecated-8) 版本起即被弃用，现全面移除。可参考 [React Native Directory](https://reactnative.directory/) 中社区维护的替代库。
-- **JSCRuntime 移至 react-jsc**：react-jsi 被拆分为 react-jsc 和 react-jsi。如使用 JSCRuntime，请将 react-jsc 添加为依赖 ([提交](https://github.com/facebook/react-native/commit/6b129d81ed8cab301775d2a04971e255df9290de))。
+- **控制台日志行为变更**：`LogBox.ignoreLog` 不再过滤控制台日志。你之前用 LogBox 静音的日志将重新显示。详情见 [该评论](https://github.com/react/react-native/pull/34476#issuecomment-1240667794)。
+- **移除 AsyncStorage 和 MaskedViewIOS**：这两个组件自 [0.59](https://github.com/react/react-native/blob/main/CHANGELOG.md#deprecated-8) 版本起即被弃用，现全面移除。可参考 [React Native Directory](https://reactnative.directory/) 中社区维护的替代库。
+- **JSCRuntime 移至 react-jsc**：react-jsi 被拆分为 react-jsc 和 react-jsi。如使用 JSCRuntime，请将 react-jsc 添加为依赖 ([提交](https://github.com/react/react-native/commit/6b129d81ed8cab301775d2a04971e255df9290de))。
 
 ## 致谢
 

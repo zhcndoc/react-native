@@ -31,6 +31,8 @@ React Native 会按固定节奏发布稳定版。
 
 对于每一项破坏性变更，我们承诺解释其背后的原因，尽可能提供替代 API，并将对最终用户的影响降到最低。
 
+<a id="what-is-a-breaking-change"></a>
+
 ### 什么是破坏性变更？
 
 我们将以下情况视为 React Native 的破坏性变更：
@@ -56,6 +58,7 @@ React Native 会按固定节奏发布稳定版。
   - 同样，如果你访问像 `__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED` 或 `__reactInternalInstance$uk43rzhitjg` 这样的内部属性名，也没有任何保证。后果自负。
   - 标注为 `@FrameworkAPI` 的类也被视为内部 API
 - 对工具/开发 API 的更改：React Native 的一些公共 API 是预留给框架和其他工具集成使用的。例如，部分 Metro API 或 React Native DevTools API 预期仅供其他框架或工具使用。对这些 API 的更改会直接与受影响的工具讨论，不视为破坏性变更（我们不会在发布博文中广泛通知）。
+- 旧架构 API 的变更：从 [React Native 0.82](/blog/2025/10/08/react-native-0.82#new-architecture-only) 开始，已无法再启用旧架构（也称为传统架构）。应用和库都不应再依赖旧架构 API，因此我们可能会修改或移除这些 API，而不将其视为破坏性变更。
 - 开发警告：由于警告不会影响运行时行为，我们可能会在任意版本之间新增警告或修改现有警告。
 
 如果我们预计某项变更会在社区中造成广泛问题，我们仍会尽最大努力为整个生态提供渐进式迁移路径。

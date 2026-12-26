@@ -44,7 +44,7 @@ $ ./gradlew :app:assembleDebug -PreactNativeArchitectures=x86,x86_64
 
 如果你希望在 CI 中构建 Android App 并用一个矩阵方式并行构建不同架构，这会非常有用。
 
-你也可以在本地通过项目 [顶层文件夹](https://github.com/facebook/react-native/blob/19cf70266eb8ca151aa0cc46ac4c09cb987b2ceb/template/android/gradle.properties#L30-L33) 的 `gradle.properties` 文件覆盖这个值：
+你也可以在本地通过项目 [顶层文件夹](https://github.com/react/react-native/blob/19cf70266eb8ca151aa0cc46ac4c09cb987b2ceb/template/android/gradle.properties#L30-L33) 的 `gradle.properties` 文件覆盖这个值：
 
 ```
 # 使用该属性指定你想要构建的架构。
@@ -152,7 +152,7 @@ Primary storage:
 
 ```ruby
   post_install do |installer|
-    # https://github.com/facebook/react-native/blob/main/packages/react-native/scripts/react_native_pods.rb#L197-L202
+    # https://github.com/react/react-native/blob/main/packages/react-native/scripts/react_native_pods.rb#L197-L202
     react_native_post_install(
       installer,
       config[:reactNativePath],

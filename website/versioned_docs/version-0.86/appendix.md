@@ -10,6 +10,8 @@
 - **Legacy Native Components** - 运行在旧版 React Native 架构上的组件。
 - **Legacy Native Modules** - 运行在旧版 React Native 架构上的模块。
 
+<a id="ii-codegen-typings"></a>
+
 ## II. Codegen 类型
 
 你可以将以下表格作为参考，了解支持哪些类型，以及它们在各个平台上的映射方式：

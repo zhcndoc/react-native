@@ -76,7 +76,7 @@ cliFile = file("../node_modules/react-native/cli.js")
 
 ### `debuggableVariants`
 
-这是可调试的变体列表（关于变体的更多信息，请参见 [使用变体](#using-variants)）。
+这是可调试的变体列表（关于变体的更多信息，请参见 [使用变体](#using-flavors--build-variants)）。
 
 默认情况下，插件仅把 `debug` 视为 `debuggableVariants`，`release` 则不属于。如果你有其他变体（例如 `staging`、`lite` 等），需要相应调整。
 
@@ -155,6 +155,8 @@ hermesFlags = ["-O", "-output-source-map"]
 禁用 `.bundle` 压缩可直接内存映射到 RAM，从而提升启动速度，但会增加磁盘上的应用体积。请注意 `.apk` 的下载体积基本不受影响，因为 `.apk` 在下载前会被压缩。
 
 默认此项为禁用，除非你非常在意应用磁盘空间，否则不建议开启。
+
+<a id="using-flavors--build-variants"></a>
 
 ## 使用 Flavors 和构建变体
 

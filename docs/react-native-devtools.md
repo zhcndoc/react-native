@@ -5,7 +5,7 @@ title: React Native DevTools
 
 import Tabs from '@theme/Tabs'; import TabItem from '@theme/TabItem'; import constants from '@site/core/TabsConstants';
 
-React Native DevTools 是我们为 React Native 打造的现代调试体验。它从零开始构建，旨在相比以往的调试方式实现更深度的集成、更高的准确性和更强的可靠性。
+React Native DevTools 为 React Native 提供了现代化的调试体验，让你可以检查 JavaScript 执行情况、性能、React 功能等。
 
 ![React Native DevTools 打开的“欢迎”面板](/docs/assets/debugging-rndt-welcome-083.jpg)
 
@@ -57,7 +57,7 @@ React Native DevTools 基于 Chrome DevTools 前端构建。如果你有 Web 开
 - 在文本编辑器中使用 `debugger;` 语句，可以快速设置断点。通过快速刷新，该断点会立即传递到设备。
 - 断点有多种类型！例如，[条件断点和日志点](https://developer.chrome.com/docs/devtools/javascript/breakpoints#overview)。
 
-### 网络 <div className="label primary">自 0.83 起</div>
+### 网络
 
 ![React Native DevTools Network 面板中的网络请求](/docs/assets/debugging-rndt-network.jpg)
 
@@ -66,36 +66,28 @@ React Native DevTools 基于 Chrome DevTools 前端构建。如果你有 Web 开
 DevTools 打开时会自动记录网络请求。我们支持 Chrome 的大多数功能，但存在一些例外情况。详见下文。
 
 <details>
-<summary><strong>💡 网络事件覆盖范围、Expo 支持</strong></summary>
+<summary><strong>💡 网络事件的覆盖范围与限制</strong></summary>
 
 **捕获哪些网络事件？**
 
-目前，我们会记录所有通过 `fetch()`、`XMLHttpRequest` 和 `<Image>` 发出的网络调用，未来还将支持自定义网络库，例如 Expo Fetch。
+React Native 会记录通过 `fetch()`、`XMLHttpRequest`、`WebSocket` 和 `<Image>` 发起的所有网络调用。
 
-**Expo 网络的差异**
+WebSocket 连接会显示握手标头，以及发送和接收的每条消息。与 HTTP 请求不同，WebSocket 事件不会显示在性能面板中。
 
-因此，使用 Expo 的应用仍会看到“Expo Network”面板——这是 Expo 框架的独立实现，会记录这些额外的请求来源，但功能略有减少。
+**Expo 支持**
 
-- 支持 Expo 特有的网络事件。
-- 不支持请求发起方。
-- 不支持与“性能”面板集成。
-
-我们正在与 Expo 合作，计划在未来版本中将 Expo Fetch 和第三方网络库集成到新的网络检查管线中。
+从 Expo SDK 59 开始，使用 Expo 的应用可以使用完整的网络面板。除上述来源外，还会记录通过 `expo/fetch`、`expo-image` 和 `expo-asset` 发出的请求。
 
 **尚未实现的功能**
 
-发布时，React Native 还不支持以下功能：
+以下是 React Native 尚不支持的功能：
 
-- WebSocket 事件
 - 网络响应模拟
 - 模拟网络限速
 
-</details>
+**响应预览缓冲区大小**
 
-<details>
-<summary><strong>💡 响应预览缓冲区大小</strong></summary>
-
-如果你正在检查大量响应数据，请注意，响应预览会缓存在设备端缓冲区中，最大容量为 100MB。这意味着如果缓存过大，我们可能会清除响应预览（但不会清除元数据），清除顺序为最早的请求优先。
+如果正在检查大量响应数据，请注意，响应预览会缓存在设备上最大容量为 100MB 的缓冲区中。这意味着当缓存过大时，响应预览可能会从最早的请求开始被移除，元数据则会保留。
 
 </details>
 
@@ -104,9 +96,9 @@ DevTools 打开时会自动记录网络请求。我们支持 Chrome 的大多数
 - 使用“发起方”标签页查看应用中发起网络请求的位置对应的调用堆栈。
 - 网络事件也会显示在“性能”面板的“网络”轨道中。
 
-### 性能 <div className="label primary">自 0.83 起</div>
+### 性能
 
-![React Native DevTools Performance 面板中的性能跟踪记录](/docs/assets/debugging-rndt-performance.jpg)
+![React Native DevTools 性能面板中包含屏幕截图的性能跟踪记录](/docs/assets/debugging-rndt-performance-filmstrip.jpg)
 
 性能跟踪功能允许你在应用中记录性能会话，以了解 JavaScript 代码的运行方式，以及哪些操作耗时最长。在 React Native 中，我们会在单个性能时间线中显示 JavaScript 执行、React 性能轨道、网络事件以及自定义的[用户计时](https://developer.mozilla.org/en-US/docs/Web/API/Performance_API/User_timing)。
 
@@ -136,7 +128,7 @@ DevTools 打开时会自动记录网络请求。我们支持 Chrome 的大多数
 
 ## React DevTools 功能
 
-在集成的 Components 和 Profiler 面板中，你将找到 [React DevTools](https://react.dev/learn/react-developer-tools) 浏览器扩展的所有功能。这些功能可以在 React Native DevTools 中无缝运行。
+集成的 Components、Profiler 和 Suspense 面板提供了 [React DevTools](https://react.dev/learn/react-developer-tools) 浏览器扩展的全部功能。这些功能可以在 React Native DevTools 中无缝使用。
 
 ### React Components
 
@@ -171,6 +163,15 @@ React Components 面板允许你检查和更新已渲染的 React 组件树。
 React Profiler 面板允许你录制性能分析结果，以了解组件渲染和 React 提交的耗时。
 
 如需了解更多信息，请参阅[原始的 2018 年指南](https://legacy.reactjs.org/blog/2018/09/10/introducing-the-react-profiler.html#reading-performance-data)（请注意，其中部分内容可能已经过时）。
+
+### React Suspense <div className="label primary">自 0.90 起</div>
+
+![在 React Suspense 面板中选择一个 Suspense 边界，旁边显示着设备](/docs/assets/debugging-rndt-react-suspense.jpg)
+
+React Suspense 面板可以让你检查应用中的 [`<Suspense>`](https://react.dev/reference/react/Suspense) 边界，并了解导致各个边界挂起的原因。
+
+- 边界图会按照各个边界在屏幕上的位置展示它们，下方的时间线则依次展示各边界显示内容的顺序。
+- 选择一个边界即可查看导致它挂起的原因，例如某个 `React.lazy()` 组件，或通过 `use()` 读取的 Promise。
 
 ## 重新连接开发者工具
 

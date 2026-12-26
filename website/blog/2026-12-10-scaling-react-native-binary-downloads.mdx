@@ -1,0 +1,61 @@
+---
+title: '使用 Maven 代理应对 React Native 二进制文件下载量的增长'
+authors: [kmagiera]
+tags: [announcement]
+date: 2026-12-10
+image: /blog/assets/maven-proxy-card.png
+---
+
+import ThemedImage from '@theme/ThemedImage';
+
+我们在 `repo.reactnative.dev` 上推出了缓存代理，帮助分发 React Native 的预编译二进制文件。随着需求增长，我们在 React 基金会的支持下与 Sonatype 合作，改变这些文件的分发方式。目前，该代理每周已提供超过 240 TB 的数据，处理超过 1,200 万次请求。
+
+{/* truncate */}
+
+## 编程智能体加速下载量增长
+
+React Native 的下载流量和安装次数持续增长，过去一年增速尤为明显。2025 年 11 月，react-native 包在 npm 上的日均下载量为 63 万次，到 2026 年 11 月已达 305 万次。我们认为，开发者使用 AI 编程智能体是增长的一大原因。编程智能体降低了开发应用的门槛，无论是个人应用、概念验证还是新产品，新项目的数量都在加速增长。项目越多，每天合入的提交越多，CI 系统的工作量就越大，而 CI 正是下载依赖的常见来源。此外，智能体的工作更容易并行开展。一个开发者同时使用多个智能体，产生的下载量可能远超以往，因为每个智能体都会在工作中安装依赖或构建应用，而且往往在全新的云端沙箱或 CI 运行器中完成这些工作。
+
+<figure>
+  <ThemedImage
+    alt="react-native 包在 npm 上各月日均下载量的柱状图，从 2020 年 1 月的约 4.4 万次增至 2025 年 11 月的 63 万次，再到 2026 年 11 月的 305 万次。"
+    sources={{
+      light: '/blog/assets/maven-proxy-npm-downloads.svg',
+      dark: '/blog/assets/maven-proxy-npm-downloads_dark.svg',
+    }}
+  />
+  <figcaption>
+    react-native 包在 npm 上各月的日均下载量。
+  </figcaption>
+</figure>
+
+## 大规模分发预编译二进制文件
+
+使用预编译二进制文件后，构建时就无需从源码编译 React Native，因此开发者的本机和 CI 都能更快地完成构建。Android 开发者已经受益多年，[React Native 0.71 引入了通过 Maven Central 分发的模式](/blog/2023/01/12/version-071#new-architecture)，同时也缩短了新架构的构建时间。最近，我们还将这些优势带到了 iOS 上，从 0.80 中的预编译依赖，到 [0.81 中的预编译 React Native](/blog/2025/08/12/react-native-0.81#experimental-precompiled-ios-builds)，再到 [0.84 中默认启用此功能](/blog/2026/02/11/react-native-0.84#precompiled-binaries-on-ios-by-default)。
+
+[Maven Central](https://central.sonatype.com/) 在提供这些二进制文件方面发挥了重要作用。运营该仓库的 [Sonatype](https://www.sonatype.com/) 一直是支持 React Native 的出色合作伙伴。不过，分发我们的原生产物与分发 Maven Central 最初面向的 Java 包，给仓库带来的负载有很大差异。
+
+差异很大程度上来自开发阶段所需交付的内容。原生调试符号占用的空间可能比编译后的代码本身还大，而且包中包含面向多种架构的二进制文件。举例来说，React Native 核心的 Android 发布版库[在 ARM64 上约为 **7 MB**](https://zenn.dev/tellernovel_inc/articles/77c6fde8451e03)，而完整的 [React Native 0.86.3 Android 调试包](https://repo.maven.apache.org/maven2/com/facebook/react/react-android/0.86.3/)下载量约为 **279 MB**。开发包包含在不同架构上构建和调试所需的代码和符号，发布版应用则只包含目标设备所需的代码。
+
+编程智能体推动下载量增长的同时，我们发布 React Native 和 Hermes 新版本的频率也在提高。除了现有版本，我们还需要托管和分发越来越多的产物。如此大规模地分发这些大文件，给 Maven Central 带来了沉重的带宽和成本负担。我们需要与 Sonatype 一起找到一种无需改动 React Native 本身就能减轻 Maven Central 基础设施负担的办法，以便继续为现有版本分发产物，其中就包括下载流量最大的那些版本。
+
+## 接手二进制文件的分发工作
+
+支持 React Native 开发者赖以工作的基础设施，是 React 基金会的职责之一。在基金会支持下，我们搭建了 `repo.reactnative.dev`，并与 Sonatype 合作，将 React Native 和 Hermes 二进制文件的分发工作转移到我们的仓库，同时确保现有构建流程照常运行。
+
+这项迁移已经完成。Maven Central 会[自动将这些二进制文件的请求重定向](https://central.sonatype.org/faq/429-operational-dependencies/#known-redirected-artifacts)到 `repo.reactnative.dev`，所以无论你是在本地还是在 CI 中构建 React Native，现在拿到的二进制文件都已经由我们的基础设施提供。你无需更新任何依赖 URL，也没有额外的安装步骤。如果你没有察觉这一变化，那正是我们希望达到的效果。
+
+<figure>
+  <ThemedImage
+    alt="2026 年 8 月 30 日至 12 月 9 日 repo.reactnative.dev 的每日请求数和数据分发量图表。请求数从每天几千次增至超过两百万次，数据分发量增至每天超过 40 TB，周末有所下降。"
+    sources={{
+      light: '/blog/assets/maven-proxy-traffic.svg',
+      dark: '/blog/assets/maven-proxy-traffic_dark.svg',
+    }}
+  />
+  <figcaption>
+    repo.reactnative.dev 每天处理的请求数和分发的数据量。
+  </figcaption>
+</figure>
+
+在繁忙的日子里，这个仓库每天为全球的开发者和 CI 系统处理**超过两百万次请求**，分发超过 **40 TB 的数据**。感谢 Sonatype 为此提供帮助，并持续支持 React Native。这项工作是 React 基金会投入资源建设基础设施的方式之一，每位 React Native 用户都依赖这些基础设施。

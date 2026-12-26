@@ -248,7 +248,7 @@ static spring(value, config): CompositeAnimation;
 - 张力/摩擦（tension/friction）
 - 刚度/阻尼/质量（stiffness/damping/mass）
 
-张力/摩擦或弹性/速度选项对应于 [`Facebook Pop`](https://github.com/facebook/pop)、[Rebound](https://github.com/facebookarchive/rebound)、[Origami](https://origami.design/) 中的弹簧模型。
+张力/摩擦或弹性/速度选项对应于 [`Facebook Pop`](https://github.com/facebookarchive/pop)、[Rebound](https://github.com/facebookarchive/rebound)、[Origami](https://origami.design/) 中的弹簧模型。
 
 - `friction`: 控制反弹/超越量。默认 7。
 - `tension`: 控制速度。默认 40。
@@ -535,3 +535,21 @@ Makes any React component animatable. Used to create `Animated.View` and similar
 ### `attachNativeEvent`
 
 An imperative API used to bind animated values to view events. Prefer `Animated.event` with `useNativeDriver: true` whenever possible.
+
+---
+
+## Hooks
+
+此 Hook 只创建一次动画值，并在每次渲染时返回同一个实例，因此你无需使用 `useRef` 或 `useMemo`。
+
+### `useAnimatedValue()`
+
+```tsx
+useAnimatedValue(initialValue: number, config?: AnimatedConfig): Animated.Value;
+```
+
+返回一个使用 `initialValue` 初始化的 [`Animated.Value`](animatedvalue)。
+
+```tsx
+const opacity = useAnimatedValue(0);
+```

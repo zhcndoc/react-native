@@ -23,7 +23,7 @@ React Native 月度会议持续进行！以下是各团队的会议记录：
 - 即将发布 SDK 21，支持 react-native 0.48.3，同时带来一系列修复、稳定性提升和新功能，包括视频录制、新的启动屏 API、支持 `react-native-gesture-handler` 以及改进的错误处理。
 - 关于 [react-native-gesture-handler](https://github.com/kmagiera/react-native-gesture-handler)，[Krzysztof Magiera](https://github.com/kmagiera) 来自 [Software Mansion](https://swmansion.com/) 持续推进此项目，我们协助测试并资助了部分开发时间。SDK 21 集成该功能后，大家可以在 Snack 中轻松试用，非常期待大家的创意展现。
 - 关于改进的错误日志和处理——详情可见[这段 Expo 内部 PR 的 gist](https://gist.github.com/brentvatne/00407710a854627aa021fdf90490b958)（特别是“问题2”部分），以及[这次提交](https://github.com/expo/xdl/commit/1d62eca293dfb867fc0afc920c3dad94b7209987)，它处理了导入 npm 标准库模块失败的情况。React Native 有很多机会在上游改进错误信息，我们会持续推动相关 PR，也欢迎社区加入。
-- [native.directory](https://native.directory/) 持续增长，你可以从[GitHub 仓库](https://github.com/react-community/native-directory)添加你的项目。
+- [React Native Directory](https://reactnative.directory/) 仍在不断壮大，你可以通过 [GitHub 仓库](https://github.com/react-community/native-directory)添加自己的项目。
 - 参加北美各地的黑客马拉松活动，包括 [PennApps](https://pennapps.com/)、[Hack The North](https://hackthenorth.com/)、[HackMIT](https://hackmit.org/) 以及即将到来的 [MHacks](https://mhacks.org/)。
 
 ### Facebook

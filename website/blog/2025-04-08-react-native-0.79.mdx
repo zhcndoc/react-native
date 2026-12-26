@@ -25,7 +25,7 @@ date: 2025-04-08
 
 ### Metro：更快的启动和 package exports 支持
 
-本次发布包含了 [Metro 0.82](https://github.com/facebook/metro/releases/tag/v0.82.0) 版本。该版本引入了延迟哈希技术，提升了首次执行 `yarn start` 的速度，通常提高 3 倍以上（大型项目和 monorepos 中提升更明显），为日常开发体验与 CI 构建带来加速。
+本次发布包含了 [Metro 0.82](https://github.com/react/metro/releases/tag/v0.82.0) 版本。该版本引入了延迟哈希技术，提升了首次执行 `yarn start` 的速度，通常提高 3 倍以上（大型项目和 monorepos 中提升更明显），为日常开发体验与 CI 构建带来加速。
 
 ![metro 启动速度对比](../static/blog/assets/0.79-metro-startup-comparison.gif)
 
@@ -41,7 +41,7 @@ date: 2025-04-08
 
 如遇问题：
 
-- 请升级至 Metro [0.81.5 热修复版本](https://github.com/facebook/metro/releases/tag/v0.81.5)，或通过设置 [`resolver.unstable_enablePackageExports = false`](https://metrobundler.dev/docs/configuration/#unstable_enablepackageexports-experimental) 来禁用该功能。
+- 请升级至 Metro [0.81.5 热修复版本](https://github.com/react/metro/releases/tag/v0.81.5)，或通过设置 [`resolver.unstable_enablePackageExports = false`](https://metrobundler.dev/docs/configuration/#unstable_enablepackageexports-experimental) 来禁用该功能。
 - 更多受影响的包及后续更新，请参考 [expo/expo#36551](https://github.com/expo/expo/discussions/36551)。
 
 :::
@@ -155,7 +155,7 @@ react {
 
 为使 JavaScript 代码现代化，我们更新了 `react-native` 内部若干实现模块，统一使用 `export` 语法代替 `module.exports`。
 
-共更新约 **46 个 API**，详情见 [变更日志](https://github.com/facebook/react-native/blob/main/CHANGELOG.md#v0790)。
+共更新约 **46 个 API**，详情见 [变更日志](https://github.com/react/react-native/blob/main/CHANGELOG.md#v0790)。
 
 此更改对现有导入有细微影响：
 
@@ -221,9 +221,9 @@ import {ImageBackground} from 'react-native';
 - **无单位的长度值（unitless）在 box-shadow 和 filter 中无效**：
   - 为增强 React Native 与 CSS/Web 标准的兼容性，现不再支持 box-shadow 和 filter 中无单位的长度值。例如，`box-shadow: 1 1 black` 不再生效，应指定单位如 `1px 1px black`。
 - **从 normalize-color 中移除错误的 hwb() 语法支持**：
-  - 为了符合 CSS/Web 规范，限制了对非法 hwb() 语法的支持。历史上 React Native 支持逗号分隔形式（如 `hwb(0, 0%, 100%)`），现已废弃，应改为空格分隔（`hwb(0 0% 100%)`）。详情见 [此提交](https://github.com/facebook/react-native/commit/676359efd9e478d69ad430cff213acc87b273580)。
+  - 为了符合 CSS/Web 规范，限制了对非法 hwb() 语法的支持。历史上 React Native 支持逗号分隔形式（如 `hwb(0, 0%, 100%)`），现已废弃，应改为空格分隔（`hwb(0 0% 100%)`）。详情见 [此提交](https://github.com/react/react-native/commit/676359efd9e478d69ad430cff213acc87b273580)。
 - **Libraries/Core/ExceptionsManager 导出更新**：
-  - 作为底层 JS API 现代化改进，`[ExceptionsManager](https://github.com/facebook/react-native/blob/0.79-stable/packages/react-native/Libraries/Core/ExceptionsManager.js)` 现在默认导出一个 `ExceptionsManager` 对象，并以二级导出形式提供 `SyntheticError`。
+  - 作为底层 JS API 现代化改进，`[ExceptionsManager](https://github.com/react/react-native/blob/0.79-stable/packages/react-native/Libraries/Core/ExceptionsManager.js)` 现在默认导出一个 `ExceptionsManager` 对象，并以二级导出形式提供 `SyntheticError`。
 
 ## 致谢
 
@@ -233,7 +233,7 @@ React Native 0.79 汇集了来自 100 名贡献者的 944 次提交。感谢大�
 
 - [Marc Rousavy](https://github.com/mrousavy) 致力于开发与文档撰写“Android：更快的应用启动”功能
 - [Kudo Chien](https://github.com/Kudo) 和 [Oskar Kwaśniewski](https://github.com/okwasniewski) 参与 `@react-native-community/javascriptcore` 包开发，撰写“JSC 迁移至社区包”章节
-- [James Lawson](https://github.com/facebook/metro/pull/1302) 为 Metro 新增导入子路径解析支持 [详情](https://github.com/facebook/metro/pull/1302)
+- [James Lawson](https://github.com/react/metro/pull/1302) 为 Metro 新增导入子路径解析支持 [详情](https://github.com/react/metro/pull/1302)
 
 同时感谢其他作者对本发布文档的支持：
 

@@ -446,7 +446,7 @@ https://easings.net/#easeInCubic
 ### `poly()`
 
 ```tsx
-static poly(n: number);
+static poly(n: number): EasingFunction;
 ```
 
 一个幂函数。位置等于流逝时间的 N 次幂。
@@ -494,7 +494,7 @@ https://easings.net/#easeInExpo
 ### `elastic()`
 
 ```tsx
-static elastic(bounciness: number);
+static elastic(bounciness?: number): EasingFunction;
 ```
 
 一个基本弹性交互，类似于弹簧来回振荡。
@@ -508,7 +508,7 @@ https://easings.net/#easeInElastic
 ### `back()`
 
 ```tsx
-static back(s)
+static back(s?: number): EasingFunction;
 ```
 
 与 `Animated.parallel()` 一起使用，创建一个基本效果，对象在动画开始时稍微向后动画。
@@ -530,7 +530,7 @@ https://easings.net/#easeInBounce
 ### `bezier()`
 
 ```tsx
-static bezier(x1: number, y1: number, x2: number, y2: number);
+static bezier(x1: number, y1: number, x2: number, y2: number): EasingFunction;
 ```
 
 提供三次贝塞尔曲线，等同于 CSS Transitions 的 `transition-timing-function`。
@@ -542,7 +542,7 @@ static bezier(x1: number, y1: number, x2: number, y2: number);
 ### `in()`
 
 ```tsx
-static in(easing: number);
+static in(easing: EasingFunction): EasingFunction;
 ```
 
 向前运行缓动函数。
@@ -552,7 +552,7 @@ static in(easing: number);
 ### `out()`
 
 ```tsx
-static out(easing: number);
+static out(easing: EasingFunction): EasingFunction;
 ```
 
 向后运行缓动函数。
@@ -562,7 +562,17 @@ static out(easing: number);
 ### `inOut()`
 
 ```tsx
-static inOut(easing: number);
+static inOut(easing: EasingFunction): EasingFunction;
 ```
 
 使任何缓动函数对称。缓动函数将在持续时间的一半向前运行，然后在剩余持续时间向后运行。
+
+## 类型定义
+
+### EasingFunction
+
+将动画进度 `t` 映射为缓动值的函数。它是 `Easing` 的各个方法所返回的值的类型，也是 [`Animated.timing()`](animated#timing) 的 `easing` 选项的类型。
+
+```tsx
+type EasingFunction = (t: number) => number;
+```

@@ -2,7 +2,7 @@
 title: 宣布发布支持 Flipper 的 React Native 0.62 版本
 author: Rick Hanlon
 authorTitle: Facebook React Native 核心团队成员
-authorURL: 'https://twitter.com/rickhanlonii'
+authorURL: 'https://x.com/rickyfm'
 authorImageURL: 'https://avatars3.githubusercontent.com/u/2440089?s=460&v=4'
 authorTwitter: rickhanlonii
 tags: [公告, 发布]
@@ -78,22 +78,22 @@ const MyComponent = () => {
 
 - **LogBox**：我们新增了可选的 LogBox 错误和警告体验；要启用它，请在 `index.js` 文件中加入 `require('react-native').unstable_enableLogBox()`。
 - **React DevTools v4**：升级至 [最新的 React DevTools](https://reactjs.org/blog/2019/08/15/new-react-devtools.html)，带来显著的性能提升、更好的导航体验及对 React Hooks 的完整支持。
-- **无障碍功能改进**：我们改进了无障碍功能，包括新增 [accessibilityValue](https://reactnative.dev/docs/accessibility#accessibilityvalue-ios-android)、为 [Touchables](https://github.com/facebook/react-native/commit/8c0c860e38f57e18296f689e47dfb4a54088c260) 添加缺失的属性、`onSlidingComplete` [无障碍事件](https://github.com/facebook/react-native/commit/c7aa6dc8270c0eabc913fe6c617c8131e3f4b3c5)，并将 Switch 组件的默认角色从 `"button"` 改为 `"switch"`。
+- **无障碍功能改进**：我们改进了无障碍功能，包括新增 [accessibilityValue](https://reactnative.dev/docs/accessibility#accessibilityvalue-ios-android)、为 [Touchables](https://github.com/react/react-native/commit/8c0c860e38f57e18296f689e47dfb4a54088c260) 添加缺失的属性、`onSlidingComplete` [无障碍事件](https://github.com/react/react-native/commit/c7aa6dc8270c0eabc913fe6c617c8131e3f4b3c5)，并将 Switch 组件的默认角色从 `"button"` 改为 `"switch"`。
 
 ## 破坏性变更
 
 - **移除 PropTypes**：为了减少 React Native 核心库对应用体积的影响，并鼓励使用编译时检查的静态类型系统，我们移除了核心组件中的 `propTypes`。
-- **移除 accessibilityStates**：我们[移除](https://github.com/facebook/react-native/commit/7b35f427fd66cb0f36921b992095fe5b3c14d8b9)了已废弃的 `accessibilityStates` 属性，改用新的 `accessibilityState` 属性，它为组件向辅助功能服务提供状态信息提供了更丰富的语义描述。
-- **TextInput 改动**：移除了不常用、非 W3C 兼容且难以在 [Fabric](https://github.com/react-native-community/discussions-and-proposals/issues/4) 中实现的 `onTextInput` 事件[支持](https://github.com/facebook/react-native/commit/3f7e0a2c9601fc186f25bfd794cd0008ac3983ab)。同时也删除了未文档化的 `inputView` 属性和 `selectionState`。
+- **移除 accessibilityStates**：我们[移除](https://github.com/react/react-native/commit/7b35f427fd66cb0f36921b992095fe5b3c14d8b9)了已废弃的 `accessibilityStates` 属性，改用新的 `accessibilityState` 属性，它为组件向辅助功能服务提供状态信息提供了更丰富的语义描述。
+- **TextInput 改动**：移除了不常用、非 W3C 兼容且难以在 [Fabric](https://github.com/react-native-community/discussions-and-proposals/issues/4) 中实现的 `onTextInput` 事件[支持](https://github.com/react/react-native/commit/3f7e0a2c9601fc186f25bfd794cd0008ac3983ab)。同时也删除了未文档化的 `inputView` 属性和 `selectionState`。
 
 ## 弃用通知
 
-- `AccessibilityInfo.fetch` 已被弃用，本次发布新增了[警告提示](https://github.com/facebook/react-native/commit/523ab8333800afbfb169c6fd70ab6611fe07cc2a)。
-- 设置 `useNativeDriver` 现在[是必需的](https://github.com/facebook/react-native/commit/5876052615f4858ed5fc32fa3da9b64695974238)，以支持未来切换默认值的计划。
-- `Animated` 组件的 `ref` 现在指向内部组件，并且[弃用](https://github.com/facebook/react-native/commit/66e72bb4e00aafbcb9f450ed5db261d98f99f82a)了 `getNode` 方法。
+- `AccessibilityInfo.fetch` 已被弃用，本次发布新增了[警告提示](https://github.com/react/react-native/commit/523ab8333800afbfb169c6fd70ab6611fe07cc2a)。
+- 设置 `useNativeDriver` 现在[是必需的](https://github.com/react/react-native/commit/5876052615f4858ed5fc32fa3da9b64695974238)，以支持未来切换默认值的计划。
+- `Animated` 组件的 `ref` 现在指向内部组件，并且[弃用](https://github.com/react/react-native/commit/66e72bb4e00aafbcb9f450ed5db261d98f99f82a)了 `getNode` 方法。
 
 ## 致谢
 
 感谢数百位贡献者的努力，让 0.62 版本成为可能！
 
-欲了解全部更新内容，请查看 [0.62 更新日志](https://github.com/facebook/react-native/blob/main/CHANGELOG.md#v0620)。
+欲了解全部更新内容，请查看 [0.62 更新日志](https://github.com/react/react-native/blob/main/CHANGELOG.md#v0620)。

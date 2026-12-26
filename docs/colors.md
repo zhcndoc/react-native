@@ -6,7 +6,7 @@ title: 颜色参考
 React Native 中的组件通过 [JavaScript 进行样式设置](style)。颜色属性通常与 [Web 上的 CSS 工作方式](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value) 匹配。可以在下面找到关于每个平台上颜色使用的通用指南：
 
 - [Android](https://material.io/design/color/color-usage.html)
-- [iOS](https://developer.apple.com/design/human-interface-guidelines/ios/visual-design/color/)
+- [iOS](https://developer.apple.com/design/human-interface-guidelines/color)
 
 ## 颜色 API
 

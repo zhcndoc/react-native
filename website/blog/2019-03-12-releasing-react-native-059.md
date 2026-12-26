@@ -51,11 +51,11 @@ React Native 是一个庞大且复杂的项目，代码库也很复杂。这使�
 | **Slider**           | 0.59        | [@react-native-community/react-native-slider](https://github.com/react-native-community/react-native-slider)                                             |
 | **ViewPagerAndroid** | 0.59        | [@react-native-community/react-native-viewpager](https://github.com/react-native-community/react-native-viewpager)                                       |
 
-未来几个月，还会有更多组件沿着这条路走向更精简的核心。我们正在寻求帮助——欢迎前往[精简核心专题](https://github.com/facebook/react-native/issues/23313)参与。
+未来几个月，还会有更多组件沿着这条路走向更精简的核心。我们正在寻求帮助——欢迎前往[精简核心专题](https://github.com/react/react-native/issues/23313)参与。
 
 ## 👩🏽‍💻 CLI 改进
 
-React Native 的命令行工具是开发者进入生态的入口，但长期存在问题且无官方支持。CLI 工具已迁移到[新仓库](https://github.com/react-native-community/react-native-cli)，一支[专注的维护团队](https://blog.callstack.io/the-react-native-cli-has-a-new-home-79b63838f0e6)已做出令人兴奋的改进。
+React Native 的命令行工具是开发者进入生态的入口，但长期存在问题且无官方支持。CLI 工具已迁移到[新仓库](https://github.com/react-native-community/react-native-cli)，一支[专注的维护团队](https://www.callstack.com/blog/the-react-native-cli-has-a-new-home)已做出令人兴奋的改进。
 
 日志格式更好，命令几乎瞬间执行——你会立即感受到差异：
 
@@ -73,7 +73,7 @@ React Native 的命令行工具是开发者进入生态的入口，但长期存�
 
 ## 🤗 致谢
 
-许多新贡献者帮助[启用从 flow 类型生成原生代码](https://github.com/facebook/react-native/issues/22990)和[解决 Xcode 警告](https://github.com/facebook/react-native/issues/22609)——这是学习 React Native 工作原理和为社区做贡献的好方式。谢谢大家！期待未来出现类似的议题。
+许多新贡献者帮助[启用从 flow 类型生成原生代码](https://github.com/react/react-native/issues/22990)和[解决 Xcode 警告](https://github.com/react/react-native/issues/22609)——这是学习 React Native 工作原理和为社区做贡献的好方式。谢谢大家！期待未来出现类似的议题。
 
 以上是我们重点标注的内容，还有很多令人激动的更新。查看完整更新请阅读[更新日志](https://github.com/react-native-community/react-native-releases/blob/master/CHANGELOG.md)。0.59 是一个巨大版本——迫不及待想让你试用。
 

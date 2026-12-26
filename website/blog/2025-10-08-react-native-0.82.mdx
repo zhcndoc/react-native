@@ -25,6 +25,8 @@ import TabItem from '@theme/TabItem';
 
 {/* truncate */}
 
+<a id="new-architecture-only"></a>
+
 ## 仅支持新架构
 
 在 React Native 0.76 版本中，我们宣布了 [新架构](/blog/2024/10/23/the-new-architecture-is-here) 已成为 React Native 的默认架构。
@@ -45,7 +47,7 @@ import TabItem from '@theme/TabItem';
 
 如果有不兼容的第三方依赖阻碍了你的迁移，我们建议你直接联系库的维护者。
 
-如果是 React Native 核心的 bug 阻碍了你迁移，欢迎通过我们的 [问题追踪器](https://github.com/facebook/react-native/issues/new/choose) 联络我们。
+如果是 React Native 核心的 bug 阻碍了你迁移，欢迎通过我们的 [问题追踪器](https://github.com/react/react-native/issues/new/choose) 联络我们。
 
 ### 互操作层和第三方库兼容性
 
@@ -145,7 +147,7 @@ HermesInternal.getRuntimeProperties()['OSS Release Version'];
 
 ## React 19.1.1
 
-本次发布的 React Native 搭载了最新版 React 稳定版：[React 19.1.1](https://github.com/facebook/react/releases/tag/v19.1.1)。
+本次发布的 React Native 搭载了最新版 React 稳定版：[React 19.1.1](https://github.com/react/react/releases/tag/v19.1.1)。
 
 该 React 版本对 React Native 提供完整的 owner 栈支持。在 React Native 0.80（React 19.1.0）中，我们提到过在使用 [`@babel/plugin-transform-function-name`](https://babeljs.io/docs/babel-plugin-transform-function-name) Babel 插件时，owner 栈未被完全支持。本次更新解除该限制，使所有 React Native 用户都能使用 owner 栈。
 
@@ -209,7 +211,7 @@ React Native 现在实现了部分 Web 性能 API：
 
 它们允许你在运行时跟踪应用性能不同方面（用于遥测），并将在未来版本的 React Native DevTools 性能面板中可见。
 
-目前**仅在 [canary 发行级别](https://reactnative.dev/docs/releases/release-levels) 可用**，未来会在正式版中发布。
+目前**仅在 [canary 发行级别](/docs/release-levels) 可用**，未来会在正式版中发布。
 
 ### 优化的 Android 调试构建类型
 
@@ -287,7 +289,7 @@ React Native 现在实现了部分 Web 性能 API：
   - 应该改为使用 `#include <react/bridging/LongLivedObject.h>` 和 `#include <react/bridging/CallbackWrapper.h>`。
   - 不应再使用旧的 `#import <ReactCommon/….h>` 引入方式。
 
-完整破坏性变更列表见 [0.82 版本 CHANGELOG](https://github.com/facebook/react-native/blob/main/CHANGELOG.md#v0820)。
+完整破坏性变更列表见 [0.82 版本 CHANGELOG](https://github.com/react/react-native/blob/main/CHANGELOG.md#v0820)。
 
 ## 致谢
 

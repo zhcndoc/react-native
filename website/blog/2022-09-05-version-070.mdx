@@ -25,7 +25,7 @@ tags: [公告, 发布]
 
 此外，还可以查看有关[为何采用新架构](https://reactnative.dev/docs/next/the-new-architecture/why)及[其各个组成部分](https://reactnative.dev/docs/next/the-new-architecture/pillars)的新文档。我们希望这能帮助你更好地理解这些新 API 背后的设计理念。
 
-如有任何反馈，欢迎在[react-native-website](https://github.com/facebook/react-native-website)仓库告诉我们。
+如有任何反馈，欢迎在[react-native-website](https://github.com/react/react-native-website)仓库告诉我们。
 
 ## Hermes 作为默认引擎
 
@@ -74,7 +74,7 @@ React Native 0.70 是首个默认启用 Hermes（我们自主开发的 JS 引擎
 
 此改动对新架构的应用和库用户均有益：
 
-- 应用创建的 CMake 文件更简洁（[3 行代码](https://github.com/facebook/react-native/blob/9923ac1b524ae959abdf50a28a3094198015f77e/packages/rn-tester/android/app/src/main/jni/CMakeLists.txt#L6-L11) 对比 [50 多行的 Android.mk 文件](https://github.com/facebook/react-native/blob/main/template/android/app/src/main/jni/Android.mk?rgh-link-date=2022-07-20T18%3A29%3A07Z)）。这为未来升级 React Native 版本提供了更轻松的体验，减少了你的维护负担。
+- 应用创建的 CMake 文件更简洁（[3 行代码](https://github.com/react/react-native/blob/9923ac1b524ae959abdf50a28a3094198015f77e/packages/rn-tester/android/app/src/main/jni/CMakeLists.txt#L6-L11) 对比 [50 多行的 Android.mk 文件](https://github.com/react/react-native/blob/main/template/android/app/src/main/jni/Android.mk?rgh-link-date=2022-07-20T18%3A29%3A07Z)）。这为未来升级 React Native 版本提供了更轻松的体验，减少了你的维护负担。
 - Codegen 现同时生成 `Android.mk` 和 `CMakeLists.txt`，因此使用我们为新架构库默认提供设置的库，无需担心额外操作。
 - 上述自动链接将开箱即用支持 CMake 和 Android.mk 文件。
 - 尽管应用开发者可自由选择 `Android.mk` 或 CMake 文件，未来推荐方案是使用 CMake 文件（因其有更好的文档、工具链和生态支持）。
@@ -85,16 +85,16 @@ React Native 0.70 是首个默认启用 Hermes（我们自主开发的 JS 引擎
 
 - Catalyst 修复已上线，可在 Podfile 中将 `mac_catalyst_enabled` 设置为 `true`（详见[升级助手](https://react-native-community.github.io/upgrade-helper/?from=0.69.1&to=0.70.0-rc.0)差异）。
 - Metro 升级至 0.72.0，将启用新版 React JSX 转换：[reactjs.org/blog/2020/09/22/introducing-the-new-jsx-transform.html](https://reactjs.org/blog/2020/09/22/introducing-the-new-jsx-transform.html)。
-- 移除 `reactnativeutilsjni`，因其与 `reactnativejni` 源码相同，删除后每个 Android APK 构建可节省约 220 KB。([https://github.com/facebook/react-native/pull/34339](https://github.com/facebook/react-native/pull/34339))。
+- 移除 `reactnativeutilsjni`，因为它与 `reactnativejni` 由相同的源代码构建，每个 Android APK 因此可以节省约 220 KB。（[#34339](https://github.com/react/react-native/pull/34339)）。
 
 ### 破坏性变更
 
 也有一些破坏性变更：
 
-- 从 react-native 包中移除 jest/preprocessor ([0301cb285b](https://github.com/facebook/react-native/commit/0301cb285b2e85b48a397fe58d565196654d9754) 贡献者 [@motiz88](https://github.com/motiz88))
-- 移除非标准的 `Promise.prototype.done` ([018d5cf985](https://github.com/facebook/react-native/commit/018d5cf985497273dd700b56168cf1cf64f498d5) 贡献者 [@motiz88](https://github.com/motiz88))
+- 从 react-native 包中移除 jest/preprocessor ([0301cb285b](https://github.com/react/react-native/commit/0301cb285b2e85b48a397fe58d565196654d9754) 贡献者 [@motiz88](https://github.com/motiz88))
+- 移除非标准的 `Promise.prototype.done` ([018d5cf985](https://github.com/react/react-native/commit/018d5cf985497273dd700b56168cf1cf64f498d5) 贡献者 [@motiz88](https://github.com/motiz88))
 
-另请留意 Metro 版本升级至 0.72，包含了[5 处破坏性变更](https://github.com/facebook/metro/releases/tag/v0.72.0)。
+另请留意 Metro 版本升级至 0.72，包含了[5 处破坏性变更](https://github.com/react/metro/releases/tag/v0.72.0)。
 
 ### 依赖升级
 
@@ -107,7 +107,7 @@ React Native 0.70 是首个默认启用 Hermes（我们自主开发的 JS 引擎
 - Metro 升级至 0.72
 - SoLoader 升级至 0.10.4
 
-你可以在[更新日志](https://github.com/facebook/react-native/blob/main/CHANGELOG.md)查看完整变更列表。
+你可以在[更新日志](https://github.com/react/react-native/blob/main/CHANGELOG.md)查看完整变更列表。
 
 ### 致谢
 

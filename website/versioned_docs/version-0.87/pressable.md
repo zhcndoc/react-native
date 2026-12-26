@@ -3,6 +3,8 @@ id: pressable
 title: Pressable
 ---
 
+import RNRepoLink from '@site/core/RNRepoLink';
+
 Pressable 是一个 Core Component 包装器，可以检测其定义的任意子组件上的各种按压交互阶段。
 
 ```tsx
@@ -41,7 +43,8 @@ Pressable 是一个 Core Component 包装器，可以检测其定义的任意子
 </figure>
 
 :::info
-`Pressable` uses React Native's `Pressability` API. For more information around the state machine flow of Pressability and how it works, check out the implementation for [Pressability](https://github.com/react/react-native/blob/main/packages/react-native/Libraries/Pressability/Pressability.js#L350).
+`Pressable` 使用 React Native 的 `Pressability` API。要直接为现有组件添加按压处理，而无需额外包裹 `Pressable`，请参阅 [`usePressability`](#usepressability)。有关 Pressability 状态机的更多信息，请参阅其
+<RNRepoLink href="/packages/react-native/Libraries/Pressability/Pressability.js#L342">实现</RNRepoLink>。
 :::
 
 ## 示例
@@ -109,6 +112,33 @@ const styles = StyleSheet.create({
 
 export default App;
 ```
+
+## Hooks
+
+### `usePressability`
+
+使用 `usePressability` 可以直接为 `View` 等现有宿主组件添加按压处理，无需额外包裹 `Pressable`。大多数情况下，使用 `Pressable` 就足够了，但有时直接使用按压事件处理函数也很有用。
+
+```tsx
+import type {PropsWithChildren} from 'react';
+import {usePressability, View} from 'react-native';
+
+function CustomPressable({
+  onPress,
+  children,
+}: PropsWithChildren<{onPress: () => void}>) {
+  const eventHandlers = usePressability({onPress});
+  return <View {...eventHandlers}>{children}</View>;
+}
+```
+
+该 Hook 接受一个 [`PressabilityConfig`](pressable#pressabilityconfig)，并返回可展开到宿主组件上的 `PressabilityEventHandlers`。这两种类型均由 `react-native` 导出。
+
+```tsx
+usePressability(config?: PressabilityConfig | null): PressabilityEventHandlers | null;
+```
+
+传入 `null` 或 `undefined` 即可延迟初始化。此 Hook 在初始化之前返回 `null`。一旦完成初始化，它就会一直保持激活状态，直到组件卸载。
 
 ## Props
 
@@ -260,10 +290,44 @@ export default App;
 
 **属性：**
 
-| Name       | Type                                              | Required | Description                                                                                                                                       |
-| ---------- | ------------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| color      | [color](colors) or [PlatformColor](platformcolor) | No       | 定义波纹效果的颜色。                                                                                                                              |
-| borderless | boolean                                           | No       | 定义波纹效果是否不包含边框。                                                                                                                      |
-| radius     | number                                            | No       | 定义波纹效果的半径。                                                                                                                              |
-| foreground | boolean                                           | No       | 设置为 true 可将波纹效果添加到视图的前景，而不是背景。 如果子视图之一有自己的背景，或者例如正在显示图像，并且你不希望波纹被它们覆盖，这会很有用。 |
-| alpha      | number                                            | No       | 控制波纹的不透明度。接受 `0.0`（完全透明）到 `1.0`（完全不透明）之间的值。该值会叠加在颜色中已有的 alpha 值之上。                                 |
+| 名称 | 类型 | 描述 |
+| ---------- | ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| color | [颜色](colors)或 [PlatformColor](platformcolor) | 定义涟漪效果的颜色。 |
+| borderless | boolean | 定义涟漪效果是否无边框。 |
+| radius | number | 定义涟漪效果的半径。 |
+| foreground | boolean | 设为 true 可将涟漪效果放在视图的前景而非背景中。如果某个子视图有自己的背景，或者你正在显示图片，又不想让它们遮挡涟漪，此选项就很有用。 |
+| alpha | number | 控制涟漪的不透明度。接受 `0.0`（完全透明）到 `1.0`（完全不透明）之间的值。该值会叠加到颜色已有的 alpha 值上。 |
+
+### PressabilityConfig
+
+[`usePressability`](#usepressability) Hook 的配置。
+
+| Type   |
+| ------ |
+| object |
+
+**属性：**
+
+| 名称 | 类型 | 描述 |
+| -------------------- | ---------------------------------------------- | -------------------------------------------------------------------------------- |
+| android_disableSound | boolean | 触发 `onPress` 时禁用 Android 系统提示音。 |
+| blockNativeResponder | boolean | 按压期间阻止其他组件成为响应者。 |
+| cancelable | boolean | 父级手势（例如滚动事件）能否中断按压。 |
+| delayHoverIn | number | 从开始悬停到调用 `onHoverIn` 之前的等待时间。 |
+| delayHoverOut | number | 从结束悬停到调用 `onHoverOut` 之前的等待时间。 |
+| delayLongPress | number | 在 `delayPressIn` 之后还需持续按压多长时间才被视为长按。 |
+| delayPressIn | number | 从按下到调用 `onPressIn` 之前的等待时间。 |
+| delayPressOut | number | 从松开到调用 `onPressOut` 之前的等待时间。 |
+| disabled | boolean | 是否禁用按压手势的初始化。 |
+| hitSlop | [Rect](rect) 或 number | 元素外部可以开始按压的额外距离。 |
+| minPressDuration | number | 调用 `onPressIn` 和 `onPressOut` 之间的最短时长。 |
+| onBlur | `md (event: BlurEvent) => unknown` | 元素失去焦点后调用。 |
+| onFocus | `md (event: FocusEvent) => unknown` | 元素获得焦点后调用。 |
+| onHoverIn | `md (event: MouseEvent) => unknown` | 激活悬停时调用，用于提供视觉反馈。 |
+| onHoverOut | `md (event: MouseEvent) => unknown` | 结束悬停时调用，用于撤销视觉反馈。 |
+| onLongPress | `md (event: GestureResponderEvent) => unknown` | 触发长按手势时调用。 |
+| onPress | `md (event: GestureResponderEvent) => unknown` | 触发按压手势时调用。 |
+| onPressIn | `md (event: GestureResponderEvent) => unknown` | 激活按压时调用，用于提供视觉反馈。 |
+| onPressMove | `md (event: GestureResponderEvent) => unknown` | 按压位置移动时调用。 |
+| onPressOut | `md (event: GestureResponderEvent) => unknown` | 结束按压时调用，用于撤销视觉反馈。 |
+| pressRectOffset | [Rect](rect) 或 number | 超出命中区域后仍可保持按压状态的额外距离。 |

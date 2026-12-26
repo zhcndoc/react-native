@@ -116,7 +116,7 @@ export default App;
 
 开关轨道的自定义颜色。
 
-_iOS_：当开关值为 `false` 时，轨道会缩入边框中。如果你想更改缩小后的轨道所露出的背景颜色，请使用 [`ios_backgroundColor`](switch.md#ios_backgroundColor)。
+_iOS_：当开关值为 `false` 时，轨道会缩入边框中。如果你想更改缩小后的轨道所露出的背景颜色，请使用 [`ios_backgroundColor`](switch.md#ios_backgroundcolor-ios)。
 
 | 类型                                                         |
 | ------------------------------------------------------------ |

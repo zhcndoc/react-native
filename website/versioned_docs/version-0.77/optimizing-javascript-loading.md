@@ -7,6 +7,8 @@ import Tabs from '@theme/Tabs'; import TabItem from '@theme/TabItem'; import con
 
 解析和运行 JavaScript 代码需要内存和时间。因此，随着你的应用增长，通常最好延迟加载代码，直到首次需要它们为止。React Native 自带一些默认开启的标准优化，你也可以在自己的代码中采用一些技术来帮助 React 更高效地加载你的应用。还有一些高级自动优化（各有取舍）适用于非常大的应用。
 
+<a id="recommended-use-hermes"></a>
+
 ## 推荐：使用 Hermes
 
 Hermes 是新 React Native 应用的默认引擎，并针对高效代码加载进行了高度优化。在发布构建中，JavaScript 代码会提前完全编译为字节码。字节码按需加载到内存，不需要像普通 JavaScript 那样进行解析。
@@ -174,7 +176,7 @@ module.exports = {
 ## 高级：使用随机访问模块包（非 Hermes）
 
 :::info
-**当 [使用 Hermes](#use-hermes) 时不支持。** Hermes 字节码与 RAM bundle 格式不兼容，并在所有用例中提供相同（或更好）的性能。
+**当 [使用 Hermes](#recommended-use-hermes) 时不支持。** Hermes 字节码与 RAM bundle 格式不兼容，并在所有用例中提供相同（或更好）的性能。
 :::
 
 随机访问模块包（也称为 RAM bundles）与上述技术结合使用，以限制需要解析和加载到内存中的 JavaScript 代码量。每个模块存储为单独的字符串（或文件），仅在需要执行模块时才进行解析。

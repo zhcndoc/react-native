@@ -57,7 +57,7 @@ Pointer Events 实现很大程度上基于现有触摸事件分发的基础设�
 ![图解 Android MotionEvents 类型与触发的 Pointer Events 的关系。若指针设备不支持悬停，部分事件会有条件触发。 “ACTION_DOWN”和“ACTION_POINTER_DOWN”触发 pointerdown，并有条件触发 pointerenter，pointerover。 “ACTION_MOVE”和“ACTION_HOVER_MOVE”触发 pointerover，pointermove，pointerout，pointerup。 “ACTION_UP”和“ACTION_POINTER_UP”触发 pointerup，并有条件触发 pointerout，pointerleave。](/blog/assets/pointer-events-motionevent-relationship.png)
 
 3. 根据 `MotionEvent` 的平台细节和之前的交互缓存状态，构建 `PointerEvent` 接口对象。（例如，[`button` 属性](https://w3c.github.io/pointerevents/#the-button-property)）
-4. 将指针事件从 Android 端分发至 React Native 的[核心事件队列](https://github.com/facebook/react-native/blob/main/ReactCommon/react/renderer/core/EventQueueProcessor.cpp#L20)，通过 JSI 调用 `react-native-renderer` 中的 [`dispatchEvent`](https://github.com/facebook/react/blob/main/packages/react-native-renderer/src/ReactFabricEventEmitter.js#L83) 方法，该方法遍历 React 树，执行事件的冒泡与捕获阶段。
+4. 将指针事件从 Android 端分发至 React Native 的[核心事件队列](https://github.com/react/react-native/blob/main/ReactCommon/react/renderer/core/EventQueueProcessor.cpp#L20)，通过 JSI 调用 `react-native-renderer` 中的 [`dispatchEvent`](https://github.com/react/react/blob/main/packages/react-native-renderer/src/ReactFabricEventEmitter.js#L83) 方法，该方法遍历 React 树，执行事件的冒泡与捕获阶段。
 
 ## 实现进度
 
@@ -83,7 +83,7 @@ onPointerCancel 已绑定到底层平台的“cancel”事件，但这并不一�
 
 ### 事件属性
 
-对于上述事件，我们已实现 PointerEvent 对象中大部分预期属性——不过在 React Native 中，它们通过 `event.nativeEvent` 属性暴露。你可以在 [事件对象的 Flow 类型接口定义](https://github.com/facebook/react-native/blob/59ee57352738f030b41589a450209e51e44bbb06/Libraries/Types/CoreEventTypes.js#L175) 中查看所有已实现属性的枚举。值得注意的是，`relatedTarget` 属性尚未完整实现，因为以这种临时方式暴露原生视图引用并非易事。
+对于上述事件，我们已实现 PointerEvent 对象中大部分预期属性——不过在 React Native 中，它们通过 `event.nativeEvent` 属性暴露。你可以在 [事件对象的 Flow 类型接口定义](https://github.com/react/react-native/blob/59ee57352738f030b41589a450209e51e44bbb06/Libraries/Types/CoreEventTypes.js#L175) 中查看所有已实现属性的枚举。值得注意的是，`relatedTarget` 属性尚未完整实现，因为以这种临时方式暴露原生视图引用并非易事。
 
 ## 未来工作与探索
 

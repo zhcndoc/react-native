@@ -238,7 +238,7 @@ React Native 0.74 的最低 Android SDK 版本为 23（Android 6.0）。此前�
 
 在 0.74 之前，React Native 仍带有 `PropTypes`，该 API 早在 2017 年 React 15.5 版本中就被废弃！我们现在完全移除了 React Native 中内置的 `PropTypes`，从而减小应用体积（最小化后约 26.4kB）并减少内存开销。
 
-被移除的 `PropTypes` 属性包括：`Image.propTypes`、`Text.propTypes`、`TextInput.propTypes`、`ColorPropType`、`EdgeInsetsPropType`、`PointPropType`、`ViewPropTypes`（详见[提交](https://github.com/facebook/react-native/commit/228cb80af9ded20107f3c7a30ffe00e24471bfeb)）。
+被移除的 `PropTypes` 属性包括：`Image.propTypes`、`Text.propTypes`、`TextInput.propTypes`、`ColorPropType`、`EdgeInsetsPropType`、`PointPropType`、`ViewPropTypes`（详见[提交](https://github.com/react/react-native/commit/228cb80af9ded20107f3c7a30ffe00e24471bfeb)）。
 
 如果你的应用或库依赖于 `PropTypes`，我们强烈建议迁移到如 TypeScript 这类类型系统。
 
@@ -356,7 +356,7 @@ type Notification = {
 
 删除所有对 <code>[application:didRegisterUserNotificationSettings:](https://developer.apple.com/documentation/uikit/uiapplicationdelegate/1623022-application?language=objc)</code> 和 `RCTPushNotificationManager` 中相应的 `didRegisterUserNotificationSettings:` 的调用。
 
-**示例：** 参见 RNTester 的 <code>[AppDelegate.mm](https://github.com/facebook/react-native/blob/main/packages/rn-tester/RNTester/AppDelegate.mm)</code>。
+**示例：** 参见 RNTester 的 <code>[AppDelegate.mm](https://github.com/react/react-native/blob/main/packages/rn-tester/RNTester/AppDelegate.mm)</code>。
 
 #### JS
 
@@ -398,34 +398,34 @@ Flipper 仍可作为独立工具用于调试 Android 或 iOS 应用，并可以�
 
 **通用**
 
-- 使样式中的 `start`/`end` 总是参照书写方向 ([#42251](https://github.com/facebook/react-native/pull/42251))。
+- 使样式中的 `start`/`end` 总是参照书写方向 ([#42251](https://github.com/react/react-native/pull/42251))。
 
 **Android**
 
-- 从 `FabricUIManagerProvider` 移除 `JSIModule*` ([#42059](https://github.com/facebook/react-native/pull/42059))。
+- 从 `FabricUIManagerProvider` 移除 `JSIModule*` ([#42059](https://github.com/react/react-native/pull/42059))。
   - 该 API 在开源中未被使用，推荐使用[TurboModules](https://github.com/reactwg/react-native-new-architecture/blob/main/docs/turbo-modules.md)。
-- 废弃 `UIManagerModule.showPopupMenu` 和 `UIManagerModule.dismissPopupMenu` ([#42441](https://github.com/facebook/react-native/pull/42441))。
+- 废弃 `UIManagerModule.showPopupMenu` 和 `UIManagerModule.dismissPopupMenu` ([#42441](https://github.com/react/react-native/pull/42441))。
   - 该 API 已迁移至 [`@react-native/popup-menu-android`](https://www.npmjs.com/package/@react-native/popup-menu-android) 包，0.75 版本将删除。
 
 **iOS**
 
-- 删除 iOS 代码生成 CLI 中 `configFilename` 和 `configKey` 参数 ([#41533](https://github.com/facebook/react-native/pull/41533))。
-- 修改 [`bundleURL`](https://github.com/facebook/react-native/blob/0.74-stable/packages/react-native/template/ios/HelloWorld/AppDelegate.mm#L22-L29) 处理方式 ([#43994](https://github.com/facebook/react-native/pull/43994))。
+- 删除 iOS 代码生成 CLI 中 `configFilename` 和 `configKey` 参数 ([#41533](https://github.com/react/react-native/pull/41533))。
+- 修改 [`bundleURL`](https://github.com/react/react-native/blob/0.74-stable/packages/react-native/template/ios/HelloWorld/AppDelegate.mm#L22-L29) 处理方式 ([#43994](https://github.com/react/react-native/pull/43994))。
   - 之前，`bundleURL` 在启动时作为实例变量设置，且无法更新。
-  - 现在，[`bundleUrl` 变为函数](https://github.com/facebook/react-native/blob/0.74-stable/packages/react-native/template/ios/HelloWorld/AppDelegate.mm#L22-L29)，在需要时重新计算，支持多次刷新时使用不同 URL。
-  - 该改动仅影响启动后会修改 `bundleURL` 变量的应用，这时请将更新逻辑迁移至 `AppDelegate` 的 [`bundleURL` 函数](https://github.com/facebook/react-native/blob/0.74-stable/packages/react-native/template/ios/HelloWorld/AppDelegate.mm#L22-L29)。
+  - 现在，[`bundleUrl` 变为函数](https://github.com/react/react-native/blob/0.74-stable/packages/react-native/template/ios/HelloWorld/AppDelegate.mm#L22-L29)，在需要时重新计算，支持多次刷新时使用不同 URL。
+  - 该改动仅影响启动后会修改 `bundleURL` 变量的应用，这时请将更新逻辑迁移至 `AppDelegate` 的 [`bundleURL` 函数](https://github.com/react/react-native/blob/0.74-stable/packages/react-native/template/ios/HelloWorld/AppDelegate.mm#L22-L29)。
 
-完整变更信息请参阅 [完整更新日志](https://github.com/facebook/react-native/blob/main/CHANGELOG.md)。
+完整变更信息请参阅 [完整更新日志](https://github.com/react/react-native/blob/main/CHANGELOG.md)。
 
 ## 已知问题
 
 **iOS**
 
-- 多窗口使用的边缘情况：当主窗口处于非活动状态且系统尝试弹出对话框时，对话框未显示在正确位置。修复已在 [#44167](https://github.com/facebook/react-native/pull/44167) 提交，将在 0.74.1 版本发布。
+- 多窗口使用的边缘情况：当主窗口处于非活动状态且系统尝试弹出对话框时，对话框未显示在正确位置。修复已在 [#44167](https://github.com/react/react-native/pull/44167) 提交，将在 0.74.1 版本发布。
 
 ## 致谢
 
-React Native 0.74 包含了来自 57 位贡献者的超过 [1673 个提交](https://github.com/facebook/react-native/compare/v0.73.6...v0.74.0)，感谢大家的辛勤付出！
+React Native 0.74 包含了来自 57 位贡献者的超过 [1673 个提交](https://github.com/react/react-native/compare/v0.73.6...v0.74.0)，感谢大家的辛勤付出！
 
 感谢以下作者协助撰写本次发布文档：
 

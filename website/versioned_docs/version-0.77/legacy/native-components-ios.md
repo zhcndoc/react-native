@@ -47,7 +47,7 @@ RCT_EXPORT_MODULE(RNTMap)
 不要尝试在你通过 `-view` 方法暴露的 `UIView` 实例上设置 `frame` 或 `backgroundColor` 属性。
 React Native 将覆盖你的自定义类设置的值，以匹配你的 JavaScript 组件的布局属性。
 如果你需要这种控制粒度，最好将你想要样式的 `UIView` 实例包装在另一个 `UIView` 中，并返回包装后的 `UIView`。
-有关更多上下文，请参阅 [问题 2948](https://github.com/facebook/react-native/issues/2948)。
+有关更多上下文，请参阅 [问题 2948](https://github.com/react/react-native/issues/2948)。
 :::
 
 :::info
@@ -474,4 +474,4 @@ const styles = StyleSheet.create({
 }
 ```
 
-本指南涵盖了桥接自定义原生组件的许多方面，但还有更多你可能需要考虑的内容，例如用于插入和布局子视图的自定义钩子。如果你想更深入地了解，请查看一些已实现组件的 [源代码](https://github.com/facebook/react-native/tree/main/packages/react-native/React/Views)。
+本指南涵盖了桥接自定义原生组件的许多方面，但还有更多你可能需要考虑的内容，例如用于插入和布局子视图的自定义钩子。如果你想更深入地了解，请查看一些已实现组件的 [源代码](https://github.com/react/react-native/tree/main/packages/react-native/React/Views)。

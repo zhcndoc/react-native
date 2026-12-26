@@ -12,17 +12,17 @@ import Tabs from '@theme/Tabs'; import TabItem from '@theme/TabItem'; import con
 
 ## Android
 
-在 Android 中，所有原生模块都已经实现了一个 [TurboModule](https://github.com/facebook/react-native/blob/main/packages/react-native/ReactAndroid/src/main/java/com/facebook/react/turbomodule/core/interfaces/TurboModule.kt) 接口，该接口定义了两个方法：`initialize()` 和 `invalidate()`。
+在 Android 中，所有原生模块都已经实现了一个 [TurboModule](https://github.com/react/react-native/blob/main/packages/react-native/ReactAndroid/src/main/java/com/facebook/react/turbomodule/core/interfaces/TurboModule.kt) 接口，该接口定义了两个方法：`initialize()` 和 `invalidate()`。
 
-`initialize()` 方法会在原生模块被创建时由原生模块基础设施调用。这是放置所有需要访问 ReactApplicationContext 的初始化代码的最佳位置。例如，以下是 core 中实现了 `initialize()` 方法的一些原生模块：[BlobModule](https://github.com/facebook/react-native/blob/0617accecdcb11159ba15c34885f294bc206aa89/packages/react-native/ReactAndroid/src/main/java/com/facebook/react/modules/blob/BlobModule.java#L155-L157)、[NetworkingModule](https://github.com/facebook/react-native/blob/0617accecdcb11159ba15c34885f294bc206aa89/packages/react-native/ReactAndroid/src/main/java/com/facebook/react/modules/network/NetworkingModule.java#L193-L197)。
+`initialize()` 方法会在原生模块被创建时由原生模块基础设施调用。这是放置所有需要访问 ReactApplicationContext 的初始化代码的最佳位置。例如，以下是 core 中实现了 `initialize()` 方法的一些原生模块：[BlobModule](https://github.com/react/react-native/blob/0617accecdcb11159ba15c34885f294bc206aa89/packages/react-native/ReactAndroid/src/main/java/com/facebook/react/modules/blob/BlobModule.java#L155-L157)、[NetworkingModule](https://github.com/react/react-native/blob/0617accecdcb11159ba15c34885f294bc206aa89/packages/react-native/ReactAndroid/src/main/java/com/facebook/react/modules/network/NetworkingModule.java#L193-L197)。
 
-`invalidate()` 方法会在原生模块被销毁时由原生模块基础设施调用。这是放置所有清理代码的最佳位置，用于重置原生模块状态并释放不再需要的资源，例如内存和文件。以下是 core 中实现了 `invalidate()` 方法的一些原生模块：[DeviceInfoModule](https://github.com/facebook/react-native/blob/0617accecdcb11159ba15c34885f294bc206aa89/packages/react-native/ReactAndroid/src/main/java/com/facebook/react/modules/deviceinfo/DeviceInfoModule.kt#L72-L76)、[NetworkModule](https://github.com/facebook/react-native/blob/0617accecdcb11159ba15c34885f294bc206aa89/packages/react-native/ReactAndroid/src/main/java/com/facebook/react/modules/network/NetworkingModule.java#L200-L212)
+`invalidate()` 方法会在原生模块被销毁时由原生模块基础设施调用。这是放置所有清理代码的最佳位置，用于重置原生模块状态并释放不再需要的资源，例如内存和文件。以下是 core 中实现了 `invalidate()` 方法的一些原生模块：[DeviceInfoModule](https://github.com/react/react-native/blob/0617accecdcb11159ba15c34885f294bc206aa89/packages/react-native/ReactAndroid/src/main/java/com/facebook/react/modules/deviceinfo/DeviceInfoModule.kt#L72-L76)、[NetworkModule](https://github.com/react/react-native/blob/0617accecdcb11159ba15c34885f294bc206aa89/packages/react-native/ReactAndroid/src/main/java/com/facebook/react/modules/network/NetworkingModule.java#L200-L212)
 
 ## iOS
 
-在 iOS 上，原生模块符合 [`RCTTurboModule`](https://github.com/facebook/react-native/blob/0617accecdcb11159ba15c34885f294bc206aa89/packages/react-native/ReactCommon/react/nativemodule/core/platform/ios/ReactCommon/RCTTurboModule.h#L196-L200) 协议。然而，该协议并不暴露 Android 的 `TurboModule` 类所暴露的 `initialize` 和 `invalidate` 方法。
+在 iOS 上，原生模块符合 [`RCTTurboModule`](https://github.com/react/react-native/blob/0617accecdcb11159ba15c34885f294bc206aa89/packages/react-native/ReactCommon/react/nativemodule/core/platform/ios/ReactCommon/RCTTurboModule.h#L196-L200) 协议。然而，该协议并不暴露 Android 的 `TurboModule` 类所暴露的 `initialize` 和 `invalidate` 方法。
 
-取而代之的是，在 iOS 上有两个额外的协议：[`RCTInitializing`](https://github.com/facebook/react-native/blob/0617accecdcb11159ba15c34885f294bc206aa89/packages/react-native/React/Base/RCTInitializing.h) 和 [`RCTInvalidating`](https://github.com/facebook/react-native/blob/0617accecdcb11159ba15c34885f294bc206aa89/packages/react-native/React/Base/RCTInvalidating.h)。这些协议分别用于定义 `initialize` 和 `invalidate` 方法。
+取而代之的是，在 iOS 上有两个额外的协议：[`RCTInitializing`](https://github.com/react/react-native/blob/0617accecdcb11159ba15c34885f294bc206aa89/packages/react-native/React/Base/RCTInitializing.h) 和 [`RCTInvalidating`](https://github.com/react/react-native/blob/0617accecdcb11159ba15c34885f294bc206aa89/packages/react-native/React/Base/RCTInvalidating.h)。这些协议分别用于定义 `initialize` 和 `invalidate` 方法。
 
 如果你的模块需要运行一些初始化代码，那么你可以符合 `RCTInitializing` 协议并实现 `initialize` 方法。为此，你需要：
 
@@ -53,7 +53,7 @@ import Tabs from '@theme/Tabs'; import TabItem from '@theme/TabItem'; import con
 @end
 ```
 
-以下是 core 中实现了 `initialize` 方法的一些原生模块：[RCTBlobManager](https://github.com/facebook/react-native/blob/0617accecdcb11159ba15c34885f294bc206aa89/packages/react-native/Libraries/Blob/RCTBlobManager.mm#L58-L68)、[RCTTiming](https://github.com/facebook/react-native/blob/0617accecdcb11159ba15c34885f294bc206aa89/packages/react-native/React/CoreModules/RCTTiming.mm#L121-L124)。
+以下是 core 中实现了 `initialize` 方法的一些原生模块：[RCTBlobManager](https://github.com/react/react-native/blob/0617accecdcb11159ba15c34885f294bc206aa89/packages/react-native/Libraries/Blob/RCTBlobManager.mm#L58-L68)、[RCTTiming](https://github.com/react/react-native/blob/0617accecdcb11159ba15c34885f294bc206aa89/packages/react-native/React/CoreModules/RCTTiming.mm#L121-L124)。
 
 如果你的模块需要运行一些清理代码，那么你可以符合 `RCTInvalidating` 协议并实现 `invalidate` 方法。为此，你需要：
 
@@ -87,4 +87,4 @@ import Tabs from '@theme/Tabs'; import TabItem from '@theme/TabItem'; import con
 @end
 ```
 
-以下是 core 中实现了 `invalidate` 方法的一些原生模块：[RCTAppearance](https://github.com/facebook/react-native/blob/0617accecdcb11159ba15c34885f294bc206aa89/packages/react-native/React/CoreModules/RCTAppearance.mm#L151-L155)、[RCTDeviceInfo](https://github.com/facebook/react-native/blob/0617accecdcb11159ba15c34885f294bc206aa89/packages/react-native/React/CoreModules/RCTDeviceInfo.mm#L127-L133)。
+以下是 core 中实现了 `invalidate` 方法的一些原生模块：[RCTAppearance](https://github.com/react/react-native/blob/0617accecdcb11159ba15c34885f294bc206aa89/packages/react-native/React/CoreModules/RCTAppearance.mm#L151-L155)、[RCTDeviceInfo](https://github.com/react/react-native/blob/0617accecdcb11159ba15c34885f294bc206aa89/packages/react-native/React/CoreModules/RCTDeviceInfo.mm#L127-L133)。

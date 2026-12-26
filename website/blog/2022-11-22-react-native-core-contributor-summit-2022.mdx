@@ -33,13 +33,13 @@ date: 2022-11-22
 
 几位成员组成了一个小组，在会议室集中攻克此任务。期间遇到并克服了一些难题，比如如何为 Codegen 运行单元测试。他们花费不少时间搞懂代码执行流程，才开始动手写代码。经过数小时的协作，最终实现了第一个能够识别字符串联合类型的原型。此次经验对讨论设计模式及未来理想架构极有帮助。
 
-#### 2. 改进**[iOS 自动链接功能](https://github.com/facebook/react-native/pull/34580)**，此前缺少一个用例支持。
+#### 2. 改进**[iOS 自动链接功能](https://github.com/react/react-native/pull/34580)**，此前缺少一个用例支持。
 
 具体来说，自动链接在库和应用共存于多包仓库（monorepo）中时表现不佳。Android 已支持此用例，但 iOS 缺失。
 
 与 Codegen 贡献者的合作让我们意识到其代码库并不简单。例如，支持某一类型需要在四个不同位置复制粘贴相同代码：Flow 编写规范的模块、TypeScript 编写规范的模块、Flow 编写规范的组件、TypeScript 编写规范的组件。
 
-这一发现促使我们建立了[统筹任务](https://github.com/facebook/react-native/issues/34872)，向社区寻求帮助，改善代码库状态，使其更具可维护性。
+这一发现促使我们建立了[统筹任务](https://github.com/react/react-native/issues/34872)，向社区寻求帮助，改善代码库状态，使其更具可维护性。
 
 参与度极高：我们在 5 天内迅速分配了首批 **40 个任务**。到了十月底，社区完成了 **47 任务**，还有许多待合并。
 
@@ -65,11 +65,11 @@ React Native 领域的热门话题是新架构。拥有支持新架构的**库**
 
 接着，我们并行推动两项工作。首先，为支持多包仓库，我们扩展了持续集成基础设施，将 [Verdaccio](https://verdaccio.org/) 加入测试体系。然后开始对多个包进行重命名及添加 scope，共产生 6 条贡献。
 
-你可通过此[统筹 Issue](https://github.com/facebook/react-native/issues/34692)跟踪进展，我们也将尽快分享更多信息。
+你可通过此[统筹 Issue](https://github.com/react/react-native/issues/34692)跟踪进展，我们也将尽快分享更多信息。
 
 ### Metro Web 及生态系统对齐
 
-[Metro](https://github.com/facebook/metro) 是我们的 JavaScript 打包器，是 React Native 开发体验的重要组成部分。我们希望 Metro 与 JS 生态中的最新标准保持兼容。
+[Metro](https://github.com/react/metro) 是我们的 JavaScript 打包器，是 React Native 开发体验的重要组成部分。我们希望 Metro 与 JS 生态中的最新标准保持兼容。
 
 本环节重点讨论提升 Metro 特性，以更好支持 Web 用例及 npm 和打包器生态。两大讨论点：
 

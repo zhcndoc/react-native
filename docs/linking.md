@@ -39,7 +39,7 @@ import Tabs from '@theme/Tabs'; import TabItem from '@theme/TabItem'; import con
 <TabItem value="android">
 
 :::info
-有关如何在 Android 上为深度链接添加支持的说明，请参阅[为应用内容启用深度链接 - 为你的深度链接添加 Intent Filters](https://developer.android.com/training/app-indexing/deep-linking.html#adding-filters)。
+有关如何在 Android 上添加深层链接支持的说明，请参阅[创建指向应用内容的深层链接 - 为传入链接添加 intent 过滤器](https://developer.android.com/training/app-links/create-deeplinks#adding-filters)。
 :::
 
 如果你希望在现有的 MainActivity 实例中接收 intent，可以在 `AndroidManifest.xml` 中将 MainActivity 的 `launchMode` 设置为 `singleTask`。更多信息请参阅 [`<activity>`](https://developer.android.com/guide/topics/manifest/activity-element.html) 文档。
@@ -645,7 +645,7 @@ static addEventListener(
 ): EventSubscription;
 ```
 
-通过监听 `url` 事件类型并提供处理函数，为 Linking 变更添加一个处理函数。
+监听 `url` 类型的事件并提供处理函数，即可处理 Linking 的变化。返回一个 [`EventSubscription`](eventsubscription)。
 
 ---
 
@@ -659,7 +659,7 @@ static canOpenURL(url: string): Promise<boolean>;
 
 该方法返回一个 `Promise` 对象。当系统确定给定的 URL 是否可以被处理后，promise 将被 resolve，且第一个参数表示它是否可以被打开。
 
-如果在 Android 上无法检查该 URL 是否可以打开，或者在面向 Android 11（SDK 30）时未在 `AndroidManifest.xml` 中指定相关的 intent 查询，`Promise` 将会 reject。同样，在 iOS 上，如果你没有在 `Info.plist` 内的 `LSApplicationQueriesSchemes` 键中添加特定 scheme，promise 也会 reject（见下文）。
+在 Android 上，如果无法检查某个 URL 能否打开，或者应用以 Android 11（SDK 30）为目标却没有在 `AndroidManifest.xml` 中指定相关的 intent 查询，`Promise` 就会被拒绝。同样，在 iOS 上，如果没有在 `Info.plist` 的 `LSApplicationQueriesSchemes` 键中添加相应的 URL 方案，Promise 也会被拒绝（见下文）。
 
 **Parameters:**
 
@@ -707,7 +707,7 @@ static getInitialURL(): Promise<string | null>;
 如果应用启动是由某个 app link 触发的，它将返回该链接的 URL，否则返回 `null`。
 
 :::info
-要在 Android 上支持深度链接，请参考 https://developer.android.com/training/app-indexing/deep-linking.html#handling-intents。
+要在 Android 上支持深层链接，请参阅[创建指向应用内容的深层链接 - 从传入的 intent 中读取数据](https://developer.android.com/training/app-links/create-deeplinks#handling-intents)。
 :::
 
 :::tip

@@ -5,7 +5,7 @@ title: Button
 
 一个基本的按钮组件，应在任何平台上都能良好渲染。支持最低程度的自定义。
 
-如果此按钮不适合您的应用，您可以使用 [Pressable](pressable) 构建自己的按钮。如需灵感，请查看 [Button 组件的源代码](https://github.com/facebook/react-native/blob/main/packages/react-native/Libraries/Components/Button.js)。
+如果此按钮不适合您的应用，您可以使用 [Pressable](pressable) 构建自己的按钮。如需灵感，请查看 [Button 组件的源代码](https://github.com/react/react-native/blob/main/packages/react-native/Libraries/Components/Button.js)。
 
 ```tsx
 <Button

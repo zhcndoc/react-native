@@ -71,18 +71,7 @@ static showActionSheetWithOptions: (
 );
 ```
 
-显示一个 iOS action sheet。`options` 对象必须包含以下一项或多项：
-
-- `options`（字符串数组）- 按钮标题列表（必需）
-- `cancelButtonIndex`（int）- `options` 中取消按钮的索引
-- `cancelButtonTintColor`（string）- 用于更改取消按钮文本颜色的 [color](colors)
-- `destructiveButtonIndex`（int 或 int 数组）- `options` 中危险按钮的索引
-- `title`（string）- 显示在 action sheet 上方的标题
-- `message`（string）- 显示在标题下方的消息
-- `anchor`（number）- action sheet 应锚定到的节点（用于 iPad）
-- `tintColor`（string）- 用于非危险按钮标题的 [color](colors)
-- `disabledButtonIndices`（number 数组）- 应被禁用的按钮索引列表
-- `userInterfaceStyle`（string）- action sheet 使用的界面样式，可设置为 `light` 或 `dark`，否则将使用默认系统样式
+显示 iOS 操作表。`options` 对象的类型为 [`ActionSheetIOSOptions`](actionsheetios#actionsheetiosoptions)。
 
 `callback` 函数接收一个参数，即所选项的从零开始的索引。
 
@@ -142,3 +131,27 @@ static showShareActionSheetWithOptions: (
 
 - 一个表示成功或失败的布尔值
 - 一个字符串，在成功时表示分享方式
+
+## 类型定义
+
+### ActionSheetIOSOptions
+
+| 类型 |
+| ------ |
+| object |
+
+**属性：**
+
+| 名称 | 类型 | 描述 |
+| ------------------------------------------------------------ | -------------------------- | ------------------------------------------------------------------------------- |
+| options <div className="label basic required">必填</div> | 字符串数组 | 按钮标题列表。 |
+| title | string | 显示在操作表上方的标题。 |
+| message | string | 显示在标题下方的消息。 |
+| destructiveButtonIndex | 数字或数字数组 | `options` 中具有破坏性操作的按钮索引。 |
+| cancelButtonIndex | number | `options` 中取消按钮的索引。 |
+| anchor | number | 操作表要锚定到的节点（用于 iPad）。 |
+| tintColor | [颜色](colors) | 非破坏性操作按钮的标题颜色。 |
+| cancelButtonTintColor | [颜色](colors) | 取消按钮的文本颜色。 |
+| disabledButtonTintColor | [颜色](colors) | 已禁用按钮的文本颜色。 |
+| userInterfaceStyle | string | 操作表使用的界面样式，可设为 `light` 或 `dark`。 |
+| disabledButtonIndices | 数字数组 | 要禁用的按钮索引列表。 |

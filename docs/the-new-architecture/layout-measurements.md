@@ -9,20 +9,21 @@ React Native 提供了一些原生方法，用于获取视图的测量值。
 典型代码如下：
 
 ```tsx
-function AComponent(children) {
-  const targetRef = useRef(null)
+function AComponent({children}) {
+  const targetRef = useRef(null);
 
-  useLayoutEffect(() => {
-    targetRef.current?.measure((x, y, width, height, pageX, pageY) => {
-      // 使用这些测量值执行一些操作
-    });
-  }, [ /* 在这里添加依赖项 */]);
-
-  return (
-    <View ref={targetRef}>
-     {children}
-    <View />
+  useLayoutEffect(
+    () => {
+      targetRef.current?.measure(
+        (x, y, width, height, pageX, pageY) => {
+          //do something with the measurements
+        },
+      );
+    },
+    [/* add dependencies here */],
   );
+
+  return <View ref={targetRef}>{children}</View>;
 }
 ```
 

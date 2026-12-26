@@ -84,7 +84,7 @@ import helpers from '@storybook/addon-actions/src/preset/addArgsHelpers';
 
 ### 启用包导出（测试版）
 
-你可通过在应用的 [**metro.config.js**](https://github.com/facebook/react-native/blob/0.72-stable/packages/react-native/template/metro.config.js) 文件中设置 [`resolver.unstable_enablePackageExports`](https://metrobundler.dev/docs/configuration/#unstable_enablepackageexports-experimental) 选项来启用包导出。
+你可通过在应用的 [**metro.config.js**](https://github.com/react/react-native/blob/0.72-stable/packages/react-native/template/metro.config.js) 文件中设置 [`resolver.unstable_enablePackageExports`](https://metrobundler.dev/docs/configuration/#unstable_enablepackageexports-experimental) 选项来启用包导出。
 
 ```js
 const config = {
@@ -101,7 +101,7 @@ Metro 还提供两个解析器选项，用于配置条件导出的行为：
 - [`unstable_conditionsByPlatform`](https://metrobundler.dev/docs/configuration/#unstable_conditionsbyplatform-experimental) — 针对特定平台目标时额外匹配的条件名。默认为当平台是 `'web'` 时匹配 `'browser'`。
 
 :::tip
-**记得使用 React Native 的 [Jest 预设配置](https://github.com/facebook/react-native/blob/main/template/jest.config.js#L2)！** Jest 默认支持包导出。测试时，你可以通过 [`testEnvironmentOptions`](https://jestjs.io/docs/configuration#testenvironmentoptions-object) 选项覆盖 `customExportConditions`。
+**记得使用 React Native 的 [Jest 预设配置](https://github.com/react/react-native/blob/main/template/jest.config.js#L2)！** Jest 默认支持包导出。测试时，你可以通过 [`testEnvironmentOptions`](https://jestjs.io/docs/configuration#testenvironmentoptions-object) 选项覆盖 `customExportConditions`。
 
 **如果你使用 TypeScript**，可在项目的 `tsconfig.json` 中设置 [`moduleResolution: 'bundler'`](https://www.typescriptlang.org/tsconfig#moduleResolution) 和 [`resolvePackageJsonImports: false`](https://www.typescriptlang.org/tsconfig#resolvePackageJsonExports) 来匹配解析行为。
 :::

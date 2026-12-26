@@ -201,7 +201,7 @@ JSI 使得流行的 React Native 摄像头库 [VisionCamera](https://github.com/
 
 - [事件循环模型更新](https://github.com/react-native-community/discussions-and-proposals/blob/main/proposals/0744-well-defined-event-loop.md)
 - [节点及布局 API](https://github.com/react-native-community/discussions-and-proposals/blob/main/proposals/0607-dom-traversal-and-layout-apis.md)
-- [样式及布局符合性](https://github.com/facebook/yoga/releases/tag/v2.0.0)
+- [样式及布局符合性](https://github.com/react/yoga/releases/tag/v2.0.0)
 
 你可以关注并参与我们专门的 [讨论与提案](https://github.com/react-native-community/discussions-and-proposals/discussions/651) 仓库。
 

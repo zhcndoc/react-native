@@ -199,7 +199,7 @@ Modal 的 `backdropColor`（或 modal 容器的背景色）。如果未提供且
 
 ### `presentationStyle` <div className="label ios">iOS</div>
 
-`presentationStyle` 属性控制 modal 的显示方式（通常用于 iPad 或大屏 iPhone 等较大设备）。详情请参见 https://developer.apple.com/reference/uikit/uimodalpresentationstyle。
+`presentationStyle` 属性控制模态框的呈现方式（通常用于 iPad 或大屏 iPhone 等较大的设备）。详情请参阅 https://developer.apple.com/reference/uikit/uimodalpresentationstyle 。在使用新架构的 iOS 上，当 [`transparent`](#transparent) 为 `true` 时，此属性会被忽略。
 
 可选值：
 
@@ -238,7 +238,7 @@ Modal 的 `backdropColor`（或 modal 容器的背景色）。如果未提供且
 
 ### `transparent`
 
-`transparent` 属性决定你的 modal 是否会填满整个视图。将其设为 `true` 会在透明背景上渲染 modal。
+`transparent` 属性决定模态框是否填满整个视图。设为 `true` 时，模态框会在透明背景上渲染。在使用新架构的 iOS 上，`transparent={true}` 还会让模态框以 `overFullScreen` 方式呈现，因此 `presentationStyle` 属性会被忽略。
 
 | Type | Default |
 | ---- | ------- |

@@ -4,7 +4,7 @@ authors: [hectorramos]
 tags: [announcement]
 ---
 
-我们听到很多人反映，React Native 的工作内容非常多，跟踪进展可能会很困难。为了帮助大家了解正在进行的工作，我们现在发布了 [React Native 路线图](https://github.com/facebook/react-native/wiki/Roadmap)。大致来说，相关工作可以分为三个优先重点：
+我们听到很多人反映，React Native 的工作内容非常多，跟踪进展可能会很困难。为了帮助大家了解正在进行的工作，我们现在发布了 [React Native 路线图](https://github.com/react/react-native/wiki/Roadmap)。大致来说，相关工作可以分为三个优先重点：
 
 - **核心库**。为最有用的组件和 API 添加更多功能。
 - **稳定性**。改进底层架构，减少 bug 并提升代码质量。
@@ -14,7 +14,7 @@ tags: [announcement]
 
 ## React Native 的新内容
 
-今天发布的 [React Native 0.37 版本](https://github.com/facebook/react-native/releases/tag/v0.37.0) 引入了一个新的核心组件，让在任何应用中添加一个可点击按钮变得非常简单。我们还引入了对新包管理工具 [Yarn](https://yarnpkg.com/) 的支持，这将加速更新应用依赖的整个过程。
+今天发布的 [React Native 0.37 版本](https://github.com/react/react-native/releases/tag/v0.37.0) 引入了一个新的核心组件，让在任何应用中添加一个可点击按钮变得非常简单。我们还引入了对新包管理工具 [Yarn](https://yarnpkg.com/) 的支持，这将加速更新应用依赖的整个过程。
 
 ## 介绍 Button 组件
 
@@ -50,4 +50,4 @@ $ npm install -g react-native-cli
 
 ## 感谢！
 
-感谢所有为本次发布做出贡献的人。完整的 [发布说明](https://github.com/facebook/react-native/releases/tag/v0.37.0) 已在 GitHub 上公开。拥有 24 个以上的 bug 修复和新功能，React Native 在大家的共同努力下持续变得更好。
+感谢所有为本次发布做出贡献的人。完整的 [发布说明](https://github.com/react/react-native/releases/tag/v0.37.0) 已在 GitHub 上公开。拥有 24 个以上的 bug 修复和新功能，React Native 在大家的共同努力下持续变得更好。

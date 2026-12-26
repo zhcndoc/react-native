@@ -16,7 +16,7 @@ Animated API 的设计围绕一个非常重要的限制——它是可序列化�
 
 ## 一点历史...
 
-这个项目大约始于一年前，当时 Expo 在 Android 平台上开发 li.st 应用。[Krzysztof Magiera](https://twitter.com/kzzzf) 被聘请负责 Android 平台的初始实现。最终效果很好，li.st 成为第一个使用 Animated 原生驱动动画的应用。几个月后，[Brandon Withrow](https://github.com/buba447) 完成了 iOS 平台的初始实现。随后，[Ryan Gomba](https://twitter.com/ryangomba) 和我一起添加了对 `Animated.event` 的支持，并修复了我们在生产应用中遇到的各种 bug。这真的是一次社区协作，我要感谢所有参与者，也感谢 Expo 对开发的大力支持。如今它被 React Native 的 `Touchable` 组件和新发布的[React Navigation](https://github.com/react-community/react-navigation)库中的导航动画广泛使用。
+这个项目大约始于一年前，当时 Expo 在 Android 平台上开发 li.st 应用。[Krzysztof Magiera](https://twitter.com/kzzzf) 被聘请负责 Android 平台的初始实现。最终效果很好，li.st 成为第一个使用 Animated 原生驱动动画的应用。几个月后，[Brandon Withrow](https://github.com/buba447) 完成了 iOS 平台的初始实现。随后，[Ryan Gomba](https://github.com/ryangomba) 和我一起添加了对 `Animated.event` 的支持，并修复了我们在生产应用中遇到的各种 bug。这真的是一次社区协作，我要感谢所有参与者，也感谢 Expo 对开发的大力支持。如今它被 React Native 的 `Touchable` 组件和新发布的[React Navigation](https://github.com/react-community/react-navigation)库中的导航动画广泛使用。
 
 ## 它是如何工作的？
 
@@ -102,6 +102,8 @@ NativeAnimatedModule.startAnimation({
 - Native：更新 `UIView` 或 `android.View`。
 
 如你所见，不再经过 JS 线程，也不经过桥接，动画速度更快了！🎉🎉
+
+<a id="how-do-i-use-this-in-my-app"></a>
 
 ## 如何在我的应用中使用？
 

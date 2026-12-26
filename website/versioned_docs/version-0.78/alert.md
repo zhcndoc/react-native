@@ -74,6 +74,8 @@ export default App;
 - 两个按钮意味着 'negative', 'positive'（例如 'Cancel', 'OK'）
 - 三个按钮意味着 'neutral', 'negative', 'positive'（例如 'Later', 'Cancel', 'OK'）
 
+如果指定的按钮超过三个，则只会使用前三个，其余按钮将被忽略。
+
 Android 上的警告框可以通过点击警告框外部来关闭。默认情况下它是禁用的，可以通过提供可选的 [AlertOptions](alert#alertoptions) 参数并将 cancelable 属性设置为 `true` 来启用，即。<br/>`{cancelable: true}`。
 
 可以通过在 `options` 参数中提供 `onDismiss` 回调属性来处理取消事件。
@@ -167,13 +169,15 @@ static prompt: (
 
 创建并显示一个提示框以输入一些文本，形式为警告框。
 
+使用 `'login-password'` 类型时，回调函数和每个按钮的 `onPress` 接收的是一个 `{login: string, password: string}` 对象，而非字符串。
+
 **参数：**
 
 | 名称                                                       | 类型                                            | 描述                                                                                                                                                                                           |
 | ---------------------------------------------------------- | ----------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | title <div className="label basic required">必需</div> | string                                          | 对话框的标题。                                                                                                                                                                                   |
 | message                                                    | string                                          | 出现在文本输入框上方的可选消息。                                                                                                                                                |
-| callbackOrButtons                                          | 函数<hr/>[AlertButton](alert#alertButton)[] | 如果传递的是函数，当用户点击 'OK' 时，它将带有提示框的值被调用。<br/>`(text: string) => void`。<hr/>如果传递的是数组，按钮将根据数组内容进行配置。 |
+| callbackOrButtons | function<hr/>[AlertButton](alert#alertbutton)[] | 如果传入函数，当用户点击“确定”时，会使用提示框的值来调用该函数<br/>`(text: string) => void`。<hr/>如果传入数组，则根据数组内容配置按钮。 |
 | type                                                       | [AlertType](alert#alerttype-ios)                | 这配置了文本输入框。                                                                                                                                                                       |
 | defaultValue                                               | string                                          | 文本输入框中的默认文本。                                                                                                                                                                       |
 | keyboardType                                               | string                                          | 第一个文本字段（如果存在）的键盘类型。之一是 TextInput [keyboardTypes](textinput#keyboardtype)。                                                                                          |
@@ -231,9 +235,9 @@ static prompt: (
 **对象属性：**
 
 | 名称                                             | 类型                                           | 描述                                                                    |
-| ------------------------------------------------ | ---------------------------------------------- | ------------------------------------------------------------------------------ |
+| ------------------------------------------------ | ---------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
 | text                                             | string                                         | 按钮标签。                                                                  |
-| onPress                                          | function                                       | 按钮被按下时的回调函数。                                      |
+| onPress | function | 按下按钮时调用的回调函数。对于 `login-password` 类型的提示框，它会收到 `{login, password}`。 |
 | style <div className="label ios">iOS</div>       | [AlertButtonStyle](alert#alertbuttonstyle-ios) | 按钮样式，在 Android 上此属性将被忽略。                        |
 | isPreferred <div className="label ios">iOS</div> | boolean                                        | 按钮是否应该被强调，在 Android 上此属性将被忽略。 |
 

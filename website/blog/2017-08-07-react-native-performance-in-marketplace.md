@@ -48,7 +48,7 @@ React Native 在 Facebook 旗下的多个应用中均有使用，包括主 Faceb
 
 许多人认为 React Native 的启动性能瓶颈是 JavaScript 执行缓慢或网络延迟过高。虽然优化 JavaScript 执行确实能非同小可地减少 TTI，但这些因素各自占据的时间比之前普遍认为的要少得多。
 
-到目前为止，最重要的经验是——_测量，测量，再测量！_ 一些优化得益于将运行时开销转移到构建时，比如 Relay Modern 和 [Lazy NativeModules](https://github.com/facebook/react-native/commit/797ca6c219b2a44f88f10c61d91e8cc21e2f306e)；另一些则来自更聪明的代码并行化或死代码剔除；还有一部分依赖 React Native 体系内的大规模架构改进，如解决线程阻塞问题。性能优化没有“一劳永逸”的方案，更长远的成效基于持续的检测和改进。不要被认知偏见左右决策，而应仔细收集并解读生产数据，引导后续工作。
+到目前为止，最重要的经验是——_测量，测量，再测量！_ 一些优化得益于将运行时开销转移到构建时，比如 Relay Modern 和 [Lazy NativeModules](https://github.com/react/react-native/commit/797ca6c219b2a44f88f10c61d91e8cc21e2f306e)；另一些则来自更聪明的代码并行化或死代码剔除；还有一部分依赖 React Native 体系内的大规模架构改进，如解决线程阻塞问题。性能优化没有“一劳永逸”的方案，更长远的成效基于持续的检测和改进。不要被认知偏见左右决策，而应仔细收集并解读生产数据，引导后续工作。
 
 ## 未来规划
 

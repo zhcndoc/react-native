@@ -267,7 +267,7 @@ class MyAppPackage : ReactPackage {
 
 此文件导入您创建的原生模块，`CalendarModule`。然后它在 `createNativeModules()` 函数内实例化 `CalendarModule` 并将其作为 `NativeModules` 列表返回以进行注册。如果您以后添加更多原生模块，也可以实例化它们并将它们添加到此处返回的列表中。
 
-> 值得注意的是，这种注册原生模块的方式会在应用启动时急切地初始化所有原生模块，这会增加应用的启动时间。您可以使用 [TurboReactPackage](https://github.com/facebook/react-native/blob/main/packages/react-native/ReactAndroid/src/main/java/com/facebook/react/TurboReactPackage.java) 作为替代方案。`TurboReactPackage` 不返回实例化的原生模块对象列表的 `createNativeModules`，而是实现一个 `getModule(String name, ReactApplicationContext rac)` 方法，该方法在需要时创建原生模块对象。目前实现 `TurboReactPackage` 有点复杂。除了实现 `getModule()` 方法外，您还必须实现 `getReactModuleInfoProvider()` 方法，该方法返回包可以实例化的所有原生模块列表以及实例化它们的函数，示例 [此处](https://github.com/facebook/react-native/blob/8ac467c51b94c82d81930b4802b2978c85539925/ReactAndroid/src/main/java/com/facebook/react/CoreModulesPackage.java#L86-L165)。同样，使用 `TurboReactPackage` 将使您的应用具有更快的启动时间，但目前编写起来有点麻烦。因此，如果您选择使用 `TurboReactPackages`，请谨慎行事。
+> 值得注意的是，这种注册原生模块的方式会在应用启动时急切地初始化所有原生模块，这会增加应用的启动时间。您可以使用 [TurboReactPackage](https://github.com/react/react-native/blob/main/packages/react-native/ReactAndroid/src/main/java/com/facebook/react/TurboReactPackage.java) 作为替代方案。`TurboReactPackage` 不返回实例化的原生模块对象列表的 `createNativeModules`，而是实现一个 `getModule(String name, ReactApplicationContext rac)` 方法，该方法在需要时创建原生模块对象。目前实现 `TurboReactPackage` 有点复杂。除了实现 `getModule()` 方法外，您还必须实现 `getReactModuleInfoProvider()` 方法，该方法返回包可以实例化的所有原生模块列表以及实例化它们的函数，示例 [此处](https://github.com/react/react-native/blob/8ac467c51b94c82d81930b4802b2978c85539925/ReactAndroid/src/main/java/com/facebook/react/CoreModulesPackage.java#L86-L165)。同样，使用 `TurboReactPackage` 将使您的应用具有更快的启动时间，但目前编写起来有点麻烦。因此，如果您选择使用 `TurboReactPackages`，请谨慎行事。
 
 要注册 `CalendarModule` 包，您必须将 `MyAppPackage` 添加到 ReactNativeHost 的 `getPackages()` 方法返回的包列表中。打开 `MainApplication.java` 或 `MainApplication.kt` 文件，可以在以下路径找到：`android/app/src/main/java/com/your-app-name/`。
 
@@ -766,7 +766,7 @@ code: String, message: String, userInfo: WritableMap, throwable: Throwable
 </TabItem>
 </Tabs>
 
-有关更多详细信息，你可以[在这里](https://github.com/facebook/react-native/blob/main/packages/react-native/ReactAndroid/src/main/java/com/facebook/react/bridge/Promise.java)找到 `Promise.java` 接口。如果未提供 `userInfo`，ReactNative 将其设置为 null。对于其余参数，React Native 将使用默认值。`message` 参数提供错误调用堆栈顶部显示的错误 `message`。下面是 Java/Kotlin 中以下 reject 调用在 JavaScript 中显示的错误消息示例。
+有关更多详细信息，你可以[在这里](https://github.com/react/react-native/blob/main/packages/react-native/ReactAndroid/src/main/java/com/facebook/react/bridge/Promise.java)找到 `Promise.java` 接口。如果未提供 `userInfo`，ReactNative 将其设置为 null。对于其余参数，React Native 将使用默认值。`message` 参数提供错误调用堆栈顶部显示的错误 `message`。下面是 Java/Kotlin 中以下 reject 调用在 JavaScript 中显示的错误消息示例。
 
 Java/Kotlin reject 调用：
 
@@ -885,7 +885,7 @@ sendEvent(reactContext, "EventReminder", params)
 </TabItem>
 </Tabs>
 
-然后 JavaScript 模块可以通过 [NativeEventEmitter](https://github.com/facebook/react-native/blob/main/packages/react-native/Libraries/EventEmitter/NativeEventEmitter.js) 类上的 `addListener` 注册接收事件。
+然后 JavaScript 模块可以通过 [NativeEventEmitter](https://github.com/react/react-native/blob/main/packages/react-native/Libraries/EventEmitter/NativeEventEmitter.js) 类上的 `addListener` 注册接收事件。
 
 ```tsx
 import {NativeEventEmitter, NativeModules} from 'react-native';

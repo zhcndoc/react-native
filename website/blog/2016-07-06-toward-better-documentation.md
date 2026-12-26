@@ -62,7 +62,7 @@ AppRegistry.registerComponent('ScratchPad', () => ScratchPad);
 
 你的反馈让我们知道应当优先处理什么。我知道有些人看完这篇博客可能会想“更好的文档？哼，X 库的文档还是一团糟！”这非常好——我们需要这种热情。给我们反馈的最佳方式取决于反馈的类型。
 
-如果你发现文档中有错误，比如描述不准确或代码无法运行，[提交 Issue](https://github.com/facebook/react-native/issues) 是最直接的方式。标注“Documentation”标签，方便我们分配给对应人员。
+如果你发现文档中有错误，比如描述不准确或代码无法运行，[提交 Issue](https://github.com/react/react-native/issues) 是最直接的方式。标注“Documentation”标签，方便我们分配给对应人员。
 
 如果不是具体的错误，而是文档内容本质上令人困惑，这就不太适合 GitHub Issue。相反，可以在 [Canny](https://react-native.canny.io/feature-requests) 上发表你觉得哪部分文档需要改进。这有助于我们在写指南等更广泛工作中进行优先排序。
 

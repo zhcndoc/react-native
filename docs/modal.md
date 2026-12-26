@@ -210,7 +210,7 @@ modal 的 `backdropColor`（或 modal 容器的背景色）。如果未提供且
 
 ### `presentationStyle` <div className="label ios">iOS</div>
 
-`presentationStyle` 属性控制 modal 的显示方式（通常用于 iPad 或加大尺寸 iPhone 等较大设备）。详情请参见 https://developer.apple.com/reference/uikit/uimodalpresentationstyle。
+`presentationStyle` 属性控制模态框的呈现方式（通常用于 iPad 或大屏 iPhone 等较大的设备）。详情请参阅 https://developer.apple.com/reference/uikit/uimodalpresentationstyle 。在 iOS 上，当 [`transparent`](#transparent) 为 `true` 时，此属性会被忽略。
 
 可选值：
 
@@ -222,6 +222,152 @@ modal 的 `backdropColor`（或 modal 容器的背景色）。如果未提供且
 | 类型                                                                   | 默认值                                                                                    |
 | ---------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
 | enum(`'fullScreen'`, `'pageSheet'`, `'formSheet'`, `'overFullScreen'`) | `fullScreen` 当 `transparent={false}` 时<hr />`overFullScreen` 当 `transparent={true}` 时 |
+
+#### 示例
+
+```SnackPlayer name=Modal%20presentationStyle&supportedPlatforms=ios&ext=tsx
+import {useState} from 'react';
+import {
+  Modal,
+  Pressable,
+  StyleSheet,
+  Text,
+  View,
+  useColorScheme,
+} from 'react-native';
+import {SafeAreaView, SafeAreaProvider} from 'react-native-safe-area-context';
+
+const STYLES = [
+  'fullScreen',
+  'pageSheet',
+  'formSheet',
+  'overFullScreen',
+] as const;
+
+const App = () => {
+  const [modalVisible, setModalVisible] = useState(false);
+  const [style, setStyle] = useState<(typeof STYLES)[number]>('pageSheet');
+  const isDark = useColorScheme() === 'dark';
+  const theme = {
+    background: {backgroundColor: isDark ? 'black' : 'white'},
+    text: {color: isDark ? 'white' : 'black'},
+  };
+
+  return (
+    <SafeAreaProvider>
+      <SafeAreaView style={[styles.container, theme.background]}>
+        <Text style={[styles.title, theme.text]}>presentationStyle</Text>
+        <View style={styles.options}>
+          {STYLES.map(option => (
+            <Pressable
+              key={option}
+              style={[styles.chip, style === option && styles.chipSelected]}
+              onPress={() => setStyle(option)}>
+              <Text
+                style={[
+                  styles.chipText,
+                  style === option && styles.chipTextSelected,
+                ]}>
+                {option}
+              </Text>
+            </Pressable>
+          ))}
+        </View>
+        <Text style={[styles.current, theme.text]}>Current: {style}</Text>
+        <Pressable
+          style={[styles.button, styles.buttonOpen]}
+          onPress={() => setModalVisible(true)}>
+          <Text style={styles.buttonText}>Open modal</Text>
+        </Pressable>
+        <Modal
+          animationType="slide"
+          presentationStyle={style}
+          visible={modalVisible}
+          onRequestClose={() => setModalVisible(false)}>
+          <View style={[styles.modalContent, theme.background]}>
+            <Text style={[styles.title, theme.text]}>{style}</Text>
+            <Text style={[styles.modalText, theme.text]}>
+              This modal uses presentationStyle="{style}".
+            </Text>
+            <Pressable
+              style={[styles.button, styles.buttonClose]}
+              onPress={() => setModalVisible(false)}>
+              <Text style={styles.buttonText}>Close</Text>
+            </Pressable>
+          </View>
+        </Modal>
+      </SafeAreaView>
+    </SafeAreaProvider>
+  );
+};
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: 16,
+  },
+  title: {
+    fontSize: 20,
+    fontWeight: 'bold',
+    marginBottom: 12,
+  },
+  options: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'center',
+  },
+  chip: {
+    borderWidth: 1,
+    borderColor: '#2196F3',
+    borderRadius: 16,
+    paddingVertical: 6,
+    paddingHorizontal: 12,
+    margin: 4,
+  },
+  chipSelected: {
+    backgroundColor: '#2196F3',
+  },
+  chipText: {
+    color: '#2196F3',
+  },
+  chipTextSelected: {
+    color: 'white',
+    fontWeight: 'bold',
+  },
+  current: {
+    marginVertical: 16,
+  },
+  button: {
+    borderRadius: 20,
+    padding: 10,
+  },
+  buttonOpen: {
+    backgroundColor: '#F194FF',
+  },
+  buttonClose: {
+    backgroundColor: '#2196F3',
+  },
+  buttonText: {
+    color: 'white',
+    fontWeight: 'bold',
+    textAlign: 'center',
+  },
+  modalContent: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: 16,
+  },
+  modalText: {
+    marginBottom: 15,
+    textAlign: 'center',
+  },
+});
+
+export default App;
+```
 
 ---
 
@@ -251,7 +397,7 @@ modal 的 `backdropColor`（或 modal 容器的背景色）。如果未提供且
 
 ### `transparent`
 
-`transparent` 属性决定你的 modal 是否会填满整个视图。将其设为 `true` 会让 modal 在透明背景上渲染。
+`transparent` 属性决定模态框是否填满整个视图。设为 `true` 时，模态框会在透明背景上渲染。在 iOS 上，`transparent={true}` 还会让模态框以 `overFullScreen` 方式呈现，因此 `presentationStyle` 属性会被忽略。
 
 | 类型 | 默认值  |
 | ---- | ------- |

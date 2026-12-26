@@ -42,12 +42,12 @@ Hermes 版本的正确使用由 React Native 管理，但请确保按照[升级�
 
 如上所述，此版本最重要的改进是聚焦于 React 18 支持和内置 Hermes。但还有其他值得注意的变更，包括：
 
-- [不再支持](https://github.com/facebook/react-native/commit/982ca30de079d7e80bd0b50365d58b9048fb628f) iOS/tvOS SDK 11.0，需使用 12.4+ 版本
-- [增强](https://github.com/facebook/react-native/commit/c5babd993a2bed2994ecc4710fa9e424b3e6cfc2) M1 Mac 用户的 Android 开发支持
-- [新增](https://github.com/facebook/react-native/commit/0480f56c5b5478b6ebe5ad88e347cad2810bfb17) `.xcode.env` 配置文件，用于更确定地获取 node 可执行文件路径
-- [React Native 现使用](https://github.com/facebook/react-native/commit/50c8e973f067d4ef1fc3c2eddd360a0709828968) Android 11 的最新状态栏 API
-- [支持 C++17](https://github.com/facebook/react-native/commit/c2e4ae39b8a5c6534a3fa4dae4130166eda15169)
-- [新的](https://github.com/facebook/react-native/commit/1a1a304ed2023d60547aef65b1a7bf56467edf08) iOS 调试菜单选项 `hotkeysEnabled`
+- [不再支持](https://github.com/react/react-native/commit/982ca30de079d7e80bd0b50365d58b9048fb628f) iOS/tvOS SDK 11.0，需使用 12.4+ 版本
+- [增强](https://github.com/react/react-native/commit/c5babd993a2bed2994ecc4710fa9e424b3e6cfc2) M1 Mac 用户的 Android 开发支持
+- [新增](https://github.com/react/react-native/commit/0480f56c5b5478b6ebe5ad88e347cad2810bfb17) `.xcode.env` 配置文件，用于更确定地获取 node 可执行文件路径
+- [React Native 现使用](https://github.com/react/react-native/commit/50c8e973f067d4ef1fc3c2eddd360a0709828968) Android 11 的最新状态栏 API
+- [支持 C++17](https://github.com/react/react-native/commit/c2e4ae39b8a5c6534a3fa4dae4130166eda15169)
+- [新的](https://github.com/react/react-native/commit/1a1a304ed2023d60547aef65b1a7bf56467edf08) iOS 调试菜单选项 `hotkeysEnabled`
 
 ### 破坏性变更
 
@@ -62,21 +62,21 @@ Hermes 版本的正确使用由 React Native 管理，但请确保按照[升级�
   - iOS 依赖配置中移除 `podspecPath`
   - 移除 `run-ios` 命令的 `--project-path` 选项
   - iOS 源目录的检测改为查找 Podfile，而非 Xcode 项目
-- 不再支持 `console.disableYellowBox` [相关功能已移除](https://github.com/facebook/react-native/commit/b633cc130533f0731b2577123282c4530e4f0abe)
-- 已废弃的 prop types 被移除（[cdfddb4dad](https://github.com/facebook/react-native/commit/cdfddb4dad7c69904850d7e5f089a32a1d3445d1)，[3e229f27bc](https://github.com/facebook/react-native/commit/3e229f27bc9c7556876ff776abf70147289d544b)，[10199b1581](https://github.com/facebook/react-native/commit/10199b158138b8645550b5579df87e654213fe42)）
-- 已从 Appearance 移除自 RN 0.65 起废弃的 `removeListener`（[8dfbed786b](https://github.com/facebook/react-native/commit/8dfbed786b40082a7a222e00dc0a621c0695697d)）
-- 如果您使用 `SegmentedComponentIOS`，现在需要替换为第三方库，例如 [segmented-control](https://github.com/react-native-segmented-control/segmented-control) （[235f168574](https://github.com/facebook/react-native/commit/235f1685748442553e53f8ec6d904bc0314a8ae6)）
+- 不再支持 `console.disableYellowBox` [相关功能已移除](https://github.com/react/react-native/commit/b633cc130533f0731b2577123282c4530e4f0abe)
+- 已废弃的 prop types 被移除（[cdfddb4dad](https://github.com/react/react-native/commit/cdfddb4dad7c69904850d7e5f089a32a1d3445d1)，[3e229f27bc](https://github.com/react/react-native/commit/3e229f27bc9c7556876ff776abf70147289d544b)，[10199b1581](https://github.com/react/react-native/commit/10199b158138b8645550b5579df87e654213fe42)）
+- 已从 Appearance 移除自 RN 0.65 起废弃的 `removeListener`（[8dfbed786b](https://github.com/react/react-native/commit/8dfbed786b40082a7a222e00dc0a621c0695697d)）
+- 如果您使用 `SegmentedComponentIOS`，现在需要替换为第三方库，例如 [segmented-control](https://github.com/react-native-segmented-control/segmented-control) （[235f168574](https://github.com/react/react-native/commit/235f1685748442553e53f8ec6d904bc0314a8ae6)）
 
 ### 依赖升级
 
 我们还升级了部分依赖：
 
-- 升级 [AGP（Android Gradle Plugin）至 7.1.1](https://github.com/facebook/react-native/commit/200488e87cf4bc355e03c78cd814b97b23452117)——建议在项目中使用此版本
-- Android 端 boost 库升级至 1.76 [以与 iOS 对齐](https://github.com/facebook/react-native/commit/5cd6367f0b86543274a15bb6d0e53a8545fed845)
-- Ruby 版本升级至 2.7.5（[链接](https://github.com/facebook/react-native/commit/2c87b7466e098c5cd230e02b279fc7bc7a357615)）
-- 直接依赖的 metro 包升级至 0.70.1（[链接](https://github.com/facebook/react-native/commit/b74e964e705c40834acad7020562e870cdad9db1)）
+- 升级 [AGP（Android Gradle Plugin）至 7.1.1](https://github.com/react/react-native/commit/200488e87cf4bc355e03c78cd814b97b23452117)——建议在项目中使用此版本
+- Android 端 boost 库升级至 1.76 [以与 iOS 对齐](https://github.com/react/react-native/commit/5cd6367f0b86543274a15bb6d0e53a8545fed845)
+- Ruby 版本升级至 2.7.5（[链接](https://github.com/react/react-native/commit/2c87b7466e098c5cd230e02b279fc7bc7a357615)）
+- 直接依赖的 metro 包升级至 0.70.1（[链接](https://github.com/react/react-native/commit/b74e964e705c40834acad7020562e870cdad9db1)）
 
-您可以在[变更日志](https://github.com/facebook/react-native/blob/main/CHANGELOG.md#0690)中查看完整变更列表。
+您可以在[变更日志](https://github.com/react/react-native/blob/main/CHANGELOG.md#0690)中查看完整变更列表。
 
 ### 致谢
 

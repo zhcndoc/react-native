@@ -92,7 +92,7 @@ React Native 支持执行跨语言函数调用。你可以从 JS 执行自定义
 
 ### 从 React Native 调用原生函数（原生模块）
 
-原生模块是可在 JS 中使用的 Objective-C 类。通常，每个模块会针对每个 JS bridge 创建一个实例。它们可以向 React Native 导出任意函数和常量。[本文](legacy/native-modules-ios#content)对其进行了详细介绍。
+原生模块是可在 JS 中使用的 Objective-C 类。通常，每个模块会针对每个 JS bridge 创建一个实例。它们可以向 React Native 导出任意函数和常量。[本文](legacy/native-modules-ios)对其进行了详细介绍。
 
 原生模块是单例这一事实限制了其在嵌入场景中的使用。假设我们在一个原生视图中嵌入了一个 React Native 组件，并且希望更新原生父视图。使用原生模块机制时，我们需要导出一个函数，该函数不仅要接收预期参数，还要接收原生父视图的标识符。我们会使用该标识符获取父视图的引用并进行更新。也就是说，我们需要在模块中维护从标识符到原生视图的映射。
 

@@ -37,12 +37,12 @@ React Native 月度会议继续进行！本月的会议稍微短了一些，因�
 
 - 上个月我们讨论了 GitHub 问题追踪器的管理，希望尝试改进，以提升项目的可维护性。
 - 目前，打开的问题数保持在约 600 个，并且看起来可能会维持一段时间。过去一个月，我们关闭了 690 个由于缺少活动（定义为过去 60 天内无评论）的问题。在这690个问题中，有 58 个因多种原因被重新打开（例如维护者承诺修复，或贡献者提出保留问题的有力理由）。
-- 我们计划在可预见的未来继续自动关闭陈旧问题。我们的目标是每个有影响力的问题都能得到响应，但我们还没达到。我们需要所有维护者协助完成问题筛查，确保不遗漏引入回归或破坏性变更的问题，尤其是那些影响新建项目的问题。有意帮忙的朋友可以使用 Facebook GitHub Bot 来筛查问题和拉取请求。新的维护者指南包含了筛查和使用 GitHub Bot 的更多信息。请加入我们的[问题特别工作组](https://github.com/facebook/react-native/blob/master/bots/IssueCommands.txt)，并鼓励其他活跃社区成员一同加入！
+- 我们计划在可预见的未来继续自动关闭陈旧问题。我们的目标是每个有影响力的问题都能得到响应，但我们还没达到。我们需要所有维护者协助完成问题筛查，确保不遗漏引入回归或破坏性变更的问题，尤其是那些影响新建项目的问题。有意帮忙的朋友可以使用 Facebook GitHub Bot 来筛查问题和拉取请求。新的维护者指南包含了筛查和使用 GitHub Bot 的更多信息。请加入我们的[问题特别工作组](https://github.com/react/react-native/blob/master/bots/IssueCommands.txt)，并鼓励其他活跃社区成员一同加入！
 
 ### Microsoft
 
 - 新版 Skype 应用基于 React Native 构建，旨在实现跨平台尽可能多的代码共享。基于 React Native 的 Skype 应用目前已在 Android 和 iOS 应用商店上线。
-- 在使用 React Native 构建 Skype 应用时，我们向 React Native 发送了许多拉取请求，修复遇到的 bug 和缺失功能。目前，我们已有约 [70个拉取请求被合并](https://github.com/facebook/react-native/pulls?utf8=%E2%9C%93&q=is%3Apr%20author%3Arigdern%20)。
+- 在使用 React Native 构建 Skype 应用时，我们向 React Native 发送了许多拉取请求，修复遇到的 bug 和缺失功能。目前，我们已有约 [70个拉取请求被合并](https://github.com/react/react-native/pulls?utf8=%E2%9C%93&q=is%3Apr%20author%3Arigdern%20)。
 - React Native 使我们能够基于同一代码库驱动 Android 和 iOS 版 Skype 应用。我们还希望用该代码库支持 Skype Web 应用。为此，我们打造并开源了名为 [ReactXP](https://microsoft.github.io/reactxp/blog/2017/04/06/introducing-reactxp.html) 的轻量层，位于 React/React Native 之上。ReactXP 提供一套跨平台组件，目标为 iOS/Android 时映射到 React Native，目标为 Web 时映射到 react-dom。ReactXP 的目标类似于另一个开源库 React Native for Web。关于这两个库方法的区别，详见 [ReactXP FAQ](https://microsoft.github.io/reactxp/docs/faq.html)。
 
 ### Shoutem

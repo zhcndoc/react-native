@@ -108,7 +108,7 @@ static addEventListener(
 ): EventSubscription;
 ```
 
-添加事件处理器。支持的事件：
+添加事件处理函数。返回一个 [`EventSubscription`](eventsubscription)。支持以下事件：
 
 - `change`：当 `Dimensions` 对象中的某个属性发生变化时触发。事件处理器的参数是一个 [`DimensionsPayload`](#dimensionspayload) 对象。
 

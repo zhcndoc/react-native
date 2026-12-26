@@ -148,7 +148,7 @@ export default App;
 
 ### `accessibilityLanguage` <div className="label ios">iOS</div>
 
-指示当用户与元素交互时，屏幕阅读器应使用哪种语言。它应遵循 [BCP 47 规范](https://www.rfc-editor.org/info/bcp47)。
+指示当用户与元素交互时，屏幕阅读器应使用哪种语言。它应遵循 [BCP 47 规范](https://www.rfc-editor.org/info/bcp47/)。
 
 有关更多信息，请参阅 [iOS `accessibilityLanguage` 文档](https://developer.apple.com/documentation/objectivec/nsobject/1615192-accessibilitylanguage)。
 
@@ -172,7 +172,7 @@ export default App;
 
 ### `onAccessibilityAction`
 
-当用户执行无障碍操作时调用。此函数唯一的参数是一个包含要执行操作名称的事件。
+用户执行无障碍操作时调用。事件中包含操作名称。对于 Android 的 `setProgress` 操作，事件还可能包含请求设置的数值。
 
 有关更多信息，请参阅 [无障碍指南](accessibility.md#accessibility-actions)。
 
@@ -209,16 +209,6 @@ export function ColorDefaults() {
 ### `disabled`
 
 如果为 `true`，则禁用此组件的所有交互。
-
-| Type | Default |
-| ---- | ------- |
-| bool | `false` |
-
----
-
-### `hasTVPreferredFocus` <div className="label tv">TV</div>
-
-TV 首选焦点。
 
 | Type | Default |
 | ---- | ------- |

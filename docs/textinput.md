@@ -189,7 +189,14 @@ export default MultilineTextInputExample;
 
 以下值仅适用于 Android：
 
+- `2fa-app-otp`
+- `email-otp`
+- `flight-confirmation-code`
+- `flight-number`
+- `gift-card-number`
+- `gift-card-pin`
 - `gender`
+- `loyalty-account-number`
 - `name-family`
 - `name-given`
 - `name-middle`
@@ -200,19 +207,24 @@ export default MultilineTextInputExample;
 - `password-new`
 - `postal-address`
 - `postal-address-country`
+- `postal-address-dependent-locality`
 - `postal-address-extended`
 - `postal-address-extended-postal-code`
 - `postal-address-locality`
 - `postal-address-region`
+- `postal-address-unit`
+- `promo-code`
 - `sms-otp`
 - `tel-country-code`
 - `tel-device`
 - `tel-national`
+- `upi-vpa`
 - `username-new`
+- `wifi-password`
 
 | 类型                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| enum('additional-name', 'address-line1', 'address-line2', 'birthdate-day', 'birthdate-full', 'birthdate-month', 'birthdate-year', 'cc-csc', 'cc-exp', 'cc-exp-day', 'cc-exp-month', 'cc-exp-year', 'cc-number', 'country', 'current-password', 'email', 'family-name', 'given-name', 'honorific-prefix', 'honorific-suffix', 'name', 'new-password', 'off', 'one-time-code', 'postal-code', 'street-address', 'tel', 'username', 'cc-family-name', 'cc-given-name', 'cc-middle-name', 'cc-name', 'cc-type', 'nickname', 'organization', 'organization-title', 'url', 'gender', 'name-family', 'name-given', 'name-middle', 'name-middle-initial', 'name-prefix', 'name-suffix', 'password', 'password-new', 'postal-address', 'postal-address-country', 'postal-address-extended', 'postal-address-extended-postal-code', 'postal-address-locality', 'postal-address-region', 'sms-otp', 'tel-country-code', 'tel-device', 'tel-national', 'username-new') |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| enum('additional-name', 'address-line1', 'address-line2', 'birthdate-day', 'birthdate-full', 'birthdate-month', 'birthdate-year', 'cc-csc', 'cc-exp', 'cc-exp-day', 'cc-exp-month', 'cc-exp-year', 'cc-number', 'country', 'current-password', 'email', 'family-name', 'given-name', 'honorific-prefix', 'honorific-suffix', 'name', 'new-password', 'off', 'one-time-code', 'postal-code', 'street-address', 'tel', 'username', 'cc-family-name', 'cc-given-name', 'cc-middle-name', 'cc-name', 'cc-type', 'nickname', 'organization', 'organization-title', 'url', 'gender', 'name-family', 'name-given', 'name-middle', 'name-middle-initial', 'name-prefix', 'name-suffix', 'password', 'password-new', 'postal-address', 'postal-address-country', 'postal-address-extended', 'postal-address-extended-postal-code', 'postal-address-locality', 'postal-address-region', 'sms-otp', 'tel-country-code', 'tel-device', 'tel-national', 'username-new', '2fa-app-otp', 'email-otp', 'flight-confirmation-code', 'flight-number', 'gift-card-number', 'gift-card-pin', 'loyalty-account-number', 'postal-address-dependent-locality', 'postal-address-unit', 'promo-code', 'upi-vpa', 'wifi-password') |
 
 ---
 
@@ -229,20 +241,6 @@ export default MultilineTextInputExample;
 ### `autoFocus`
 
 如果为 `true`，则聚焦输入框。默认值为 `false`。
-
-| 类型 |
-| ---- |
-| bool |
-
----
-
-### 🗑️ `blurOnSubmit`
-
-:::warning[已弃用]
-请注意，`submitBehavior` 现在取代了 `blurOnSubmit`，并会覆盖 `blurOnSubmit` 定义的任何行为。请参阅 [submitBehavior](textinput#submitbehavior)。
-:::
-
-如果为 `true`，提交时文本字段会失去焦点。单行字段的默认值为 `true`，多行字段的默认值为 `false`。请注意，对于多行字段，将 `blurOnSubmit` 设置为 `true` 意味着按下回车键会使字段失去焦点并触发 `onSubmitEditing` 事件，而不是在字段中插入换行符。
 
 | 类型 |
 | ---- |
@@ -290,6 +288,88 @@ export default MultilineTextInputExample;
 
 ---
 
+### `conversationContext` <div className="label ios">iOS</div>
+
+描述用户正在回复的消息或邮件会话。iOS 键盘会根据它通过 Apple 智能提供智能回复建议。需要 iOS 18.4 或更高版本。在更早的版本中，此属性不起作用。
+
+请在键盘出现之前设置此属性。应用发送或接收消息时，请传入一个新对象。传入 `null` 可将其清除。
+
+`kind` 字段用于选择会话类型：
+
+- `'message'`：聊天会话。用户轻点智能回复时，键盘会将回复内容输入到输入框中，并照常调用 `onChange` 和 `onChangeText`。
+- `'mail'`：邮件会话。键盘不会将智能回复输入到输入框中。请使用 [`onInsertInputSuggestion`](#oninsertinputsuggestion-ios) 接收回复，例如据此撰写更长的回复。
+- `'base'`：一般会话。
+
+```tsx
+<TextInput
+  conversationContext={{
+    kind: 'message',
+    threadIdentifier: 'thread-1',
+    selfIdentifiers: ['me'],
+    responsePrimaryRecipientIdentifiers: ['maya'],
+    participantNameByIdentifier: {maya: {givenName: 'Maya'}},
+    entries: [
+      {
+        entryIdentifier: 'm1',
+        senderIdentifier: 'maya',
+        primaryRecipientIdentifiers: ['me'],
+        sentDate: Date.now(),
+        text: 'How about 7:30, or should we do 8?',
+        dataKind: 'text',
+        wasSentBySelf: false,
+      },
+    ],
+  }}
+/>
+```
+
+所有 `kind` 共用的字段：
+
+| 名称 | 类型 | 描述 |
+| ----------------------------------- | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| threadIdentifier | string | 会话的唯一 ID，在会话的整个生命周期内保持不变。 |
+| selfIdentifiers | 字符串数组 | 应用用户的 ID。 |
+| responsePrimaryRecipientIdentifiers | 字符串数组 | 接收回复的人员的 ID。 |
+| participantNameByIdentifier | object | 将每个参与者的 ID 映射到姓名对象。所有姓名字段均为可选项，包括 `namePrefix`、`givenName`、`middleName`、`familyName`、`nameSuffix`、`nickname` 和 `phoneticRepresentation`。 |
+| entries | 对象数组 | 会话中的消息。请参阅下方的条目字段。 |
+
+`kind: 'message'` 的额外字段：
+
+| 名称 | 类型 | 描述 |
+| ------ | ---- | ----------------------------------------------------- |
+| isJunk | bool | 可选。若会话属于垃圾信息（例如垃圾广告），则为 `true`。 |
+
+`kind: 'mail'` 的额外字段：
+
+| 名称 | 类型 | 描述 |
+| ------------------------------------- | --------------- | ----------------------------------------------------- |
+| responseSubject | string | 回复邮件的主题。 |
+| responseHasCustomSignature | bool | 可选。如果回复中包含自定义签名，则为 `true`。 |
+| responseSecondaryRecipientIdentifiers | 字符串数组 | 回复邮件的抄送和密送收件人 ID。 |
+
+每个条目的字段：
+
+| 名称 | 类型 | 描述 |
+| ------------------------------------- | ---------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| entryIdentifier | string | 条目的唯一 ID。 |
+| senderIdentifier | string | 发送者的 ID。 |
+| primaryRecipientIdentifiers | 字符串数组 | 接收者的 ID。 |
+| sentDate | number | 条目的发送时间，以毫秒为单位的 Unix 时间戳表示，例如 `Date.now()`。如果条目未提供有效数字，则会跳过该条目并发出警告。 |
+| text | string | 条目的文本。 |
+| replyThreadIdentifier | string | 可选。此条目所回复的条目的 `entryIdentifier`。 |
+| dataKind | enum('text', 'attachment', 'other') | 仅适用于 `kind: 'message'`。条目的内容类型。 |
+| wasSentBySelf | bool | 仅适用于 `kind: 'message'`。如果条目由应用用户发送，则为 `true`。 |
+| kind | enum('none', 'personal', 'promotion', 'social', 'transaction', 'news') | 仅适用于 `kind: 'mail'`。邮件的类别。 |
+| responseSecondaryRecipientIdentifiers | 字符串数组 | 仅适用于 `kind: 'mail'`。该条目的抄送和密送收件人 ID。 |
+
+键盘并不总会显示智能回复。例如，在聊天会话中，输入框必须为空，且最后一条消息必须来自他人。完整条件请参阅 Apple 的指南[在消息或邮件应用中采用智能回复](https://developer.apple.com/documentation/uikit/adopting-smart-reply-in-your-messaging-or-email-app)。
+
+| 类型 |
+| -------------- |
+| object, `null` |
+
+---
+
 ### `dataDetectorTypes` <div className="label ios">iOS</div>
 
 决定在文本输入中哪些数据类型会被转换为可点击的 URL。仅当 `multiline={true}` 且 `editable={false}` 时有效。默认情况下不检测任何数据类型。
@@ -302,12 +382,15 @@ export default MultilineTextInputExample;
 - `'link'`
 - `'address'`
 - `'calendarEvent'`
+- `'trackingNumber'`
+- `'flightNumber'`
+- `'lookupSuggestion'`
 - `'none'`
 - `'all'`
 
 | 类型                                                                                                                                                     |
-| -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| enum('phoneNumber', 'link', 'address', 'calendarEvent', 'none', 'all'), ,array of enum('phoneNumber', 'link', 'address', 'calendarEvent', 'none', 'all') |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| enum('phoneNumber', 'link', 'address', 'calendarEvent', 'trackingNumber', 'flightNumber', 'lookupSuggestion', 'none', 'all'), ,array of enum('phoneNumber', 'link', 'address', 'calendarEvent', 'trackingNumber', 'flightNumber', 'lookupSuggestion', 'none', 'all') |
 
 ---
 
@@ -517,6 +600,7 @@ _仅 iOS_
 以下值仅适用于 iOS：
 
 - `ascii-capable`
+- `ascii-capable-number-pad`
 - `numbers-and-punctuation`
 - `name-phone-pad`
 - `twitter`
@@ -529,8 +613,140 @@ _仅 Android_
 - `visible-password`
 
 | 类型                                                                                                                                                                                                    |
-| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| enum('default', 'email-address', 'numeric', 'phone-pad', 'ascii-capable', 'numbers-and-punctuation', 'url', 'number-pad', 'name-phone-pad', 'decimal-pad', 'twitter', 'web-search', 'visible-password') |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| enum('default', 'email-address', 'numeric', 'phone-pad', 'ascii-capable', 'ascii-capable-number-pad', 'numbers-and-punctuation', 'url', 'number-pad', 'name-phone-pad', 'decimal-pad', 'twitter', 'web-search', 'visible-password') |
+
+#### 示例
+
+```SnackPlayer name=TextInput%20keyboardType&supportedPlatforms=ios,android&ext=tsx
+import {useRef, useState, type ComponentRef} from 'react';
+import {
+  Pressable,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
+  useColorScheme,
+  type TextInputProps,
+} from 'react-native';
+import {SafeAreaView, SafeAreaProvider} from 'react-native-safe-area-context';
+
+type KeyboardType = NonNullable<TextInputProps['keyboardType']>;
+
+const KEYBOARD_TYPES: {value: KeyboardType; platform?: 'iOS' | 'Android'}[] = [
+  {value: 'default'},
+  {value: 'number-pad'},
+  {value: 'decimal-pad'},
+  {value: 'numeric'},
+  {value: 'email-address'},
+  {value: 'phone-pad'},
+  {value: 'url'},
+  {value: 'ascii-capable', platform: 'iOS'},
+  {value: 'ascii-capable-number-pad', platform: 'iOS'},
+  {value: 'numbers-and-punctuation', platform: 'iOS'},
+  {value: 'name-phone-pad', platform: 'iOS'},
+  {value: 'twitter', platform: 'iOS'},
+  {value: 'web-search', platform: 'iOS'},
+  {value: 'visible-password', platform: 'Android'},
+];
+
+const App = () => {
+  const [keyboardType, setKeyboardType] = useState<KeyboardType>('default');
+  const inputRef = useRef<ComponentRef<typeof TextInput>>(null);
+  const isDark = useColorScheme() === 'dark';
+  const textColor = isDark ? 'white' : 'black';
+
+  const select = (value: KeyboardType) => {
+    setKeyboardType(value);
+    // Keep the keyboard open while switching between values.
+    inputRef.current?.focus();
+  };
+
+  return (
+    <SafeAreaProvider>
+      <SafeAreaView
+        style={[
+          styles.container,
+          {backgroundColor: isDark ? 'black' : 'white'},
+        ]}>
+        <Text style={[styles.current, {color: textColor}]}>
+          keyboardType="{keyboardType}"
+        </Text>
+        <TextInput
+          ref={inputRef}
+          style={[styles.input, {color: textColor}]}
+          placeholder="Tap here to open the keyboard"
+          placeholderTextColor="gray"
+          autoCapitalize="none"
+          autoCorrect={false}
+          keyboardType={keyboardType}
+        />
+        <View style={styles.row}>
+          {KEYBOARD_TYPES.map(({value, platform}) => (
+            <Pressable
+              key={value}
+              onPress={() => select(value)}
+              style={[
+                styles.button,
+                keyboardType === value && styles.selected,
+              ]}>
+              <Text
+                style={
+                  keyboardType === value
+                    ? styles.selectedText
+                    : {color: textColor}
+                }>
+                {value}
+                {platform ? ` (${platform})` : ''}
+              </Text>
+            </Pressable>
+          ))}
+        </View>
+      </SafeAreaView>
+    </SafeAreaProvider>
+  );
+};
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    padding: 12,
+  },
+  row: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 8,
+    marginVertical: 8,
+  },
+  button: {
+    borderWidth: 1,
+    borderColor: 'gray',
+    borderRadius: 8,
+    paddingVertical: 6,
+    paddingHorizontal: 10,
+  },
+  selected: {
+    backgroundColor: 'dodgerblue',
+    borderColor: 'dodgerblue',
+  },
+  selectedText: {
+    color: 'white',
+  },
+  current: {
+    fontSize: 16,
+    fontWeight: 'bold',
+    marginVertical: 8,
+  },
+  input: {
+    height: 40,
+    borderWidth: 1,
+    borderColor: 'gray',
+    padding: 10,
+  },
+});
+
+export default App;
+```
 
 ---
 
@@ -662,6 +878,16 @@ iOS 上的 `numberOfLines` 仅在 [新架构](/architecture/landing-page) 中可
 
 ---
 
+### `onPress`
+
+检测到单击手势时调用。
+
+| 类型 |
+| ------------------------------------------------------ |
+| `md ({nativeEvent: [PressEvent](pressevent)}) => void` |
+
+---
+
 ### `onPressIn`
 
 触摸开始时调用的回调。
@@ -689,6 +915,33 @@ iOS 上的 `numberOfLines` 仅在 [新架构](/architecture/landing-page) 中可
 | 类型                                                     |
 | -------------------------------------------------------- |
 | `md ({nativeEvent: [TargetEvent](targetevent)}) => void` |
+
+---
+
+### `onInsertInputSuggestion` <div className="label ios">iOS</div>
+
+当用户轻点需要应用处理的键盘建议时调用的回调函数。需要 iOS 18.4 或更高版本。
+
+`nativeEvent.kind` 表示建议的类型：
+
+- `'smartReply'`：针对 `kind: 'mail'` 类型的 [`conversationContext`](#conversationcontext-ios) 提供的智能回复。`nativeEvent.smartReply` 包含智能回复的文本。键盘不会将其输入到输入框中，因此如果未设置此属性，用户轻点邮件的智能回复时不会有任何反应。对于 `kind: 'message'`，智能回复会直接输入到输入框中，不会调用此回调。
+- `'photoSearch'`（iOS 27 及更高版本）：键盘检测到查找照片的请求，例如会话中的最后一条消息索要照片。`whoValues`、`whatValues`、`whereValues` 和 `whenValues` 分别包含要搜索的人物、主题、地点和时间。对于“photos from Paris last summer”，`whereValues` 为 `['Paris']`，`whenValues` 为 `['last summer']`。
+- `'base'`：其他类型的建议。
+
+```tsx
+<TextInput
+  conversationContext={mailContext}
+  onInsertInputSuggestion={({nativeEvent}) => {
+    if (nativeEvent.kind === 'smartReply') {
+      setDraft(nativeEvent.smartReply);
+    }
+  }}
+/>
+```
+
+| 类型 |
+| ---------------------------------------------------------------------------------------------- |
+| (`{nativeEvent: {kind, smartReply, whoValues, whatValues, whereValues, whenValues} }`) => void |
 
 ---
 
@@ -819,6 +1072,140 @@ _仅 iOS_
 | 类型                                                                                                                              |
 | --------------------------------------------------------------------------------------------------------------------------------- |
 | enum('done', 'go', 'next', 'search', 'send', 'none', 'previous', 'default', 'emergency-call', 'google', 'join', 'route', 'yahoo') |
+
+#### 示例
+
+```SnackPlayer name=TextInput%20returnKeyType&supportedPlatforms=ios,android&ext=tsx
+import {useRef, useState, type ComponentRef} from 'react';
+import {
+  Pressable,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
+  useColorScheme,
+  type TextInputProps,
+} from 'react-native';
+import {SafeAreaView, SafeAreaProvider} from 'react-native-safe-area-context';
+
+type ReturnKeyType = NonNullable<TextInputProps['returnKeyType']>;
+
+const RETURN_KEY_TYPES: {
+  value: ReturnKeyType;
+  platform?: 'iOS' | 'Android';
+}[] = [
+  {value: 'done'},
+  {value: 'go'},
+  {value: 'next'},
+  {value: 'search'},
+  {value: 'send'},
+  {value: 'none', platform: 'Android'},
+  {value: 'previous', platform: 'Android'},
+  {value: 'default', platform: 'iOS'},
+  {value: 'emergency-call', platform: 'iOS'},
+  {value: 'google', platform: 'iOS'},
+  {value: 'join', platform: 'iOS'},
+  {value: 'route', platform: 'iOS'},
+  {value: 'yahoo', platform: 'iOS'},
+];
+
+const App = () => {
+  const [returnKeyType, setReturnKeyType] = useState<ReturnKeyType>('done');
+  const inputRef = useRef<ComponentRef<typeof TextInput>>(null);
+  const isDark = useColorScheme() === 'dark';
+  const textColor = isDark ? 'white' : 'black';
+
+  const select = (value: ReturnKeyType) => {
+    setReturnKeyType(value);
+    // Keep the keyboard open while switching between values.
+    inputRef.current?.focus();
+  };
+
+  return (
+    <SafeAreaProvider>
+      <SafeAreaView
+        style={[
+          styles.container,
+          {backgroundColor: isDark ? 'black' : 'white'},
+        ]}>
+        <Text style={[styles.current, {color: textColor}]}>
+          returnKeyType="{returnKeyType}"
+        </Text>
+        <TextInput
+          ref={inputRef}
+          style={[styles.input, {color: textColor}]}
+          placeholder="Tap here to open the keyboard"
+          placeholderTextColor="gray"
+          autoCapitalize="none"
+          autoCorrect={false}
+          returnKeyType={returnKeyType}
+        />
+        <View style={styles.row}>
+          {RETURN_KEY_TYPES.map(({value, platform}) => (
+            <Pressable
+              key={value}
+              onPress={() => select(value)}
+              style={[
+                styles.button,
+                returnKeyType === value && styles.selected,
+              ]}>
+              <Text
+                style={
+                  returnKeyType === value
+                    ? styles.selectedText
+                    : {color: textColor}
+                }>
+                {value}
+                {platform ? ` (${platform})` : ''}
+              </Text>
+            </Pressable>
+          ))}
+        </View>
+      </SafeAreaView>
+    </SafeAreaProvider>
+  );
+};
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    padding: 12,
+  },
+  row: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 8,
+    marginVertical: 8,
+  },
+  button: {
+    borderWidth: 1,
+    borderColor: 'gray',
+    borderRadius: 8,
+    paddingVertical: 6,
+    paddingHorizontal: 10,
+  },
+  selected: {
+    backgroundColor: 'dodgerblue',
+    borderColor: 'dodgerblue',
+  },
+  selectedText: {
+    color: 'white',
+  },
+  current: {
+    fontSize: 16,
+    fontWeight: 'bold',
+    marginVertical: 8,
+  },
+  input: {
+    height: 40,
+    borderWidth: 1,
+    borderColor: 'gray',
+    padding: 10,
+  },
+});
+
+export default App;
+```
 
 ### `rejectResponderTermination` <div className="label ios">iOS</div>
 
@@ -957,17 +1344,36 @@ _仅 iOS_
 
 ### `textAlign`
 
-将输入文本对齐到输入字段的左侧、居中或右侧。
+设置输入文本的对齐方式。`start` 和 `end` 会根据布局方向将文本对齐到起始边缘或结束边缘。与 `left` 和 `right` 不同，它们可以适应从右到左的布局。
 
 `textAlign` 的可能值为：
 
 - `left`
 - `center`
 - `right`
+- `start`
+- `end`
 
 | 类型                            |
-| ------------------------------- |
-| enum('left', 'center', 'right') |
+| ----------------------------------------------- |
+| enum('left', 'center', 'right', 'start', 'end') |
+
+---
+
+### `textAlignVertical` <div className="label android">Android</div>
+
+将输入文本对齐到输入框的顶部、中间或底部。默认值为 `auto`。
+
+`textAlignVertical` 的可选值为：
+
+- `auto`
+- `top`
+- `bottom`
+- `center`
+
+| 类型 |
+| --------------------------------------- |
+| enum('auto', 'top', 'bottom', 'center') |
 
 ---
 
@@ -997,6 +1403,8 @@ _仅 iOS_
 - `birthdateDay`（iOS 17+）
 - `birthdateMonth`（iOS 17+）
 - `birthdateYear`（iOS 17+）
+- `cellularEID`（iOS 17.4+）
+- `cellularIMEI`（iOS 17.4+）
 - `countryName`
 - `creditCardExpiration`（iOS 17+）
 - `creditCardExpirationMonth`（iOS 17+）
@@ -1008,8 +1416,10 @@ _仅 iOS_
 - `creditCardNumber`
 - `creditCardSecurityCode`（iOS 17+）
 - `creditCardType`（iOS 17+）
+- `dateTime`
 - `emailAddress`
 - `familyName`
+- `flightNumber`
 - `fullStreetAddress`
 - `givenName`
 - `jobTitle`
@@ -1024,6 +1434,7 @@ _仅 iOS_
 - `organizationName`
 - `password`
 - `postalCode`
+- `shipmentTrackingNumber`
 - `streetAddressLine1`
 - `streetAddressLine2`
 - `sublocality`
@@ -1032,8 +1443,8 @@ _仅 iOS_
 - `username`
 
 | 类型                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| enum('none', 'addressCity', 'addressCityAndState', 'addressState', 'birthdate', 'birthdateDay', 'birthdateMonth', 'birthdateYear', 'countryName', 'creditCardExpiration', 'creditCardExpirationMonth', 'creditCardExpirationYear', 'creditCardFamilyName', 'creditCardGivenName', 'creditCardMiddleName', 'creditCardName', 'creditCardNumber', 'creditCardSecurityCode', 'creditCardType', 'emailAddress', 'familyName', 'fullStreetAddress', 'givenName', 'jobTitle', 'location', 'middleName', 'name', 'namePrefix', 'nameSuffix', 'newPassword', 'nickname', 'oneTimeCode', 'organizationName', 'password', 'postalCode', 'streetAddressLine1', 'streetAddressLine2', 'sublocality', 'telephoneNumber', 'URL', 'username') |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| enum('none', 'addressCity', 'addressCityAndState', 'addressState', 'birthdate', 'birthdateDay', 'birthdateMonth', 'birthdateYear', 'cellularEID', 'cellularIMEI', 'countryName', 'creditCardExpiration', 'creditCardExpirationMonth', 'creditCardExpirationYear', 'creditCardFamilyName', 'creditCardGivenName', 'creditCardMiddleName', 'creditCardName', 'creditCardNumber', 'creditCardSecurityCode', 'creditCardType', 'dateTime', 'emailAddress', 'familyName', 'flightNumber', 'fullStreetAddress', 'givenName', 'jobTitle', 'location', 'middleName', 'name', 'namePrefix', 'nameSuffix', 'newPassword', 'nickname', 'oneTimeCode', 'organizationName', 'password', 'postalCode', 'shipmentTrackingNumber', 'streetAddressLine1', 'streetAddressLine2', 'sublocality', 'telephoneNumber', 'URL', 'username') |
 
 ---
 

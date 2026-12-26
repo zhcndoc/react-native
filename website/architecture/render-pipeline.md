@@ -201,7 +201,7 @@ React 创建新 _React 元素树_ 和 _React 影子树_ 后，需提交它们。
 
 然而，有一个例外和重要机制：C++ 中的组件可持有不直接暴露给 JavaScript 的状态，且 JavaScript 非其可信来源。此类 _C++ 状态_ 由 C++ 和[宿主平台]控制。一般只有当你开发复杂的 _宿主组件_ 且需要 _C++ 状态_ 时才相关。绝大多数 _宿主组件_ 不需此功能。
 
-例如，`ScrollView` 利用此机制让渲染器知晓当前偏移量。更新由宿主平台层触发，具体来自表示该 `ScrollView` 组件的宿主视图。偏移量信息用于类似 [measure](https://reactnative.dev/docs/direct-manipulation#measurecallback) 的 API。因该更新源自宿主平台，且不影响 React 元素树，故其状态数据保存在 _C++ 状态_ 中。
+例如，`ScrollView` 利用此机制让渲染器知晓当前偏移量。更新由宿主平台层触发，具体来自表示该 `ScrollView` 组件的宿主视图。偏移量信息用于类似 [measure](https://reactnative.dev/docs/legacy/direct-manipulation#measurecallback) 的 API。因该更新源自宿主平台，且不影响 React 元素树，故其状态数据保存在 _C++ 状态_ 中。
 
 概念上，_C++ 状态_ 更新类似于上文描述的[React 状态更新](render-pipeline#react-state-updates)，但有两点重要区别：
 

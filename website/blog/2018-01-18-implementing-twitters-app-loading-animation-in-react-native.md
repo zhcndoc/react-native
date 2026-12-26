@@ -282,6 +282,6 @@ const fullScreenWhiteLayer = this.state.animationDone ? null : (
 
 ## 延伸阅读 / 额外练习
 
-1. [这本 gitbook](https://browniefed.com/react-native-animation-book/) 是学 Animated 后非常棒的资源。
+1. [这本 gitbook](https://github.com/browniefed/react-native-animation-book) 是学 Animated 后非常棒的资源。
 1. Twitter 官方动画在末尾会加快蒙版的展开速度。试试修改 loader，用不同的缓动函数（或者 spring！）来更贴近官方效果。
 1. 蒙版最终 scale 目前是硬编码的，可能无法在平板等大屏设备上完整展示应用。根据屏幕尺寸和图片大小计算最终 scale 会是个超赞的 PR 贡献。

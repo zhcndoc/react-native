@@ -21,7 +21,7 @@ import Tabs from '@theme/Tabs'; import TabItem from '@theme/TabItem'; import con
 
 ## 如何访问 RootTag... 如果你需要的话
 
-在 0.65 及更低版本中，RootTag 通过 [遗留上下文](https://github.com/facebook/react-native/blob/v0.64.1/Libraries/ReactNative/AppContainer.js#L56) 访问。为了让 React Native 为 React 18 及更高版本中即将到来的并发特性做好准备，我们正在 0.66 中通过 `RootTagContext` 迁移到最新的 [Context API](https://react.dev/reference/react/createContext)。0.65 版本同时支持遗留上下文和推荐的 `RootTagContext`，以便开发者有时间迁移他们的调用点。请参阅破坏性变更摘要。
+在 0.65 及更低版本中，RootTag 通过 [遗留上下文](https://github.com/react/react-native/blob/v0.64.1/Libraries/ReactNative/AppContainer.js#L56) 访问。为了让 React Native 为 React 18 及更高版本中即将到来的并发特性做好准备，我们正在 0.66 中通过 `RootTagContext` 迁移到最新的 [Context API](https://react.dev/reference/react/createContext)。0.65 版本同时支持遗留上下文和推荐的 `RootTagContext`，以便开发者有时间迁移他们的调用点。请参阅破坏性变更摘要。
 
 如何通过 `RootTagContext` 访问 `RootTag`。
 
@@ -71,4 +71,4 @@ class ScreenB extends React.Component {
 
 ## 未来计划
 
-随着新的 React Native 架构的推进，`RootTag` 将会有未来的迭代，目的是保持 `RootTag` 类型不透明并防止 React Native 代码库中的变动。请不要依赖 RootTag 当前别名为数字的事实！如果你的应用依赖 RootTags，请密切关注我们的版本变更日志，你可以在 [这里](https://github.com/facebook/react-native/blob/main/CHANGELOG.md) 找到。
+随着新的 React Native 架构的推进，`RootTag` 将会有未来的迭代，目的是保持 `RootTag` 类型不透明并防止 React Native 代码库中的变动。请不要依赖 RootTag 当前别名为数字的事实！如果你的应用依赖 RootTags，请密切关注我们的版本变更日志，你可以在 [这里](https://github.com/react/react-native/blob/main/CHANGELOG.md) 找到。

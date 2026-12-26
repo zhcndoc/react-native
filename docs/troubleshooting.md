@@ -61,7 +61,7 @@ sudo chown -R $USER /usr/local/lib/node_modules
 
 ### React 缺少库
 
-如果你是手动将 React Native 添加到项目中的，请确保已经包含了你正在使用的所有相关依赖，例如 `RCTText.xcodeproj`、`RCTImage.xcodeproj`。接下来，这些依赖构建出来的二进制文件必须链接到你的应用二进制文件中。在 Xcode 项目设置中使用 `Linked Frameworks and Binaries` 部分。更详细的步骤在这里：[链接库](linking-libraries-ios.md#content)。
+如果你是手动将 React Native 添加到项目中的，请确保已经包含了你正在使用的所有相关依赖，例如 `RCTText.xcodeproj`、`RCTImage.xcodeproj`。接下来，这些依赖构建出来的二进制文件必须链接到你的应用二进制文件中。在 Xcode 项目设置中使用 `Linked Frameworks and Binaries` 部分。更详细的步骤在这里：[链接库](linking-libraries-ios.md)。
 
 如果你使用的是 CocoaPods，请确认你已经在 `Podfile` 中添加了 React 以及相关子规格。例如，如果你使用了 `<Text />`、`<Image />` 和 `fetch()` API，你需要在你的 `Podfile` 中添加这些内容：
 

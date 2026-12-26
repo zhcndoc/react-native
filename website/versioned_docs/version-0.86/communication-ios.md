@@ -57,7 +57,7 @@ rootView.appProperties = @{@"images" : imageList};
 任何时候更新属性都是可以的。不过，更新必须在主线程上执行。你可以在任何线程上使用 getter。
 
 :::note
-目前有一个已知问题：在 bridge 启动期间设置 appProperties 时，变更可能会丢失。更多信息请参见 https://github.com/facebook/react-native/issues/20115。
+目前有一个已知问题：在 bridge 启动期间设置 appProperties 时，变更可能会丢失。更多信息请参见 https://github.com/react/react-native/issues/20115。
 :::
 
 没有办法一次只更新少量属性。我们建议你在自己的封装中实现这一点。
@@ -92,7 +92,7 @@ React Native 允许你执行跨语言函数调用。你可以从 JS 执行自定
 
 ### 从 React Native 调用原生函数（原生模块）
 
-原生模块是可在 JS 中使用的 Objective-C 类。通常，每个模块在每个 JS bridge 中都会创建一个实例。它们可以向 React Native 导出任意函数和常量。它们在 [这篇文章](legacy/native-modules-ios#content) 中有详细介绍。
+原生模块是可在 JS 中使用的 Objective-C 类。通常，每个模块在每个 JS bridge 中都会创建一个实例。它们可以向 React Native 导出任意函数和常量。它们在 [这篇文章](legacy/native-modules-ios) 中有详细介绍。
 
 原生模块是单例这一事实限制了在嵌入场景中的这种机制。假设我们有一个嵌入在原生视图中的 React Native 组件，并且我们想更新原生的父视图。使用原生模块机制时，我们会导出一个函数，它不仅接受预期的参数，还接受父原生视图的标识符。该标识符将用于检索父视图的引用，以便进行更新。也就是说，我们需要在模块中维护从标识符到原生视图的映射。
 
@@ -188,7 +188,7 @@ typedef NS_ENUM(NSInteger, RCTRootViewSizeFlexibility) {
 
 在这个例子中，我们有一个 `FlexibleSizeExampleView` 视图，它持有一个 root view。我们创建 root view，对其进行初始化并设置代理。代理将处理尺寸更新。然后，我们将 root view 的尺寸灵活性设置为 `RCTRootViewSizeFlexibilityHeight`，这意味着每当 React Native 内容改变高度时，都会调用 `rootViewDidChangeIntrinsicSize:` 方法。最后，我们设置 root view 的宽度和位置。注意，我们也设置了高度，但由于我们让高度依赖于 RN，所以它没有作用。
 
-你可以在 [这里](https://github.com/facebook/react-native/blob/main/packages/rn-tester/RNTester/NativeExampleViews/FlexibleSizeExampleView.mm) 查看该示例的完整源代码。
+你可以在 [这里](https://github.com/react/react-native/blob/main/packages/rn-tester/RNTester/NativeExampleViews/FlexibleSizeExampleView.mm) 查看该示例的完整源代码。
 
 动态更改 root view 的尺寸灵活性模式是可以的。更改 root view 的灵活性模式会安排一次布局重新计算，并且在内容尺寸已知后会调用代理 `rootViewDidChangeIntrinsicSize:` 方法。
 

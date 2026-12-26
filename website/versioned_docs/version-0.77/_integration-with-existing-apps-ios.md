@@ -535,7 +535,7 @@ class ReactViewController: UIViewController {
 </TabItem>
 </Tabs>
 
-4. 确保禁用 Sandbox 脚本。为了实现这一点，在 Xcode 中，点击你的应用，然后点击构建设置。过滤脚本并将 `User Script Sandboxing` 设置为 `NO`。此步骤需要正确切换我们随 React Native 提供的 [Hermes 引擎](https://github.com/facebook/hermes/blob/main/README.md) 的 Debug 和 Release 版本。
+4. 确保禁用 Sandbox 脚本。为了实现这一点，在 Xcode 中，点击你的应用，然后点击构建设置。过滤脚本并将 `User Script Sandboxing` 设置为 `NO`。此步骤需要正确切换我们随 React Native 提供的 [Hermes 引擎](https://github.com/meta/hermes/blob/main/README.md) 的 Debug 和 Release 版本。
 
 ![禁用沙盒](/docs/assets/disable-sandboxing.png);
 

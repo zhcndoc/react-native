@@ -214,7 +214,7 @@ React Native 仍然具有样式继承的概念，但仅限于文本子树。在�
 
 ### `accessibilityLanguage` <div className="label ios">iOS</div>
 
-一个值，用于指示用户与该元素交互时，屏幕阅读器应使用哪种语言。它应遵循 [BCP 47 规范](https://www.rfc-editor.org/info/bcp47)。
+一个值，用于指示用户与该元素交互时，屏幕阅读器应使用哪种语言。它应遵循 [BCP 47 规范](https://www.rfc-editor.org/info/bcp47/)。
 
 更多信息请参见 [iOS `accessibilityLanguage` 文档](https://developer.apple.com/documentation/objectivec/nsobject/1615192-accessibilitylanguage)。
 
@@ -274,7 +274,7 @@ React Native 仍然具有样式继承的概念，但仅限于文本子树。在�
 
 ### `onAccessibilityAction`
 
-当用户执行无障碍操作时触发。此函数唯一的参数是一个包含要执行操作名称的事件。
+用户执行无障碍操作时调用。事件中包含操作名称。对于 Android 的 `setProgress` 操作，事件还可能包含请求设置的数值。
 
 更多信息请参见 [无障碍指南](accessibility.md#accessibility-actions)。
 
@@ -366,6 +366,18 @@ React Native 仍然具有样式继承的概念，但仅限于文本子树。在�
 
 ---
 
+### `aria-hidden`
+
+指示是否对辅助技术隐藏此元素。
+
+例如，在包含同级视图 `A` 和 `B` 的窗口中，如果将视图 `B` 的 `aria-hidden` 设为 `true`，VoiceOver 就会忽略 `B` 元素及其子元素。
+
+| 类型    | 默认值 |
+| ------- | ------- |
+| boolean | false   |
+
+---
+
 ### `aria-label`
 
 定义用于标识交互元素的字符串值。
@@ -444,6 +456,26 @@ React Native 仍然具有样式继承的概念，但仅限于文本子树。在�
 | 类型   |
 | ------ |
 | string |
+
+---
+
+### `lineBreak` <div className="label android">Android</div>
+
+设置换行规则的严格程度，包括中文和日文文本中哪些字符可以出现在行首或行尾。适用于 Android 13（API 级别 33）及更高版本，在更早的 Android 版本中会被忽略。
+
+| 类型    | 默认值 |
+| ------------------------------------------------- | -------- |
+| enum(`'auto'`, `'loose'`, `'normal'`, `'strict'`) | `'auto'` |
+
+---
+
+### `lineBreakStrategyIOS` <div className="label ios">iOS</div>
+
+在 iOS 14+ 上设置断行策略。可选值为 `none`、`standard`、`hangul-word` 和 `push-out`。
+
+| 类型    | 默认值 |
+| ----------------------------------------------------------- | -------- |
+| enum(`'none'`, `'standard'`, `'hangul-word'`, `'push-out'`) | `'none'` |
 
 ---
 
@@ -605,6 +637,16 @@ responder 已从 `View` 中被移除。它可能是在调用 `onResponderTermina
 
 ---
 
+### `onStartShouldSetResponder`
+
+如果 `Text` 元素希望在触摸开始时成为响应者，则返回 `true`。
+
+| 类型   |
+| --------------------------------------------------------- |
+| `md ({nativeEvent: [PressEvent](pressevent)}) => boolean` |
+
+---
+
 ### `onStartShouldSetResponderCapture`
 
 如果父级 `View` 想在触摸开始时阻止子级 `View` 成为 responder，就应使用此处理函数，并返回 `true`。
@@ -618,6 +660,8 @@ responder 已从 `View` 中被移除。它可能是在调用 `onResponderTermina
 ### `onTextLayout`
 
 在 Text 布局发生变化时触发。
+
+此事件在文本绘制完成后送达。要在绘制第一帧之前读取各行信息，请在布局 Effect 中调用 [`getTextLayout()`](text#gettextlayout)。
 
 | 类型                                                 |
 | ---------------------------------------------------- |
@@ -640,6 +684,8 @@ responder 已从 `View` 中被移除。它可能是在调用 `onResponderTermina
 在挂载时会被赋值为一个 [element node](element-nodes) 的 ref setter。
 
 请注意，`Text` 组件不会提供文本节点，就像 Web 上的段落元素（`<p>`）是元素节点而不是文本节点一样。文本节点可以在它们的子节点中找到。
+
+如果一个 `Text` 没有嵌套在另一个 `Text` 中，还会在此元素节点上添加 [`getTextLayout()`](text#gettextlayout) 方法。
 
 ---
 
@@ -711,13 +757,52 @@ responder 已从 `View` 中被移除。它可能是在调用 `onResponderTermina
 
 ---
 
-### `lineBreakStrategyIOS` <div className="label ios">iOS</div>
+### `wordBreak` <div className="label android">Android</div>
 
-在 iOS 14+ 上设置断行策略。可选值为 `none`、`standard`、`hangul-word` 和 `push-out`。
+设置按词换行的方式。`'auto-phrase'` 会在短语边界处对日文文本换行。它取决于设备的区域设置，如果当前区域设置不支持按短语换行，则不会生效。适用于 Android 13（API 级别 33）及更高版本，在更早的 Android 版本中会被忽略。
 
 | 类型                                                        | 默认值   |
-| ----------------------------------------------------------- | -------- |
-| enum(`'none'`, `'standard'`, `'hangul-word'`, `'push-out'`) | `'none'` |
+| --------------------------------- | ---------- |
+| enum(`'normal'`, `'auto-phrase'`) | `'normal'` |
+
+## 方法
+
+### `getTextLayout()`
+
+```tsx
+getTextLayout(): {lines: TextLayout[]};
+```
+
+同步返回文本最近一次的布局。结果的结构与 [`onTextLayout`](text#ontextlayout) 的 `nativeEvent` 相同，`lines` 中的每个 [`TextLayout`](text#textlayout) 都对应一个已渲染的行。
+
+`onTextLayout` 会在文本绘制完成后送达，因此依赖各行信息的 UI 可能会有几帧显示错误的布局。在 [`useLayoutEffect`](https://react.dev/reference/react/useLayoutEffect) 中调用 `getTextLayout()` 即可在绘制第一帧前读取各行信息。
+
+```tsx
+function Caption({text}) {
+  const textRef = useRef(null);
+  const [lineCount, setLineCount] = useState(0);
+
+  useLayoutEffect(() => {
+    const layout = textRef.current?.getTextLayout?.();
+    setLineCount(layout?.lines.length ?? 0);
+  }, [text]);
+
+  return (
+    <Text ref={textRef} onTextLayout={() => {}}>
+      {text}
+    </Text>
+  );
+}
+```
+
+:::note
+
+- 只有向未嵌套在其他 `Text` 中的 `Text` 传入 `ref` 时，才能使用此方法。
+- 必须为文本设置 [`onTextLayout`](text#ontextlayout) 处理函数，否则 `lines` 为空。
+- 如果新内容尚未完成布局，例如文本处于隐藏状态，`lines` 也为空。
+- 与 `onTextLayout` 一样，每行的 `text` 也因平台而异，可能与实际绘制的文本不同。例如，被截断的行并非在所有平台上都以省略号结尾。
+
+:::
 
 ## 类型定义
 
@@ -734,6 +819,7 @@ responder 已从 `View` 中被移除。它可能是在调用 `onResponderTermina
     descender: 4,
     width: 28.224,
     height: 18.624,
+    text: 'Hello',
     xHeight: 6.048,
     x: 0,
     y: 0
@@ -743,11 +829,12 @@ responder 已从 `View` 中被移除。它可能是在调用 `onResponderTermina
 #### 属性
 
 | 名称      | 类型   | 可选 | 描述                                   |
-| --------- | ------ | ---- | -------------------------------------- |
+| --------- | ------ | -------- | -------------------------------------------------------------------- |
 | ascender  | number | 否   | 文本布局变化后该行的上升高度。         |
 | capHeight | number | 否   | 基线以上大写字母的高度。               |
 | descender | number | 否   | 文本布局变化后该行的下降高度。         |
 | height    | number | 否   | 文本布局变化后该行的高度。             |
+| text | string | 否 | 该行的文本。因平台而异，可能与实际绘制的文本不同。 |
 | width     | number | 否   | 文本布局变化后该行的宽度。             |
 | x         | number | 否   | `Text` 组件内部该行的 X 坐标。         |
 | xHeight   | number | 否   | 基线与该行中线（正文字号）之间的距离。 |

@@ -67,7 +67,7 @@ const icon = this.props.active
 
 ## 静态非图片资源
 
-上述 `require` 语法同样可用于静态包含音频、视频或文档文件。大多数常见文件类型都支持，包括 `.mp3`、`.wav`、`.mp4`、`.mov`、`.html`、`.pdf` 等。完整列表见 [打包器默认设置](https://github.com/facebook/metro/blob/main/packages/metro-config/src/defaults/defaults.js#L16-L51)。
+上述 `require` 语法同样可用于静态包含音频、视频或文档文件。大多数常见文件类型都支持，包括 `.mp3`、`.wav`、`.mp4`、`.mov`、`.html`、`.pdf` 等。完整列表见 [打包器默认设置](https://github.com/react/metro/blob/main/packages/metro-config/src/defaults/defaults.js#L16-L51)。
 
 你可以通过在 [Metro 配置](https://metrobundler.dev/docs/configuration) 中添加 [`assetExts` 解析器选项](https://metrobundler.dev/docs/configuration#resolver-options) 来支持其他文件类型。
 
@@ -99,7 +99,7 @@ const icon = this.props.active
 
 ## 网络图片
 
-你应用中展示的很多图片在编译时不可用，或者你想动态加载一些图片以减小二进制包体积。与静态资源不同的是，_你需要手动指定图片的尺寸_。强烈建议你使用 https，以符合 iOS 上的 [应用传输安全](publishing-to-app-store.md#1-enable-app-transport-security) 要求。
+你应用中展示的很多图片在编译时不可用，或者你想动态加载一些图片以减小二进制包体积。与静态资源不同的是，_你需要手动指定图片的尺寸_。强烈建议你使用 https，以符合 iOS 上的 [应用传输安全](https://developer.apple.com/documentation/security/preventing_insecure_network_connections) 要求。
 
 ```tsx
 // 推荐

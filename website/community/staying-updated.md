@@ -58,14 +58,14 @@ React Native 是一个动态框架，始终有改进空间。作为一个开源�
 - [AppJS 2022](https://www.youtube.com/playlist?list=PLSk21zn8fFZC3UIvyRjDb4Uog3244BwM6)
 - [AppJS 2019](https://www.youtube.com/playlist?list=PLSk21zn8fFZBKEJxmkdSzzmMJrxkfyjph)
 
-#### [React Universe Conf](https://www.reactuniverseconf.com/)，由 [Callstack](https://www.callstack.com/) 组织
+#### React Universe Conf，由 [Callstack](https://www.callstack.com/) 主办
 
 - [React Universe Conf 2025](https://www.youtube.com/playlist?list=PLZ3MwD-soTTGHD999pxTX1r_6JORpOr0C)
 - [React Universe Conf 2024](https://www.youtube.com/playlist?list=PLZ3MwD-soTTGAEY8kZD3tgXGTwojn5qYh)
 
-#### [React Native Europe](https://www.react-native.eu/)，由 [Callstack](https://www.callstack.com/) 组织
+#### React Native Europe，由 [Callstack](https://www.callstack.com/) 主办
 
-- [React Native Europe 2023](https://www.youtube.com/playlist?list=PLZ3MwD-soTTEvs1qbdUtm52vlgUlKPDOX)
+- [React Native Europe 2023](https://www.youtube.com/playlist?list=PLZ3MwD-soTTEm5KtB2AoZuM7fiYRR69k8)
 - [React Native Europe 2022](https://www.youtube.com/playlist?list=PLZ3MwD-soTTE-qcA0MrcvZBdmkHJSIjJX)
 - [React Native Europe 2021](https://www.youtube.com/playlist?list=PLZ3MwD-soTTG-8Ix3lQ8zHvk94juXpYjl)
 - [React Native Europe 2020](https://www.youtube.com/playlist?list=PLZ3MwD-soTTEGG42-BvoqD0qK0vKV2ygm)

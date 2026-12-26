@@ -232,7 +232,7 @@ value.interpolate({
   }}
 ```
 
-[`interpolate()`](animated#interpolate) 还支持多个范围段，这对于定义死区和其他有用的技巧很方便。例如，要在 -300 处获得否定关系，在 -100 处变为 0，然后在 0 处回到 1，然后在 100 处回到零，随后是一个死区，对于超出该范围的所有内容保持为 0，你可以这样做：
+[`interpolate()`](animatedvalue#interpolate) 还支持多个范围段，这对于定义死区和其他有用的技巧很方便。例如，要在 -300 处获得否定关系，在 -100 处变为 0，然后在 0 处回到 1，然后在 100 处回到零，随后是一个死区，对于超出该范围的所有内容保持为 0，你可以这样做：
 
 ```tsx
 value.interpolate({
@@ -548,7 +548,7 @@ Animated.timing(this.state.animatedValue, {
 </Animated.ScrollView>
 ```
 
-你可以通过运行 [RNTester 应用](https://github.com/facebook/react-native/blob/main/packages/rn-tester/)，然后加载 Native Animated Example，查看原生驱动的实际效果。你也可以查看 [源代码](https://github.com/facebook/react-native/blob/main/packages/rn-tester/js/examples/NativeAnimation/NativeAnimationsExample.js) 来了解这些示例是如何生成的。
+你可以通过运行 [RNTester 应用](https://github.com/react/react-native/blob/main/packages/rn-tester/)，然后加载 Native Animated Example，查看原生驱动的实际效果。你也可以查看 [源代码](https://github.com/react/react-native/blob/main/packages/rn-tester/js/examples/NativeAnimation/NativeAnimationsExample.js) 来了解这些示例是如何生成的。
 
 #### 注意事项
 
@@ -576,8 +576,8 @@ Animated.timing(this.state.animatedValue, {
 
 RNTester 应用有各种 `Animated` 使用示例：
 
-- [AnimatedGratuitousApp](https://github.com/facebook/react-native/tree/main/packages/rn-tester/js/examples/AnimatedGratuitousApp)
-- [NativeAnimationsExample](https://github.com/facebook/react-native/blob/main/packages/rn-tester/js/examples/NativeAnimation/NativeAnimationsExample.js)
+- [AnimatedGratuitousApp](https://github.com/react/react-native/tree/main/packages/rn-tester/js/examples/AnimatedGratuitousApp)
+- [NativeAnimationsExample](https://github.com/react/react-native/blob/main/packages/rn-tester/js/examples/NativeAnimation/NativeAnimationsExample.js)
 
 ## `LayoutAnimation` API
 
@@ -655,7 +655,7 @@ const styles = StyleSheet.create({
 });
 ```
 
-此示例使用预设值，你可以根据需要自定义动画，请参阅 [LayoutAnimation.js](https://github.com/facebook/react-native/blob/main/packages/react-native/Libraries/LayoutAnimation/LayoutAnimation.js) 以获取更多信息。
+此示例使用预设值，你可以根据需要自定义动画，请参阅 [LayoutAnimation.js](https://github.com/react/react-native/blob/main/packages/react-native/Libraries/LayoutAnimation/LayoutAnimation.js) 以获取更多信息。
 
 ## 附加说明
 

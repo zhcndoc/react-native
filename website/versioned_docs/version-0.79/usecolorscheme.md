@@ -46,4 +46,4 @@ const styles = StyleSheet.create({
 export default App;
 ```
 
-您可以在 [`AppearanceExample.js`](https://github.com/facebook/react-native/blob/main/packages/rn-tester/js/examples/Appearance/AppearanceExample.js) 中找到一个完整的示例，该示例演示了如何将此 hook 与 React context 一起使用，以为您的应用程序添加浅色和深色主题支持。
+您可以在 [`AppearanceExample.js`](https://github.com/react/react-native/blob/main/packages/rn-tester/js/examples/Appearance/AppearanceExample.js) 中找到一个完整的示例，该示例演示了如何将此 hook 与 React context 一起使用，以为您的应用程序添加浅色和深色主题支持。

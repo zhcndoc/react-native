@@ -44,7 +44,7 @@ tags: [engineering]
 
 - 正在尝试通过使用 [Detox](https://github.com/wix/detox) 进行端到端测试来改进发布流程，相关拉取请求即将提交。
 - 一直在开发的 Blob 功能的拉取请求已合并，后续的拉取请求也在进行中。
-- 在内部项目中推广使用 [Haul](https://github.com/callstack-io/haul) ，以观察其相较于 [Metro Bundler](https://github.com/facebook/metro-bundler) 的性能表现。正在与 webpack 团队合作提升多线程性能。
+- 在更多内部项目中使用 [Haul](https://github.com/callstack/haul)，看看它与 [Metro Bundler](https://github.com/react/metro) 相比表现如何。正与 webpack 团队合作改进多线程性能。
 - 内部已实现更完善的开源项目管理基础设施，未来几周将发布更多相关内容。
 - React Native 欧洲会议正在筹备中，目前暂无特别内容，但大家均被邀请参加！
 - 暂时从 [react-navigation](https://github.com/react-community/react-navigation) 退后，探索其他替代方案（尤其是原生导航）。
@@ -58,7 +58,7 @@ tags: [engineering]
 
 ### Facebook
 
-- React Native 的打包工具现已变更为独立仓库的 [Metro Bundler](https://github.com/facebook/metro)。伦敦的 Metro Bundler 团队非常期待响应社区需求，提升模块化以支持 React Native 以外的更多用例，并加快对问题和 PR 的响应速度。
+- React Native 的打包工具现已变更为独立仓库的 [Metro Bundler](https://github.com/react/metro)。伦敦的 Metro Bundler 团队非常期待响应社区需求，提升模块化以支持 React Native 以外的更多用例，并加快对问题和 PR 的响应速度。
 - 接下来几个月，React Native 团队将致力于优化基础组件的 API。期待在布局细节、无障碍以及 Flow 类型方面的改进。
 - 今年团队还计划通过重构改善核心模块化，以全面支持第三方平台如 Windows 和 macOS。
 
@@ -84,7 +84,7 @@ tags: [engineering]
 ### Wix
 
 - 内部推广使用 [Detox](https://github.com/wix/detox) ，目标是实现 Wix 应用的“零手动测试”流程。目前 Detox 已被几十位开发者在生产环境广泛使用，并在快速成熟。
-- 正在为 [Metro Bundler](https://github.com/facebook/metro) 添加支持，允许在构建过程中覆盖任意文件扩展名。除了“ios”和“android”，将支持诸如“e2e”或“detox”等自定义扩展，计划用于端到端模拟测试。目前已有一个叫 [react-native-repackager](https://github.com/wix/react-native-repackager) 的库，正在推进相关拉取请求。
+- 正在为 [Metro Bundler](https://github.com/react/metro) 添加支持，允许在构建过程中覆盖任意文件扩展名。除了“ios”和“android”，将支持诸如“e2e”或“detox”等自定义扩展，计划用于端到端模拟测试。目前已有一个叫 [react-native-repackager](https://github.com/wix/react-native-repackager) 的库，正在推进相关拉取请求。
 - 研究性能测试的自动化，开发了一个新仓库 [DetoxInstruments](https://github.com/wix/DetoxInstruments)，欢迎查看，开源开发中。
 - 与 KPN 的贡献者合作，优化 Detox 在 Android 上的表现，并支持真实设备。
 - 构思“Detox 作为平台”的模式，支持搭建其他需要自动化模拟器或设备的工具。例如 React Native 的 [Storybook](https://github.com/storybooks/react-native-storybook) 或 Ram 提出的集成测试方案。

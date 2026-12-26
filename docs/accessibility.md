@@ -87,7 +87,7 @@ Android 和 iOS 的实现方式略有不同，因此 React Native 的实现可�
 
 <div className="label ios basic">iOS</div>
 
-在上面的示例中，如果用户在设备的 VoiceOver 设置中启用了提示，VoiceOver 会在标签之后读出提示。有关 `accessibilityHint` 的指南，请参阅 [iOS 开发者文档](https://developer.apple.com/documentation/objectivec/nsobject/1615093-accessibilityhint)
+在上面的示例中，如果用户在设备的 VoiceOver 设置中启用了提示，VoiceOver 会在标签之后读出提示。有关 `accessibilityHint` 的指南，请参阅 [iOS 开发者文档](https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessibilityhint)
 
 <div className="label android basic">Android</div>
 
@@ -95,7 +95,7 @@ Android 和 iOS 的实现方式略有不同，因此 React Native 的实现可�
 
 ### `accessibilityLanguage` <div className="label ios">iOS</div>
 
-通过使用 `accessibilityLanguage` 属性，屏幕阅读器将理解在朗读元素的**标签**、**值**和**提示**时应使用哪种语言。所提供的字符串值必须符合 [BCP 47 规范](https://www.rfc-editor.org/info/bcp47)。
+通过使用 `accessibilityLanguage` 属性，屏幕阅读器将理解在朗读元素的**标签**、**值**和**提示**时应使用哪种语言。所提供的字符串值必须符合 [BCP 47 规范](https://www.rfc-editor.org/info/bcp47/)。
 
 ```tsx
 <View
@@ -146,7 +146,7 @@ Android 和 iOS 的实现方式略有不同，因此 React Native 的实现可�
 - **image** 用于元素应被视为图像。可与按钮或链接组合使用。
 - **imagebutton** 用于元素应被视为按钮，同时也是图像。
 - **keyboardkey** 用于元素充当键盘按键。
-- **link** 用于元素应被视为链接。
+- **link** 表示应将元素视为链接，具体用于在浏览器中打开外部 URL 或网页的交互元素。对于应用内的页面导航或操作，请改用 `button`。
 - **menu** 用于组件是一个选项菜单。
 - **menubar** 用于组件是多个菜单的容器。
 - **menuitem** 用于表示菜单中的一个项。
@@ -250,7 +250,7 @@ Android 和 iOS 的实现方式略有不同，因此 React Native 的实现可�
 
 | 类型    | 默认值 |
 | ------- | ------- |
-| boolean | false   |
+| boolean | `false` |
 
 ### `aria-checked`
 
@@ -258,7 +258,7 @@ Android 和 iOS 的实现方式略有不同，因此 React Native 的实现可�
 
 | 类型             | 默认值 |
 | ---------------- | ------- |
-| boolean, 'mixed' | false   |
+| boolean, 'mixed' | `false` |
 
 ### `aria-disabled`
 
@@ -266,7 +266,7 @@ Android 和 iOS 的实现方式略有不同，因此 React Native 的实现可�
 
 | 类型    | 默认值 |
 | ------- | ------- |
-| boolean | false   |
+| boolean | `false` |
 
 ### `aria-expanded`
 
@@ -274,7 +274,7 @@ Android 和 iOS 的实现方式略有不同，因此 React Native 的实现可�
 
 | 类型    | 默认值 |
 | ------- | ------- |
-| boolean | false   |
+| boolean | `false` |
 
 ### `aria-hidden`
 
@@ -284,7 +284,7 @@ Android 和 iOS 的实现方式略有不同，因此 React Native 的实现可�
 
 | 类型    | 默认值 |
 | ------- | ------- |
-| boolean | false   |
+| boolean | `false` |
 
 ### `aria-label`
 
@@ -329,7 +329,7 @@ Android 和 iOS 的实现方式略有不同，因此 React Native 的实现可�
 
 | 类型    | 默认值 |
 | ------- | ------- |
-| boolean | false   |
+| boolean | `false` |
 
 ### `aria-selected`
 
@@ -478,7 +478,7 @@ Android 和 iOS 的实现方式略有不同，因此 React Native 的实现可�
 - **grid** 与 `ScrollView`、`VirtualizedList`、`FlatList` 或 `SectionList` 一起使用时，用于表示网格。会向 android `GridView` 添加进入/离开网格的播报。
 - **heading** 用于元素充当内容区块的标题（例如导航栏标题）。
 - **img** 用于元素应被视为图像。可与按钮或链接组合使用，例如。
-- **link** 用于元素应被视为链接。
+- **link** 表示应将元素视为链接，具体用于在浏览器中打开外部 URL 或网页的交互元素。对于应用内的页面导航或操作，请改用 `button`。
 - **list** 用于标识项目列表。
 - **listitem** 用于标识列表中的一项。
 - **menu** 用于组件是一个选项菜单。
@@ -518,18 +518,19 @@ Android 和 iOS 的实现方式略有不同，因此 React Native 的实现可�
 
 添加对标准操作的支持时，`name` 必须是以下之一：
 
-- `'magicTap'` - 仅限 iOS - 当 VoiceOver 焦点位于组件上或组件内部时，用户用两根手指双击。
-- `'escape'` - 仅限 iOS - 当 VoiceOver 焦点位于组件上或组件内部时，用户执行两指扫动手势（左、右、左）。
 - `'activate'` - 激活组件。这应当在有或没有辅助技术的情况下执行相同的操作。屏幕阅读器用户双击组件时会触发此操作。
 - `'increment'` - 增加一个可调节组件的值。在 iOS 上，当组件的角色为 `'adjustable'` 且用户将焦点置于其上并向上滑动时，VoiceOver 会生成此操作。在 Android 上，在 TalkBack 8.1 及更早版本中，当用户聚焦组件并按下音量增大按钮时会生成此操作。在 TalkBack 9.1 及更高版本中，这被“调整阅读控制”手势（在已聚焦的控件上向上滑动）所替代。
 - `'decrement'` - 减少一个可调节组件的值。在 iOS 上，当组件的角色为 `'adjustable'` 且用户将焦点置于其上并向下滑动时，VoiceOver 会生成此操作。在 Android 上，在 TalkBack 8.2 及更早版本中，当用户聚焦组件并按下音量减小按钮时会生成此操作。在 TalkBack 9.2 及更高版本中，这被“调整阅读控制”手势（在已聚焦的控件上向下滑动）所替代。
-- `'longpress'` - 仅限 Android - 当用户将辅助功能焦点置于组件上，然后用一根手指双击并按住屏幕时会生成此操作。这应当在有或没有辅助技术的情况下执行相同的操作。
-- `'expand'` - 仅限 Android - 此操作会“展开”组件，以便 TalkBack 播报“已展开”提示。
-- `'collapse'` - 仅限 Android - 此操作会“折叠”组件，以便 TalkBack 播报“已折叠”提示。
+- `'magicTap'` <div className="label ios">iOS</div> - 当 VoiceOver 焦点位于组件上或其内部时，用户用两根手指轻点两下。
+- `'escape'` <div className="label ios">iOS</div> - 当 VoiceOver 焦点位于组件上或其内部时，用户执行双指擦动手势（左、右、左）。
+- `'longpress'` <div className="label android">Android</div> - 当用户将无障碍焦点移到组件上，然后用单指轻点两下并按住屏幕时，就会触发此操作。无论是否使用辅助技术，此操作都应执行相同的功能。
+- `'expand'` <div className="label android">Android</div> - 此操作会“展开”组件，以便 TalkBack 播报“已展开”提示。
+- `'collapse'` <div className="label android">Android</div> - 此操作会“折叠”组件，以便 TalkBack 播报“已折叠”提示。
+- `'setProgress'` <div className="label android">Android</div> - 将可调节组件设为特定值。若 Android 提供了该值，传给 `onAccessibilityAction` 的事件就会在 `event.nativeEvent.value` 中包含它。
 
 `label` 字段对标准操作是可选的，用于辅助技术描述某个操作的具体结果。例如，TalkBack 会使用此字段覆盖默认的“轻触两下以激活”提示，并显示诸如“轻触两下以打开聊天”之类的自定义说明。对于自定义操作，`label` 是一个本地化字符串，包含要呈现给用户的操作描述。
 
-要处理操作请求，组件必须实现 `onAccessibilityAction` 函数。该函数的唯一参数是一个包含要执行操作名称的事件。下面来自 RNTester 的示例展示了如何创建一个定义并处理多个自定义操作的组件。
+要处理操作请求，组件必须实现 `onAccessibilityAction` 函数。事件的 `event.nativeEvent.actionName` 字段包含操作名称。对于 Android 的 `setProgress` 操作，`event.nativeEvent.value` 中还可能包含请求设置的数值。
 
 ```tsx
 <View
@@ -604,4 +605,4 @@ adb shell settings put secure enabled_accessibility_services com.google.android.
 
 ## 其他资源
 
-- [让 React Native 应用具备可访问性](https://engineering.fb.com/ios/making-react-native-apps-accessible/)
+- [让 React Native 应用具备可访问性](https://engineering.fb.com/2015/11/23/android/making-react-native-apps-accessible/)

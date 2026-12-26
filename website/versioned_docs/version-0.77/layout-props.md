@@ -593,7 +593,7 @@ export default App;
 
 ### `flex`
 
-在 React Native 中，`flex` 的工作方式与 CSS 中的不同。`flex` 是一个数字而不是字符串，它根据 [Yoga](https://github.com/facebook/yoga) 布局引擎工作。
+在 React Native 中，`flex` 的工作方式与 CSS 中的不同。`flex` 是一个数字而不是字符串，它根据 [Yoga](https://github.com/react/yoga) 布局引擎工作。
 
 当 `flex` 为正数时，它使组件具有弹性，并且其大小将与其 flex 值成比例。因此，`flex` 设置为 `2` 的组件将占据 `flex` 设置为 1 的组件两倍的空間。`flex: <positive number>` 等同于 `flexGrow: <positive number>, flexShrink: 1, flexBasis: 0`。
 
@@ -659,7 +659,7 @@ export default App;
 
 `flexWrap` 控制子元素在碰到 flex 容器末尾后是否可以换行。它的工作原理类似于 CSS 中的 `flex-wrap`（默认值：nowrap）。
 
-注意，它不再与 `alignItems: stretch`（默认值）一起工作，因此你可能想使用 `alignItems: flex-start` 例如（变更详情：https://github.com/facebook/react-native/releases/tag/v0.28.0）。
+注意，它不再与 `alignItems: stretch`（默认值）一起工作，因此你可能想使用 `alignItems: flex-start` 例如（变更详情：https://github.com/react/react-native/releases/tag/v0.28.0）。
 
 参见 [MDN CSS 参考](https://developer.mozilla.org/en-US/docs/Web/CSS/flex-wrap) 了解更多详情。
 

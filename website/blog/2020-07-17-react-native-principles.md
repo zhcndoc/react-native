@@ -12,7 +12,7 @@ Facebook 的 React Native 团队遵循一些原则，帮助我们确定如何优
 
 例如，React Native 中的 TextInput 在 iOS 上渲染为 UITextField。这确保了与密码管理器和键盘控制的开箱即用的集成。通过使用平台原语，React Native 应用也能及时跟进 Android 和 iOS 新版本中的设计和行为变化。
 
-为了匹配原生应用的外观和感觉，我们还必须匹配它们的性能。这是我们投入最雄心勃勃精力的地方。例如，Facebook 创建了 Hermes，[一个为 Android 上的 React Native 从零构建的新 JavaScript 引擎](https://facebook.github.io/react-native/blog/2019/07/17/hermes)。Hermes 显著提升了 React Native 应用的启动时间。我们还在进行主要的架构变动，优化线程模型，使 React Native 更易于与原生代码互操作。
+为了匹配原生应用的外观和感觉，我们还必须匹配它们的性能。这是我们投入最雄心勃勃精力的地方。例如，Facebook 创建了 Hermes，[一个为 Android 上的 React Native 从零构建的新 JavaScript 引擎](/blog/2019/07/17/hermes)。Hermes 显著提升了 React Native 应用的启动时间。我们还在进行主要的架构变动，优化线程模型，使 React Native 更易于与原生代码互操作。
 
 ## 大规模
 
@@ -22,7 +22,7 @@ Facebook 应用中有数百个屏幕是使用 React Native 实现的。Facebook 
 
 我们已经证明 React Native 也能扩展到庞大组织。当数百名开发者在同一个应用上工作时，渐进式采用是必须的。这也是为什么我们确保 React Native 可以逐个屏幕地被采纳。很快，我们将更进一步，使现有原生屏幕的单个原生视图迁移到 React Native 成为可能。
 
-关注大规模意味着我们团队目前并未致力于许多其他方面。例如，我们团队并不推动 React Native 在行业中的采用。我们也不会积极为那些在规模上看不到的问题构建解决方案。我们为有[众多合作伙伴和核心贡献者](https://github.com/facebook/react-native/blob/master/ECOSYSTEM.md)能够专注于社区这些重要领域感到自豪。
+关注大规模意味着我们团队目前并未致力于许多其他方面。例如，我们团队并不推动 React Native 在行业中的采用。我们也不会积极为那些在规模上看不到的问题构建解决方案。我们为有[众多合作伙伴和核心贡献者](https://github.com/react/react-native/blob/master/ECOSYSTEM.md)能够专注于社区这些重要领域感到自豪。
 
 ## 开发者速度
 

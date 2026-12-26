@@ -5,7 +5,7 @@ title: ImageBackground
 
 对于熟悉 Web 的开发者来说，一个常见的需求是 `background-image`。要处理这种用例，你可以使用 `<ImageBackground>` 组件，它具有与 `<Image>` 相同的 props，并且可以在其上层添加任何你想要叠加的子元素。
 
-在某些情况下，你可能不想使用 `<ImageBackground>`，因为它的实现比较基础。请参考 `<ImageBackground>` 的 [源码](https://github.com/facebook/react-native/blob/main/packages/react-native/Libraries/Image/ImageBackground.js) 以获得更多信息，并在需要时创建你自己的自定义组件。
+在某些情况下，你可能不想使用 `<ImageBackground>`，因为它的实现比较基础。请参考 `<ImageBackground>` 的 [源码](https://github.com/react/react-native/blob/main/packages/react-native/Libraries/Image/ImageBackground.js) 以获得更多信息，并在需要时创建你自己的自定义组件。
 
 请注意，你必须指定一些 width 和 height 样式属性。
 

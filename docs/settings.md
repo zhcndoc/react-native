@@ -7,13 +7,13 @@ title: 设置
 
 ## 示例
 
-```SnackPlayer name=Settings%20Example&supportedPlatforms=ios
+```SnackPlayer name=Settings%20Example&supportedPlatforms=ios&ext=tsx
 import {useState} from 'react';
 import {Button, Settings, StyleSheet, Text} from 'react-native';
 import {SafeAreaView, SafeAreaProvider} from 'react-native-safe-area-context';
 
 const App = () => {
-  const [data, setData] = useState(() => Settings.get('data'));
+  const [data, setData] = useState(() => Settings.get<string>('data'));
 
   return (
     <SafeAreaProvider>
@@ -99,5 +99,5 @@ static watchKeys(keys: string | array<string>, callback: () => void): number;
 订阅以在 `NSUserDefaults` 中指定的 `keys` 参数所包含的任意键的值发生变化时收到通知。返回一个可与 `clearWatch()` 一起使用以取消订阅的 `watchId` 数字。
 
 :::note
-`watchKeys()` 按设计会忽略内部的 `set()` 调用，并且仅在 React Native 代码之外发生更改时触发回调。
+`watchKeys()` 在设计上会忽略内部的 `set()` 调用，仅在 React Native 代码以外发生更改时触发回调。
 :::

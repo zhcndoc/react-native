@@ -60,10 +60,10 @@ const config = {
 
 #### 新的 `metro.config.js` 设置
 
-在 React Native 0.72 中，我们更改了 React Native CLI 中 Metro 的配置加载方式。请将你的项目中的 `metro.config.js` 文件更新为[模板版本](https://github.com/facebook/react-native/blob/76a42c292de838a0dd537935db792eaa81410b9b/packages/react-native/template/metro.config.js)。
+在 React Native 0.72 中，我们更改了 React Native CLI 中 Metro 的配置加载方式。请将你的项目中的 `metro.config.js` 文件更新为[模板版本](https://github.com/react/react-native/blob/76a42c292de838a0dd537935db792eaa81410b9b/packages/react-native/template/metro.config.js)。
 
 :::info
-请将配置文件更新为以下[格式](https://github.com/facebook/react-native/blob/76a42c292de838a0dd537935db792eaa81410b9b/packages/react-native/template/metro.config.js)。你也可以参考[升级助手](https://react-native-community.github.io/upgrade-helper/?from=0.71.8&to=0.72.0)。
+请将配置文件更新为以下[格式](https://github.com/react/react-native/blob/76a42c292de838a0dd537935db792eaa81410b9b/packages/react-native/template/metro.config.js)。你也可以参考[升级助手](https://react-native-community.github.io/upgrade-helper/?from=0.71.8&to=0.72.0)。
 
 这些对 `metro.config.js` 格式的更改将在 0.73 版本成为必需。0.72 版本如果未更新，将会有警告提示。
 :::
@@ -98,17 +98,17 @@ const config = {
 
 #### Hermes 中更快的编译和 JSON 解析
 
-Hermes 提升了大型对象字面量的编译速度。例如，在一个报告的问题[#852](https://github.com/facebook/hermes/issues/852)中，用户将整个数据集写成了一个大型对象字面量。通过改进 Hermes 的会去重算法，编译速度提升了 97%（[221c](https://github.com/facebook/hermes/commit/221ce21a209e2e32a3eaaa2d9e28ca81842fad20)）。这些改进将有利于打包许多对象的应用构建时间。
+Hermes 提升了大型对象字面量的编译速度。例如，在一个报告的问题[#852](https://github.com/meta/hermes/issues/852)中，用户将整个数据集写成了一个大型对象字面量。通过改进 Hermes 的会去重算法，编译速度提升了 97%（[221c](https://github.com/meta/hermes/commit/221ce21a209e2e32a3eaaa2d9e28ca81842fad20)）。这些改进将有利于打包许多对象的应用构建时间。
 
-另外对 JSON 解析的多项优化（[de9c](https://github.com/facebook/hermes/commit/de9cff2aa41fc1f297b568848143347823d73659), [6e2d](https://github.com/facebook/hermes/commit/6e2dd652c8d90c5d59737a81f66a259efffdcd00)）也已合入，特别对依赖大量 JSON 操作的库（如 redux-persist）带来性能提升。
+另外对 JSON 解析的多项优化（[de9c](https://github.com/meta/hermes/commit/de9cff2aa41fc1f297b568848143347823d73659), [6e2d](https://github.com/meta/hermes/commit/6e2dd652c8d90c5d59737a81f66a259efffdcd00)）也已合入，特别对依赖大量 JSON 操作的库（如 redux-persist）带来性能提升。
 
 #### Hermes 支持更多 ECMAScript 特性
 
 React Native 0.72 中 Hermes 新支持以下规范：
 
-- 支持 [Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/at)、[TypedArray](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/TypedArray/at) 和 [String](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/at) 的 `prototype.at` 方法。详见[#823](https://github.com/facebook/hermes/issues/823) ([ebe2](https://github.com/facebook/hermes/commit/ebe2915ac386a6b73dec39c2af4ac7063e68cd99))。
-- 实现了[良构 JSON.stringify](https://github.com/tc39/proposal-well-formed-stringify) （[d41d](https://github.com/facebook/hermes/commit/d41decf244aa814b1e58827a9de982f3b71667de)），防止不良格式的 Unicode 字符串。
-- 实现了 [AggregateError](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/AggregateError) （[9b25](https://github.com/facebook/hermes/commit/9b25a2530eb515f6c4fbd397ae290b6c97c049b2）），它表示多个错误被包装成一个错误。对 `Promise.any()`（当所有传入的 Promise 都拒绝）返回多个错误场景非常有用。
+- 支持 [Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/at)、[TypedArray](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/TypedArray/at) 和 [String](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/at) 的 `prototype.at` 方法。详见[#823](https://github.com/meta/hermes/issues/823) ([ebe2](https://github.com/meta/hermes/commit/ebe2915ac386a6b73dec39c2af4ac7063e68cd99))。
+- 实现了[良构 JSON.stringify](https://github.com/tc39/proposal-well-formed-stringify) （[d41d](https://github.com/meta/hermes/commit/d41decf244aa814b1e58827a9de982f3b71667de)），防止不良格式的 Unicode 字符串。
+- 实现了 [AggregateError](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/AggregateError) （[9b25](https://github.com/meta/hermes/commit/9b25a2530eb515f6c4fbd397ae290b6c97c049b2）），它表示多个错误被包装成一个错误。对 `Promise.any()`（当所有传入的 Promise 都拒绝）返回多个错误场景非常有用。
 
 JSC 用户已经可以使用这些功能。
 
@@ -130,7 +130,7 @@ JSC 用户已经可以使用这些功能。
 
 ### 包重命名
 
-所有从 [`react-native`](https://github.com/facebook/react-native) 核心仓库发布的包，现在都位于 `react-native/packages` 下，并且以 [@react-native npm 作用域](https://www.npmjs.com/search?q=%40react-native)发布，以确保清晰的归属。
+所有从 [`react-native`](https://github.com/react/react-native) 核心仓库发布的包，现在都位于 `react-native/packages` 下，并且以 [@react-native npm 作用域](https://www.npmjs.com/search?q=%40react-native)发布，以确保清晰的归属。
 
 [react-native](https://www.npmjs.com/package/react-native) 主包没有变更。
 
@@ -150,9 +150,9 @@ JSC 用户已经可以使用这些功能。
 
 ## 致谢
 
-本次发布的许多内容源自社区的直接反馈。从[嘈杂的红屏报告](https://twitter.com/baconbrix/status/1623039650775371792)、[包导出相关的 Bug](https://github.com/facebook/metro/issues/965)、[新架构的基准测试](https://github.com/reactwg/react-native-new-architecture/discussions/85) —— 这些反馈都非常宝贵，我们感谢花时间提供反馈的你们。
+本次发布的许多内容源自社区的直接反馈。从[嘈杂的红屏报告](https://twitter.com/baconbrix/status/1623039650775371792)、[包导出相关的 Bug](https://github.com/react/metro/issues/965)、[新架构的基准测试](https://github.com/reactwg/react-native-new-architecture/discussions/85) —— 这些反馈都非常宝贵，我们感谢花时间提供反馈的你们。
 
-0.72 版本包含了 66 位贡献者提交的超过 [1100 个提交](https://github.com/facebook/react-native/compare/v0.71.8...v0.72.0)。感谢大家的辛勤工作！
+0.72 版本包含了 66 位贡献者提交的超过 [1100 个提交](https://github.com/react/react-native/compare/v0.71.8...v0.72.0)。感谢大家的辛勤工作！
 
 ## 升级至 0.72
 

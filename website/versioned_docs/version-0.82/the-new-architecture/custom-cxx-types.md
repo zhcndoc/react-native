@@ -6,7 +6,7 @@ import Tabs from '@theme/Tabs'; import TabItem from '@theme/TabItem'; import con
 本指南假设您熟悉 [**纯 C++ Turbo 原生模块**](pure-cxx-modules.md) 指南。本文将在此基础上进行构建。
 :::
 
-C++ Turbo 原生模块支持大多数 `std::` 标准类型的 [桥接功能](https://github.com/facebook/react-native/tree/main/packages/react-native/ReactCommon/react/bridging)。您可以在模块中使用大多数这些类型，而无需任何额外的代码。
+C++ Turbo 原生模块支持大多数 `std::` 标准类型的 [桥接功能](https://github.com/react/react-native/tree/main/packages/react-native/ReactCommon/react/bridging)。您可以在模块中使用大多数这些类型，而无需任何额外的代码。
 
 如果您想在应用或库中添加对新自定义类型的支持，则需要提供必要的 `bridging` 头文件。
 

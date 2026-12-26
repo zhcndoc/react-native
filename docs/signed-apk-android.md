@@ -5,7 +5,7 @@ title: 发布到 Google Play 商店
 
 import Tabs from '@theme/Tabs'; import TabItem from '@theme/TabItem'; import constants from '@site/core/TabsConstants';
 
-Android 要求所有应用在安装之前都必须使用证书进行数字签名。为了通过 [Google Play 商店](https://play.google.com/store) 分发你的 Android 应用，它需要使用发布密钥进行签名，并且此后所有更新都必须使用同一个密钥。自 2017 年起，得益于 [Google Play 应用签名](https://developer.android.com/studio/publish/app-signing#app-signing-google-play) 功能，Google Play 可以自动管理发布签名。不过，在应用二进制文件上传到 Google Play 之前，它仍需要使用上传密钥进行签名。Android Developers 文档中的 [为你的应用签名](https://developer.android.com/tools/publishing/app-signing.html) 页面详细描述了这一主题。本指南简要介绍了整个过程，并列出了打包 JavaScript bundle 所需的步骤。
+Android 要求所有应用都必须先用证书进行数字签名才能安装。要通过 [Google Play 商店](https://play.google.com/store)分发 Android 应用，你需要使用发布密钥为应用签名，以后的所有更新也都必须使用同一密钥。自 2017 年起，Google Play 可以通过 [Google Play 应用签名](https://developer.android.com/studio/publish/app-signing#app-signing-google-play)功能自动管理发布签名。不过，在将应用二进制文件上传到 Google Play 之前，仍需使用上传密钥进行签名。Android 开发者文档的[为应用签名](https://developer.android.com/studio/publish/app-signing)页面对此有详细介绍。本指南将简要介绍这一过程，并列出打包 JavaScript 代码所需的步骤。
 
 :::info
 如果你使用的是 Expo，请阅读 Expo 的 [发布到应用商店](https://docs.expo.dev/distribution/app-stores/) 指南，以构建并提交你的应用到 Google Play 商店。本指南适用于任何 React Native 应用，以自动化部署流程。

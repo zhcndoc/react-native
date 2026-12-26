@@ -233,8 +233,8 @@ static setComponentProviderInstrumentationHook(
 一个有效的 `hook` 函数应接受以下参数：
 
 | 名称                                                               | 类型               |
-| ------------------------------------------------------------------ | ------------------ |
-| component <div className="label basic required">必需</div>        | ComponentProvider  |
+| ---------------------------------------------------------------------------- | -------------------------------------------------- |
+| component <div className="label basic required">必填</div> | [ComponentProvider](appregistry#componentprovider) |
 | scopedPerformanceLogger <div className="label basic required">必需</div> | IPerformanceLogger |
 
 该函数还必须返回一个 React 组件。
@@ -252,8 +252,8 @@ static setWrapperComponentProvider(
 **参数：**
 
 | 名称                                                          | 类型              |
-| ------------------------------------------------------------- | ----------------- |
-| provider <div className="label basic required">必需</div>     | ComponentProvider |
+| ------------------------------------------------------------- | ---------------------------------------------------------------- |
+| provider <div className="label basic required">必填</div> | [WrapperComponentProvider](appregistry#wrappercomponentprovider) |
 
 ---
 
@@ -316,6 +316,29 @@ static unmountApplicationComponentAtRootTag(rootTag: number);
 每个配置都应设置 `component` 或 `run` 函数中的一个。
 :::
 
+### AppParameters
+
+传给 [`Runnable`](appregistry#runnable) 和 [`WrapperComponentProvider`](appregistry#wrappercomponentprovider) 的对象。
+
+| 类型   |
+| ------ |
+| object |
+
+**属性：**
+
+| 名称                                                         | 类型     |
+| ------------ | ------------------ |
+| initialProps | object             |
+| rootTag      | [RootTag](roottag) |
+
+### ComponentProvider
+
+返回 React 组件的函数。
+
+| 类型   |
+| -------- |
+| function |
+
 ### Registry
 
 | 类型   |
@@ -338,8 +361,8 @@ static unmountApplicationComponentAtRootTag(rootTag: number);
 **属性：**
 
 | 名称        | 类型              |
-| ----------- | ----------------- |
-| component   | ComponentProvider |
+| --------- | -------------------------------------------------- |
+| component | [ComponentProvider](appregistry#componentprovider) |
 | run         | function          |
 
 ### Runnables
@@ -381,3 +404,16 @@ static unmountApplicationComponentAtRootTag(rootTag: number);
 | 类型     |
 | -------- |
 | function |
+### WrapperComponentProvider
+
+返回 React 组件的函数，该组件用于包裹根组件。
+
+| 类型   |
+| -------- |
+| function |
+
+**参数：**
+
+| 名称                                                                                  | 类型                                                 | 说明                                                                                                                                                                                                                           |
+| ------------------------------------------------------------------ | ------------------------------------------ | ------------------------------------------------- |
+| appParameters <div className="label basic required">必填</div> | [AppParameters](appregistry#appparameters) | 正在渲染的应用的参数。 |

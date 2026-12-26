@@ -149,7 +149,7 @@ export default App;
 
 下面是一个更复杂、可选择的示例。
 
-- 通过向 `FlatList` 传入 `extraData={selectedId}`，我们确保当状态变化时 `FlatList` 本身会重新渲染。若不设置此属性，`FlatList` 不会知道它需要重新渲染任何项，因为它是一个 `PureComponent`，属性比较不会显示任何变化。
+- 向 `FlatList` 传入 `extraData={selectedId}` 可以确保 `selectedId` 变化时 `FlatList` 重新渲染。由于 `FlatList` 实现了 `PureComponent`，因此它只会在属性发生变化时重新渲染。此示例中的 `renderItem` 采用内联定义，所以每次渲染时都会重新创建。如果 `renderItem` 的引用保持稳定（例如经过记忆化处理或定义在组件外部），则必须传入 `extraData`，`FlatList` 才能知道外部依赖已更新。
 - `keyExtractor` 会告诉列表使用 `id` 作为 React key，而不是默认的 `key` 属性。
 
 <Tabs groupId="language" queryString defaultValue={constants.defaultSnackLanguage} values={constants.snackLanguages}>
@@ -650,7 +650,7 @@ renderItem({
 
 ### `viewabilityConfig`
 
-请参阅 [`ViewabilityHelper.js`](https://github.com/facebook/react-native/blob/main/packages/react-native/Libraries/Lists/ViewabilityHelper.js) 了解 flow 类型和更多文档。
+请参阅 [`ViewabilityHelper.js`](https://github.com/react/react-native/blob/main/packages/react-native/Libraries/Lists/ViewabilityHelper.js) 了解 flow 类型和更多文档。
 
 | 类型              |
 | ----------------- |
@@ -665,7 +665,7 @@ renderItem({
 | itemVisiblePercentThreshold      | number  |
 | waitForInteraction               | boolean |
 
-至少需要 `viewAreaCoveragePercentThreshold` 或 `itemVisiblePercentThreshold` 中的一个。为了避免以下错误，这需要在 `constructor` 中完成（[参考](https://github.com/facebook/react-native/issues/17408)）：
+至少需要 `viewAreaCoveragePercentThreshold` 或 `itemVisiblePercentThreshold` 中的一个。为了避免以下错误，这需要在 `constructor` 中完成（[参考](https://github.com/react/react-native/issues/17408)）：
 
 ```
   错误：不支持动态更改 viewabilityConfig

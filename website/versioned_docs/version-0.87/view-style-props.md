@@ -349,8 +349,8 @@ style={{
 ### `borderTopWidth`
 
 | 类型                       |
-| -------------------------- |
-| number, string（百分比值） |
+| ------ |
+| number |
 
 ---
 

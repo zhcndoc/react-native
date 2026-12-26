@@ -232,7 +232,7 @@ value.interpolate({
   }}
 ```
 
-[`interpolate()`](animated#interpolate) 也支持多个范围段，这对于定义死区和其他有用技巧很方便。例如，要实现一个在 -300 处取反、到 -100 时变为 0、然后在 0 时回到 1、再在 100 时回到 0，之后进入一个保持 0 的死区，你可以这样做：
+[`interpolate()`](animatedvalue#interpolate) 也支持多个范围段，这对于定义死区和其他有用技巧很方便。例如，要实现一个在 -300 处取反、到 -100 时变为 0、然后在 0 时回到 1、再在 100 时回到 0，之后进入一个保持 0 的死区，你可以这样做：
 
 ```tsx
 value.interpolate({
@@ -557,7 +557,7 @@ Animated.timing(this.state.animatedValue, {
 </Animated.ScrollView>
 ```
 
-运行 [RNTester 应用](https://github.com/react/react-native/blob/main/packages/rn-tester/) 并加载 Native Animated Example，即可查看原生驱动的实际效果。你也可以查看[源代码](https://github.com/react/react-native/blob/main/packages/rn-tester/js/examples/NativeAnimation/NativeAnimationsExample.js)，了解这些示例的实现方式。
+运行 [RNTester 应用](https://github.com/react/react-native/tree/main/packages/rn-tester) 并加载 Native Animated Example，即可查看原生驱动的实际效果。你也可以查看[源代码](https://github.com/react/react-native/blob/main/packages/rn-tester/js/examples/NativeAnimation/NativeAnimationsExample.js)，了解这些示例的实现方式。
 
 #### 注意事项
 

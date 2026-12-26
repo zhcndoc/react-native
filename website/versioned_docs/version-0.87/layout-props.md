@@ -592,7 +592,7 @@ export default App;
 
 ### `flex`
 
-在 React Native 中，`flex` 的工作方式与 CSS 中不同。`flex` 是数字而不是字符串，并且根据 [Yoga](https://github.com/facebook/yoga) 布局引擎运行。
+在 React Native 中，`flex` 的工作方式与 CSS 中不同。`flex` 是数字而不是字符串，并且根据 [Yoga](https://github.com/react/yoga) 布局引擎运行。
 
 当 `flex` 为正数时，组件会变得具有弹性，并按照其 flex 值的比例调整大小。因此，将 `flex` 设置为 `2` 的组件所占空间将是 `flex` 设置为 1 的组件的两倍。`flex: <positive number>` 等同于 `flexGrow: <positive number>, flexShrink: 1, flexBasis: 0`。
 

@@ -77,7 +77,7 @@ cliFile = file("../node_modules/react-native/cli.js")
 
 ### `debuggableVariants`
 
-这是可调试变体（variants）的列表（有关变体的更多上下文，请参阅[使用变体](#using-variants)）。
+这是可调试变体（variants）的列表（有关变体的更多上下文，请参阅[使用变体](#using-flavors--build-variants)）。
 
 默认情况下，插件仅将 `debug` 视为 `debuggableVariants`，而 `release` 不是。如果你有其他变体（如 `staging`、`lite` 等），则需要相应地调整此项。
 
@@ -148,6 +148,8 @@ extraPackagerArgs = []
 ```groovy
 hermesFlags = ["-O", "-output-source-map"]
 ```
+
+<a id="using-flavors--build-variants"></a>
 
 ## 使用产品风味和构建变体
 

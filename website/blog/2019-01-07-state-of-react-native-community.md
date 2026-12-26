@@ -26,7 +26,7 @@ tags: [公告]
 
 ## [`discussions-and-proposals`](https://github.com/react-native-community/discussions-and-proposals) 🗣
 
-这个仓库创建于七月，拓展了 React Native 更开放对话环境的理念。此前，这个需求由主仓库中标注为 [`For Discussion`](https://github.com/facebook/react-native/labels/For%20Discussion) 的 issue 负责，但我们希望将这策略扩展成类似 RFC 的模式，类似其他库（如 React）采用的做法。
+这个仓库创建于七月，拓展了 React Native 更开放对话环境的理念。此前，这个需求由主仓库中标注为 [`For Discussion`](https://github.com/react/react-native/labels/For%20Discussion) 的 issue 负责，但我们希望将这策略扩展成类似 RFC 的模式，类似其他库（如 React）采用的做法。
 
 这一实验很快在 React Native 生命周期中找到自己的定位。Facebook 团队现正利用社区 RFC 流程来讨论 [React Native 可改进之处](https://github.com/react-native-community/discussions-and-proposals/issues/64)，并协调围绕 [Lean Core 项目](https://github.com/react-native-community/discussions-and-proposals/issues/6) 的努力——以及其他有趣的讨论。
 

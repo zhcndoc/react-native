@@ -1,0 +1,408 @@
+---
+title: 'React Native 0.89 - 默认使用 Swift Package Manager、改进 iPhone Duo 支持、引入 structuredClone 并默认启用共享动画后端'
+authors: [gabrieldonadel, fabriziocucci, chrfalch, cipolleschi]
+tags: [announcement, release]
+date: 2026-12-09
+---
+
+# React Native 0.89 - 默认使用 Swift Package Manager、改进 iPhone Duo 支持、引入 structuredClone 并默认启用共享动画后端
+
+今天，我们很高兴发布 React Native 0.89！
+
+此版本将 Swift Package Manager 设为新项目的默认包管理器，改进了对 iPhone Duo 的支持，新增全局函数 `structuredClone`，并默认启用共享动画后端。此版本还提供了 `useAppState` Hook 和 React Native DevTools 的新功能，并继续在 iOS 和 Android 上移除旧架构。
+
+### 亮点
+
+- [新项目默认使用 Swift Package Manager](/blog/2026/12/09/react-native-0.89#swift-package-manager-default-for-new-projects)
+- [iPhone Duo 支持改进](/blog/2026/12/09/react-native-0.89#iphone-duo-improvements)
+- [structuredClone 和 DOMException](/blog/2026/12/09/react-native-0.89#structuredclone-and-domexception)
+- [默认启用共享动画后端](/blog/2026/12/09/react-native-0.89#shared-animation-backend-by-default)
+- [useAppState Hook](/blog/2026/12/09/react-native-0.89#the-useappstate-hook)
+- [性能截图和 React DevTools 8](/blog/2026/12/09/react-native-0.89#react-native-devtools)
+
+### 破坏性变更
+
+- [最低工具链要求](/blog/2026/12/09/react-native-0.89#minimum-toolchain-requirements)
+- [API 变更](/blog/2026/12/09/react-native-0.89#api-changes)
+- [软件包与工具](/blog/2026/12/09/react-native-0.89#packages--tooling)
+
+{/* truncate */}
+
+<a id="swift-package-manager-default-for-new-projects"></a>
+
+## 新项目默认使用 Swift Package Manager
+
+在 React Native 0.89 中，使用社区 CLI 在 macOS 上创建的新应用默认使用 Swift Package Manager（SwiftPM）。社区 CLI 的 `init` 现在会运行 `react-native spm add --deintegrate`，不再运行 `pod install`。SwiftPM 支持在 [0.87 中作为实验性功能引入](/blog/2026/08/11/react-native-0.87#experimental-swift-package-manager-support-for-ios)。
+
+`run-ios` 和 `build-ios` 现在会在构建前同步 Swift 包，因此添加或移除原生库后的首次构建就能成功。
+
+:::note
+
+我们仍然完全支持 CocoaPods：
+
+- 创建新应用时，可以向 init 传入 `--skip-spm` 来使用 CocoaPods。
+- 现有应用会继续使用 CocoaPods，直到运行 `react-native spm add --deintegrate`。
+- 要切换回 CocoaPods，可以依次运行 `react-native spm deinit` 和 `pod install`。如果你决定切换回来，请联系我们并说明原因。你可以在官方 [RFC 提案](https://github.com/react-native-community/discussions-and-proposals/pull/994)下留言描述遇到的问题，以便我们调查和解决。
+
+:::
+
+### 从 0.88 升级使用 Swift Package Manager 的应用
+
+1. 如果 package.json 中还没有 `@react-native/community-cli-plugin`，请将其添加到 `devDependencies`，并与 react-native 使用相同的版本。`spm` 命令由这个包提供。
+2. 运行 `react-native spm update`。
+3. 清理一次构建文件夹（在 Xcode 中选择 Product > Clean Build Folder）。如果省略这一步，第一次构建可能会报错“_failed to emit precompiled module_”，因为 Xcode 保留了上一版本编译好的头文件。
+
+<details>
+<summary>**改进列表**</summary>
+
+- **将构建设置移出项目文件**：使用自有 xcconfig 的配置必须通过 `#include` 引入生成的文件。如果某项构建目标设置覆盖了 React Native 的值，必须添加 `$(inherited)`。遇到这两种情况时，`spm add` 和 `spm update` 都会输出具体的修复方法。
+- **移除集成**：`react-native spm add --deintegrate` 会保留 Podfile，而在使用 SwiftPM 的应用中运行 `pod install` 时会报错并停止。
+- **脚手架生成的包**：与 CocoaPods 一样定义 `RCT_NEW_ARCH_ENABLED=1`，并将 `resources:` 写在 `publicHeadersPath:` 之前，使 podspec 中同时包含资源和公共头文件的库能够生成有效的清单。
+- **自动链接**：如果 podspec 不编译库中的某些 Swift 文件，就不会再因为这些文件而把这个库识别为混合使用 Swift 和 Objective-C 的库。对于 `swiftpmConfig` 中具有相同值的对应 spm 字段，也不再发出警告。
+- **严格 C++ API**：在 SwiftPM 配置中也可以选择启用 `RN_STRICT_API` 和 `RN_ALLOW_FRAMEWORKS`。运行 `react-native spm add` 或 `spm update` 时设置 `RN_STRICT_API=1` 或 `RN_ALLOW_FRAMEWORKS=1`，详见[其他变更](/blog/2026/12/09/react-native-0.89#strict-c-api)。
+- **CocoaPods 方面**：`spm_dependency` 会将 Swift 包的动态框架嵌入应用中。如果框架名与其产品名不同，可以传入 `embed_frameworks`。
+
+</details>
+
+如果遇到阻碍升级的问题，请在 [RFC #0994](https://github.com/react-native-community/discussions-and-proposals/pull/994) 中反馈。
+
+<a id="iphone-duo-improvements"></a>
+
+## iPhone Duo 支持改进
+
+<a id="scrollview-inset-handling"></a>
+
+### ScrollView 内缩量处理
+
+`ScrollView` 和 `FlatList` 现在可以通过已有的 `contentInsetAdjustmentBehavior="automatic"` API 正确处理设备在交叉轴方向上的内缩量。
+
+- **修复**：现在无需使用 `SafeAreaView` 即可支持水平方向的安全区域，包括 iPhone Duo 的侧栏。
+- **破坏性变更**：当内容紧贴已生效的安全区域边缘时，`contentContainerStyle` 的内边距现在会作为 _最小内边距_（见下图）。
+
+这意味着大多数列表都可以去掉嵌套的 `SafeAreaView`，从而减少适配 iPhone Duo 的工作量。
+
+<figure>
+  <img
+    src="/blog/assets/0.89-scrollview-insets.png"
+    alt="iPhone Duo 上的列表前后对比，分别使用 SafeAreaView 包裹和将 contentInsetAdjustmentBehavior 设为 automatic"
+  />
+  <figcaption>
+    移除了多余的内边距，系统滚动条现在始终正确贴合设备边缘
+  </figcaption>
+</figure>
+
+### 竖栏检测
+
+`StatusBar` 模块现在提供了 `StatusBar.getVerticalBarEdgeIOS()` 和 `useVerticalBarEdgeIOS()` Hook，让布局可以根据 iPhone Duo 的竖向侧栏进行调整。
+
+```tsx
+import {useVerticalBarEdgeIOS} from 'react-native';
+
+const edge = useVerticalBarEdgeIOS(); // 'leading' | 'trailing', or null
+```
+
+:::important[重要]
+
+这个 API 不用于检测设备类型。iPhone Duo 未渲染竖栏时也可能返回 `null`，例如在竖屏展开时。
+
+:::
+
+<a id="structuredclone-and-domexception"></a>
+
+## structuredClone 和 DOMException
+
+与 Web 一样，`structuredClone` 和 `DOMException` 现在可以在全局使用。只需调用一次内置函数就能深拷贝一个值，无需 polyfill，也不必再借助 `JSON.parse(JSON.stringify(...))`。与 Web 共享的代码也可以使用相同的 `DOMException` 检查。
+
+`structuredClone` 会保留 `Date`、`Map`、`Set`、`RegExp` 和循环引用，还可以处理 `ArrayBuffer`、`DataView`、类型化数组、装箱的 `BigInt` 值以及 `Error` 的子类。它不支持转移值。
+
+```tsx
+const snapshot = structuredClone(state);
+
+try {
+  // ...
+} catch (e) {
+  if (e instanceof DOMException && e.name === 'AbortError') {
+    // ...
+  }
+}
+```
+
+如果 JavaScript 运行时没有提供 `Array.prototype.toSorted` 和 `Array.prototype.toReversed`，React Native 也会为它们提供 polyfill。
+
+<a id="shared-animation-backend-by-default"></a>
+
+## 默认启用共享动画后端
+
+0.85 中引入的[共享动画后端](/blog/2026/04/07/react-native-0.85#new-animation-backend)及其依赖的 Native Animated C++ 实现现在默认启用。该后端将 Animated 和 Reanimated 共用的动画更新逻辑移入了 React Native 核心。
+
+对于使用原生驱动的 Animated，这意味着：
+
+- **原生驱动可以为布局属性添加动画**：支持尺寸、位置、flex、外边距、内边距、边框宽度和间距。此前，这些属性需要设置 `useNativeDriver: false`，由 JS 线程更新。
+- **文本内容**：后端还可以为 Text 节点中的文本添加动画。
+- **性能**：动画更新各环节的速度全面提升。
+
+```tsx
+const height = useAnimatedValue(100);
+
+Animated.timing(height, {
+  toValue: 300,
+  duration: 300,
+  useNativeDriver: true, // now supported for layout props
+}).start();
+
+return <Animated.View style={{height}} />;
+```
+
+如果你的应用通过原生驱动使用 Animated，请在升级后检查动画并[报告回归问题](https://github.com/react/react-native/issues)。在 iOS 上仍然引用 `RCTNativeAnimatedModule` 的库需要进行迁移。
+
+### 共享动画后端：延伸阅读
+
+- [共享动画后端的工作原理](https://github.com/react/react-native/blob/0.89-stable/packages/react-native/ReactCommon/react/renderer/animationbackend/__docs__/AnimationBackend.md)：深入了解其设计，以及它如何使动画属性与 React 保持同步。
+- [观看演讲](https://www.youtube.com/live/epuPwdDOkF0?t=26999)：来自 **Chain React 2026** 的演讲，介绍用 C++ 实现 Native Animated 的动机和背后的工作。
+
+<a id="the-useappstate-hook"></a>
+
+## useAppState Hook
+
+`useAppState()` 会返回当前应用状态，并在状态变化时重新渲染组件。返回值可以是 `active`、`background`、`inactive`（仅限 iOS，出现在状态切换期间），在首次获取状态之前为 `unknown`。
+
+```tsx
+import {useAppState} from 'react-native';
+
+function AccountBalance({balance}) {
+  const appState = useAppState();
+
+  // Hide the balance when the app is not in the foreground
+  return <Text>{appState === 'active' ? balance : '••••'}</Text>;
+}
+```
+
+如果应用状态会影响渲染内容，请使用 `useAppState`。如果只需要执行刷新数据等副作用，请改用 `AppState.addEventListener` 订阅状态变化，这不会引起重新渲染。
+
+```tsx
+useEffect(() => {
+  const subscription = AppState.addEventListener(
+    'change',
+    nextAppState => {
+      if (nextAppState === 'active') {
+        // App came to the foreground: refresh data
+      }
+    },
+  );
+  return () => subscription.remove();
+}, []);
+```
+
+## React Native DevTools
+
+### 帧耗时和屏幕截图
+
+在 0.89 中，Performance 面板新增了 Frames 轨道和可选的 Screenshots 开关。启用后，应用会记录发生变化的帧的截图，以胶片条的形式展示，同时显示帧时长等元数据。
+
+帧和截图非常有助于识别布局偏移和掉帧，也可以作为时间线上其他性能事件的参照。
+
+<figure>
+  <img
+    src="/blog/assets/0.89-devtools-frames-screenshots.jpg"
+    alt="React Native DevTools 的 Performance 面板中显示的 Frames 轨道和截图胶片条"
+  />
+  <figcaption>
+    启用截图开关后录制的性能跟踪记录
+  </figcaption>
+</figure>
+
+**Network 面板**现在也会记录 WebSocket 事件。Expo 将在 SDK 59 中切换到核心提供的 Network 面板实现。
+
+通过 CDP 进行调试的智能体也可以使用所有这些功能。明年年初，我们会在这一方向投入更多精力。
+
+### React DevTools 8
+
+React DevTools 已与 Web 版同步，并新增了 **Suspense 面板**。它以可视化方式展示每个 `<Suspense>` 边界，让你逐步查看各个边界显示内容的顺序，以及导致每个边界挂起的 Promise。
+
+<figure>
+  <img
+    src="/blog/assets/0.89-devtools-suspense-panel.jpg"
+    alt="应用旁的 React DevTools Suspense 面板，显示各个 Suspense 边界及其挂起原因"
+  />
+  <figcaption>
+    在 Suspense 面板中查看内容只加载了一部分的屏幕
+  </figcaption>
+</figure>
+
+## 其他变更
+
+### Metro 0.88
+
+React Native 0.89 升级到 Metro 0.88（[0.88.0](https://github.com/react/metro/releases/tag/v0.88.0)、[0.88.1](https://github.com/react/metro/releases/tag/v0.88.1)）：
+
+- **不使用 Watchman 时启动更快**：在 Linux 和 Windows 上，开发服务器准备好打包的速度提升到原来的约 2.5–3 倍，在 macOS 上则快了约 15%。在 Linux 和 Windows 上，CI 构建开始打包的时间提前了约 25–35%。
+- **更轻量的懒加载包**：每个懒加载的 `import()` 占用的开发服务器内存减少了约 95%，请求懒加载包的速度提升到原来的约 2 倍。
+- **可共享的转换缓存**：转换缓存不再依赖项目的检出位置，因此 git 工作树、CI 工作区和改名后的目录可以共用同一份缓存。
+- **更快地为发布构建生成源码映射**：对于大型包，合并 Metro 和 Hermes 源码映射的速度至少提升到原来的 10 倍。Android 发布构建默认执行此操作。
+- **`"exports"` 解析与 Node 保持一致**：Metro 从包的根目录读取 `"exports"`，并将 `"browser"` 和 `"react-native"` 字段的重定向应用于 `"exports"` 解析得到的文件。某些子路径导入现在会解析到不同的文件。详见[软件包与工具](/blog/2026/12/09/react-native-0.89#packages--tooling)。
+
+<a id="strict-c-api"></a>
+
+### 严格 C++ API
+
+0.88 引入了 React Native 的稳定 C++ API。0.89 新增了可选开关，应用和库都可以借此要求自己的原生代码仅使用稳定 API。开启后，构建过程会标记原生代码中包含的每个不属于稳定 API 的 React Native C++ 头文件。这些开关默认关闭。
+
+试用方法：
+
+- **Android**：将 `strictCxxApiEnabled=true` 添加到 `gradle.properties` 中。
+- **iOS 使用 CocoaPods**：运行 `RN_STRICT_API=1 bundle exec pod install`。
+- **iOS 使用 Swift Package Manager**：运行 `RN_STRICT_API=1 npx react-native spm update`。
+
+在 iOS 上，框架作者还可以设置 `RN_ALLOW_FRAMEWORKS=1`，以消除针对框架专用 API 的警告。
+
+如果稳定 API 尚未涵盖你的应用或库需要的功能，请[提交问题](https://github.com/react/react-native/issues)。
+
+公开的 API 范围也随之扩大，包括 `react/renderer` 的汇总头文件，以及公共 `react/utils` 模块中的 `ReactNativeVersion.h`。Codegen 生成的 C++ 代码、面向应用的 JNI 头文件和自动链接生成的头文件现在都通过这些汇总头文件引入 React Native。
+
+### 性能
+
+- **Android**：触摸事件的载荷在原生代码中构建，滚动事件的载荷只需一次 JNI 调用即可构建，降低了每个事件在主线程上的开销。
+- **Android**：默认启用预处理文本布局缓存和文本测量优化。克隆的文本节点可共享测量得到的布局，并且会跳过一次不必要的测量。
+- **TurboModules**：每个方法的 JNI 签名（Android）和方法签名（iOS）都只需查找一次，无需每次调用都查找。在 iOS 上，从 JS 向原生模块传递字符串时，转换速度也更快。
+- **渲染器**：`display: 'none'` 视图下的提交不再触发整个渲染表面的重新布局。关闭视图剔除后，差异比较器也不会再为每个子节点复制视图剔除上下文。
+- **Yoga**：布局时不再对每个子元素使用 `dynamic_cast`，并修复了可换行的 flex 容器在行数较多时布局耗时随行数呈二次方增长的问题。
+- **VirtualizedList**：减少了渲染和滚动过程中的内存分配，渲染窗口不变时不再更新单元格状态。
+- **Animated**：对字符串和颜色进行插值时，不再每次调用都分配内存。
+- **Android 构建**：为 Codegen 目标使用预编译头文件，缩短了编译时间。现在可以在 Perfetto 和 systrace 的采集结果中看到 C++ 的 `TraceSection` 标记。
+- **Android**：未连接调试器时，不再为 DevTools 对 `fetch` 响应进行 Base64 编码。
+
+### 运行时与 Web 规范对齐
+
+- **Text**：Android 上的 `lineBreak` 和 `wordBreak` 属性分别对应 CSS 的 `line-break` 和 `word-break` 属性。`lineBreak` 的可选值为 `auto`、`loose`、`normal` 和 `strict`。`wordBreak` 的可选值为 `normal` 和 `auto-phrase`，后者可在 Android 13 及更高版本中启用按短语换行。
+- **渐变**：对超出 0–100% 范围的色标进行插值，不再将它们限制在边界值。径向渐变中以长度表示的色标则相对于水平半径计算。
+- **无障碍**：隐藏文本的更新不再打断 VoiceOver。在 iOS 上，可以通过 `AccessibilityInfo.isShowBordersEnabled()` 和 `showBordersChanged` 事件获取“显示边框”设置（旧称“按钮形状”）。Android 支持直接设置进度的无障碍操作。
+- **View**：`experimental_onSafeAreaInsetsChange` 属性为系统安全区域内缩量提供了内置的底层 API。
+- **VirtualizedList**：从包的根目录导出 `ViewabilityConfig` 和 `ViewabilityConfigCallbackPair` 类型。
+- **Hermes**：在开发模式下，Hermes 配置不再将生成器、`for...of`、可选链、空值合并或可选的 catch 绑定转换为低版本语法，与发布模式保持一致。
+
+### 原生模块
+
+- **Android**：原生模块支持 Activity Result API，`onHWKeyEvent` 的载荷包含 `eventTime`。
+- **iOS**：通过 `-[RCTHost jsCallInvoker]` 可以访问 React 实例的 `CallInvoker`，`launchOptions` 和 `performanceLogger` 模块 API 也可以通过注入提供。
+- **渲染器**：可在编译时求值 C++ 影子节点的特征，Android 上的 `updateState` 支持 `unstable_Immediate` 更新模式。
+
+### 基础设施与依赖
+
+- **Hermes** 升级到 260318099.0.9。
+- **React** 19.3.0。
+- **Android**：Kotlin 2.3.21、NDK r28c、fbjni 0.8.1、Fresco 3.9.0 和 AndroidX Activity 1.10.1。
+- **Babel**：`@react-native/babel-preset` 从 Babel 调用方数据中读取 `enableBabelRuntime` 和 `babelRuntimeModuleName`，`@react-native/metro-babel-transformer` 会将 Metro 自身的 `@babel/runtime` 传给它。
+
+## 破坏性变更
+
+React Native 0.89 包含破坏性变更。大部分变更都移除了已弃用多个版本的 API。要了解我们如何界定破坏性变更，请参阅[这篇文章](/releases/versioning-policy#what-is-a-breaking-change)。
+
+<a id="minimum-toolchain-requirements"></a>
+
+### 最低工具链要求
+
+- **Android**：Gradle 插件要求的最低 Kotlin API 版本现在为 2.1。内置的 Kotlin 版本为 2.3.21。
+- **Android**：`targetSdk` 现在为 37。
+
+<a id="api-changes"></a>
+
+### API 变更
+
+#### 通用
+
+- 移除了 `@react-native/assets-registry`。请改用 `AssetRegistry`（由 `react-native` 导出）和 `@react-native/asset-utils`。
+- 停用了 `@babel/plugin-transform-destructuring` 插件，默认的转换配置现在是 `hermes-stable`。
+- `SectionList` 和 `VirtualizedSectionList` 的 `scrollToLocation` 现在会正确考虑分区标题和吸顶标题。
+- 新建的 `Image` 组件不再忽略显式指定的 `fadeDuration`。
+- 移除了 `TextInput` 的 `blurOnSubmit`。请改用 `submitBehavior`。
+- 移除了 `View` 已弃用的 `hasTVPreferredFocus` 属性。
+- 移除了 `ScrollView` 的 `unstable_getScrollParent`。请在应用代码中自行查找滚动父元素。
+- 从 React Native 的公共 API 中移除了示例 TurboModule。
+- **C++**：`AccessibilityState::selected` 现在的类型为 `std::optional<bool>`。未设置的 `selected` 会保留原状，不再强制转换为 `false`。移除了已弃用的 `react/renderer/graphics/Geometry.h` 和 `react/renderer/graphics/conversions.h`，请改为引入 `<React/Graphics.h>` 或 `<React/RendererCore.h>`。
+
+#### Android
+
+- 随库分发预生成 JNI 代码的库将无法构建，必须先使用 0.89 的 Codegen 重新生成这些代码。接受 `cachedMethodID` 参数的 `JavaTurboModule::invokeJavaMethod` 重载已弃用，而 Codegen 的 CMake 构建启用了 `-Werror`。
+- 移除了已弃用的 `rncore.h`，请改为引入 `FBReactNativeSpec.h` 并调用 `FBReactNativeSpec_ModuleProvider`。
+- 移除了实验性的分包加载 API 和旧版 `TimingModule.kt`。
+
+#### iOS
+
+- 移除了旧版 `RCTNativeAnimatedModule`。
+- 从 `RCTRootViewFactoryConfiguration` 中移除了已弃用的 `bridgelessEnabled` 属性和 `bridgelessEnabled:` 初始化方法。无桥接模式始终启用。
+- `RCTBridgeModule.h` 现在添加了可空性注解。`constantsToExport` 被标记为非空，因此声明为 `-> [AnyHashable : Any]!` 的 Swift 重写方法将无法编译，请将其声明为 `-> [AnyHashable : Any]`。模块和视图注册表的查询结果、`methodsToExport`、Promise 的 resolve 和 reject 参数，以及 `bridge` 等弱引用模块属性，现在都标记为 `nullable`。
+- `+moduleName` 现在是 `RCTBridgeModule` 的可选方法，因此通过模块提供者解析的 TurboModule 无需声明它。
+- 当 `ScrollView` 和 `FlatList` 使用 `contentInsetAdjustmentBehavior="automatic"` 时，`contentContainerStyle` 设置的内边距现在会作为安全区域边缘处的最小内边距。升级后，请检查列表在这些边缘处的间距。详见 [ScrollView 内缩量处理](/blog/2026/12/09/react-native-0.89#scrollview-inset-handling)。
+- 使用 `USE_FRAMEWORKS` 时，`React-cxxreact` 的头文件会安装在其框架内的 `cxxreact/` 目录下。引入 `<cxxreact/...>` 但未调用 `install_modules_dependencies` 的 Pod 必须将 `React_cxxreact.framework/Headers` 添加到 `HEADER_SEARCH_PATHS` 中。
+
+#### 已移除的旧架构 API
+
+此版本移除了以下已弃用的 API：
+
+- **Android**：移除了 `DefaultNewArchitectureEntryPoint.bridgelessEnabled`、`fabricEnabled`、`turboModulesEnabled`、`concurrentReactEnabled` 和 `isConfigurationValid`，以及接受三个参数的 `load(...)` 重载。新架构始终启用无桥接模式。
+- **iOS**：`RCTBridge` 的初始化方法和各模块的 `RCTBridge` 访问器
+- **iOS**：`RCTBridgeDelegate` 的 `sourceURLForBridge:`
+- **iOS**：`RCTFabricSurface` 的桥接初始化方法和 `RCTBridge` 的 surface-presenter 分类
+- **iOS**：`RCTModuleData` 类及其调用器提供者协议
+- **iOS**：`RCTTimingModule`
+- **iOS**：`RCTBridge (Inspector)` 分类和 `RCTCxxBridgeDelegate` 协议
+- **iOS**：不再使用的 `RCTBridge` 标志函数和 `batchDidComplete`
+- **iOS**：`RCTProfile` 的 systrace API
+- **iOS**：`RCTInstanceSetRuntimeDiagnosticFlags` 和 `RCTInstanceRuntimeDiagnosticFlags`
+
+<a id="packages--tooling"></a>
+
+### 软件包与工具
+
+- 不再自动从 `react-native` 检测 `@react-native/community-cli-plugin`。必须将其列入 `devDependencies`。
+- 从 `react-native` 包中移除了社区 CLI 的平台注册配置。如果使用的是 `@react-native-community/cli` 21.x，则无需采取任何操作。
+- **Metro 0.88** 更改了 `"exports"` 的解析方式。自定义解析器现在必须将自己不处理的所有 `metro:` 说明符传给 `context.resolveRequest`。有关这些变更和其他破坏性变更，请参阅 [Metro 0.88.0 发布说明](https://github.com/react/metro/releases/tag/v0.88.0)。
+
+请在 [0.89 的更新日志](https://github.com/react/react-native/blob/main/CHANGELOG.md#v0890)中查看破坏性变更的完整列表。
+
+## 弃用项
+
+以下 API 已弃用，计划在未来的 React Native 版本中移除：
+
+- `unstable_batchedUpdates`：从 0.86 起不再有实际作用。React 会自动批量处理更新，因此直接调用回调即可。
+- **Android** `UIManager`：旧版基于 View 的渲染表面生命周期方法。
+- **Android** `JavaTurboModule::invokeJavaMethod`：接受 `cachedMethodID` 参数的重载。
+- **iOS** `RCTBridge`：`bundleURL`、`setRCTTurboModuleRegistry:`、`bridgeModuleDecorator` 及其余未使用的旧架构 API 已在移除前标记为弃用。Skia 和 Reanimated 仍在监听、但从未发出的失效通知也已弃用。
+- **iOS** `-[RCTSurfacePresenter addObserver:]`：请改用 `RCTMountingTransactionObserverCoordinator`。
+
+## 致谢
+
+React Native 0.89 包含来自 134 位贡献者的 903 个提交。感谢大家的辛勤付出！
+
+我们特别感谢以下社区成员，他们为本次发布作出了重要贡献。
+
+- [Jakub Piasecki](https://github.com/j-piasecki) 负责严格 C++ API 和汇总头文件
+- [Christoph Purrer](https://github.com/christophpurrer) 负责清理旧架构和在 iOS 上迁移 Native Animated
+- [Dawid Małecki](https://github.com/coado) 为 CocoaPods 和 Swift Package Manager 提供了启用严格 C++ API 的选项
+- [Christian Falch](https://github.com/chrfalch) 改进了 Swift Package Manager 支持
+- [Alex Hunt](https://x.com/huntie) 改进了 iPhone Duo 支持并开发了 React Native DevTools 的新功能
+- [Gregory Moskaliuk](https://github.com/hryhoriiK97) 优化了触摸事件、TurboModule 调用和文本布局的性能
+- [Janic Duplessis](https://github.com/janicduplessis) 实现了 `experimental_onSafeAreaInsetsChange` 和可共享的 Metro 转换缓存
+- [Rubén Norte](https://github.com/rubennorte) 实现了 `structuredClone` 和 `DOMException`
+
+## 升级到 0.89
+
+:::info
+
+0.89 现已成为 React Native 最新的稳定版本，0.86.x 则不再受支持。详情请参阅 [React Native 的支持政策](https://github.com/reactwg/react-native-releases/blob/main/docs/support.md)。
+
+:::
+
+#### 升级现有项目
+
+对于现有项目，除了阅读[升级文档](/docs/upgrading)，还可以使用 [React Native Upgrade Helper](https://react-native-community.github.io/upgrade-helper/) 查看 React Native 各版本之间的代码变更。
+
+#### 创建新项目
+
+```sh
+npx @react-native-community/cli@latest init MyProject --version latest
+```
+
+#### Expo
+
+对于 Expo 项目，React Native 0.89 将随 Expo SDK 59 系列版本一起发布。

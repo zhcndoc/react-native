@@ -6,7 +6,7 @@ tags: [announcement]
 
 ## 你好，React Native 社区，
 
-2020 年 5 月，Facebook 成为首家签署 [GAAD 承诺](https://diamond.la/GAADPledge/) 的公司，承诺将无障碍作为 React Native 开源项目的核心部分来推进。从那时起，Facebook 花费时间认真审查并记录了 React Native 中的无障碍差距。到目前为止，这些差距分析发现了 90 个问题，全部都已转化为 [GitHub issues](https://github.com/facebook/react-native/projects/15)。
+2020 年 5 月，Facebook 成为首家签署 [GAAD 承诺](https://diamond.la/GAADPledge/) 的公司，承诺将无障碍作为 React Native 开源项目的核心部分来推进。从那时起，Facebook 花费时间认真审查并记录了 React Native 中的无障碍差距。到目前为止，这些差距分析发现了 90 个问题，全部都已转化为 [GitHub issues](https://github.com/react/react-native/projects/15)。
 
 总体来看，我们发现 React Native 的 API 在无障碍支持方面表现良好。但同时也发现，许多核心组件尚未充分利用平台的无障碍 API，对某些平台特定功能的支持仍然缺失。
 
@@ -18,11 +18,11 @@ tags: [announcement]
 
 ### 你可以如何帮助：
 
-- 新贡献者应阅读 [贡献指南](https://github.com/facebook/react-native/blob/master/CONTRIBUTING.md)，并浏览 React Native GitHub 上的 46 个 [适合初学者的问题](https://github.com/facebook/react-native/issues?q=is%3Aopen+is%3Aissue+label%3A%22Good+first+issue%22+label%3AAccessibility)。
+- 新贡献者应阅读 [贡献指南](https://github.com/react/react-native/blob/master/CONTRIBUTING.md)，并浏览 React Native GitHub 上的 46 个 [适合初学者的问题](https://github.com/react/react-native/issues?q=is%3Aopen+is%3Aissue+label%3A%22Good+first+issue%22+label%3AAccessibility)。
 
-- 对需要更多投入的问题感兴趣的贡献者，可访问 [改进 React Native 无障碍项目页面](https://github.com/facebook/react-native/projects/15)，查看需要 React Native 知识的 GitHub issues。
+- 对需要更多投入的问题感兴趣的贡献者，可访问 [改进 React Native 无障碍项目页面](https://github.com/react/react-native/projects/15)，查看需要 React Native 知识的 GitHub issues。
 
-- 有意更新 React Native 文档以反映正在关闭的无障碍差距的技术写手，可以访问 [React Native 文档](https://github.com/facebook/react-native-website#-overview)。
+- 有意更新 React Native 文档以反映正在关闭的无障碍差距的技术写手，可以访问 [React Native 文档](https://github.com/react/react-native-website#-overview)。
 
 - 将此倡议分享给任何可能提供帮助的人！
 

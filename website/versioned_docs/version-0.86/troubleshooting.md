@@ -5,7 +5,7 @@ title: 故障排除
 
 import Tabs from '@theme/Tabs'; import TabItem from '@theme/TabItem'; import constants from '@site/core/TabsConstants';
 
-以下是你在设置 React Native 时可能遇到的一些常见问题。如果你遇到这里未列出的问题，请尝试在 [GitHub 上搜索该问题](https://github.com/facebook/react-native/issues/)。
+以下是你在设置 React Native 时可能遇到的一些常见问题。如果你遇到这里未列出的问题，请尝试在 [GitHub 上搜索该问题](https://github.com/react/react-native/issues/)。
 
 ### 端口已被占用
 
@@ -61,7 +61,7 @@ sudo chown -R $USER /usr/local/lib/node_modules
 
 ### React 缺少库
 
-如果你是手动将 React Native 添加到项目中的，请确保你已经包含了所有正在使用的相关依赖项，例如 `RCTText.xcodeproj`、`RCTImage.xcodeproj`。接下来，这些依赖项构建出的二进制文件必须链接到你的应用二进制文件中。请在 Xcode 项目设置中的 `Linked Frameworks and Binaries` 部分进行设置。更详细的步骤请见：[链接库](linking-libraries-ios.md#content)。
+如果你是手动将 React Native 添加到项目中的，请确保你已经包含了所有正在使用的相关依赖项，例如 `RCTText.xcodeproj`、`RCTImage.xcodeproj`。接下来，这些依赖项构建出的二进制文件必须链接到你的应用二进制文件中。请在 Xcode 项目设置中的 `Linked Frameworks and Binaries` 部分进行设置。更详细的步骤请见：[链接库](linking-libraries-ios.md)。
 
 如果你使用的是 CocoaPods，请确认你已经在 `Podfile` 中添加了 React 以及各个 subspec。例如，如果你使用了 `<Text />`、`<Image />` 和 `fetch()` API，你需要在 `Podfile` 中添加如下内容：
 
@@ -88,7 +88,7 @@ pod 'React', :path => '../node_modules/react-native', :subspecs => [
 
 ### 无可用传输
 
-React Native 为 WebSockets 实现了一个 polyfill。这些 [polyfill](https://github.com/facebook/react-native/blob/main/packages/react-native/Libraries/Core/InitializeCore.js) 会作为你通过 `import React from 'react'` 引入到应用中的 react-native 模块的一部分进行初始化。如果你加载了另一个需要 WebSockets 的模块，例如 [Firebase](https://github.com/facebook/react-native/issues/3645)，请确保在 react-native 之后再加载/require 它：
+React Native 为 WebSockets 实现了一个 polyfill。这些 [polyfill](https://github.com/react/react-native/blob/main/packages/react-native/Libraries/Core/InitializeCore.js) 会作为你通过 `import React from 'react'` 引入到应用中的 react-native 模块的一部分进行初始化。如果你加载了另一个需要 WebSockets 的模块，例如 [Firebase](https://github.com/react/react-native/issues/3645)，请确保在 react-native 之后再加载/require 它：
 
 ```
 import Firebase from 'firebase';

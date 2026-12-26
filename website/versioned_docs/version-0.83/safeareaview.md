@@ -50,5 +50,5 @@ export default App;
 继承自 [View 属性](view.md#props)。
 
 :::note
-由于该组件通过内边距实现其行为，应用于 `SafeAreaView` 的样式中的内边距规则将被忽略，并且可能因平台不同而导致不同结果。详情请参见 [#22211](https://github.com/facebook/react-native/issues/22211)。
+由于该组件通过内边距实现其行为，应用于 `SafeAreaView` 的样式中的内边距规则将被忽略，并且可能因平台不同而导致不同结果。详情请参见 [#22211](https://github.com/react/react-native/issues/22211)。
 :::

@@ -88,8 +88,8 @@ export default App;
 进度条是否显示不确定进度。注意，只有当 styleAttr 为 Horizontal 时此属性可设为 false，且需要一个 `progress` 值。
 
 | 类型               | 必填 |
-| ------------------ | ---- |
-| indeterminateType  | 否   |
+| ------- | -------- |
+| boolean | 否 |
 
 ---
 

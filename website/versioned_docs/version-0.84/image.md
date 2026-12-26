@@ -112,7 +112,7 @@ dependencies {
 ```
 
 :::note
-上述版本可能不会及时更新。请查看主仓库中的 [`packages/react-native/gradle/libs.versions.toml`](https://github.com/facebook/react-native/blob/main/packages/react-native/gradle/libs.versions.toml) 以确认特定标签版本中使用的 fresco 版本。
+上述版本可能不会及时更新。请查看主仓库中的 [`packages/react-native/gradle/libs.versions.toml`](https://github.com/react/react-native/blob/main/packages/react-native/gradle/libs.versions.toml) 以确认特定标签版本中使用的 fresco 版本。
 :::
 
 ---
@@ -432,8 +432,8 @@ dependencies {
 ### `style`
 
 | 类型                                                                                                                                                 |
-| ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [图片样式属性](image-style-props#props)、[布局属性](layout-props#props)、[阴影属性](shadow-props#props)、[变换](transforms#props) |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [图片样式属性](image-style-props#props)、[布局属性](layout-props#props)、[阴影属性](shadow-props#props)、[变换](transforms#transform) |
 
 ---
 

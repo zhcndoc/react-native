@@ -83,4 +83,4 @@ export default App;
 
 提供给 `PlatformColor` 函数的字符串值必须与应用运行的原生平台上存在的字符串相匹配。为了避免运行时错误，该函数应该包裹在平台检查中，可以通过 `Platform.OS === 'platform'` 或 `Platform.select()` 实现，如上例所示。
 
-> **注意：** 您可以在 [PlatformColorExample.js](https://github.com/facebook/react-native/blob/main/packages/rn-tester/js/examples/PlatformColor/PlatformColorExample.js) 中找到一个完整的示例，该示例演示了 `PlatformColor` 的正确、预期用法。
+> **注意：** 您可以在 [PlatformColorExample.js](https://github.com/react/react-native/blob/main/packages/rn-tester/js/examples/PlatformColor/PlatformColorExample.js) 中找到一个完整的示例，该示例演示了 `PlatformColor` 的正确、预期用法。

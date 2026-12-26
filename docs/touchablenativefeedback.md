@@ -1,10 +1,10 @@
 ---
 id: touchablenativefeedback
-title: TouchableNativeFeedback
+title: '🗑️ TouchableNativeFeedback'
 ---
 
-:::tip
-如果你正在寻找一种更全面、面向未来的方式来处理基于触摸的输入，请查看 [Pressable](pressable.md) API。
+:::warning[Deprecated]
+`TouchableNativeFeedback` 已弃用。请改用 [Pressable](pressable.md)。
 :::
 
 用于让视图正确响应触摸的包装器（仅限 Android）。在 Android 上，此组件使用原生状态 drawable 来显示触摸反馈。
@@ -99,16 +99,6 @@ export default App;
 设置为 true 时，将涟漪效果添加到视图前景而不是背景。如果你的某个子视图本身有背景，或者例如正在显示图片且不希望涟漪被其遮挡，这会很有用。
 
 请先检查 TouchableNativeFeedback.canUseNativeForeground()，因为这仅在 Android 6.0 及以上版本可用。如果你在旧版本上使用此功能，会收到警告并回退到 background。
-
-| 类型 |
-| ---- |
-| bool |
-
----
-
-### `hasTVPreferredFocus` <div className="label android">Android</div>
-
-TV 首选焦点（参见 View 组件的文档）。
 
 | 类型 |
 | ---- |

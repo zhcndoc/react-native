@@ -78,7 +78,7 @@ export default App;
 
 <ExperimentalAPIWarning />
 
-`experimental_backgroundImage` 提供了使用类似 Web 的语法绘制 [`linear-gradient()`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/gradient/linear-gradient)（[0.76.x+](https://github.com/facebook/react-native/blob/main/CHANGELOG-0.7x.md#v0760)）的能力。
+`experimental_backgroundImage` 提供了使用类似 Web 的语法绘制 [`linear-gradient()`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/gradient/linear-gradient)（[0.76.x+](https://github.com/react/react-native/blob/main/CHANGELOG-0.7x.md#v0760)）的能力。
 
 ```tsx
 // 简单用法：
@@ -92,7 +92,7 @@ export default App;
 
 更多复杂的使用示例可以在 RNTester 应用中找到（支持 `PlatformColor`）：
 
-- <a href={`https://github.com/facebook/react-native/blob/${getCoreBranchNameForCurrentVersion()}/packages/rn-tester/js/examples/LinearGradient/LinearGradientExample.js`}>LinearGradientExample.js</a>
+- <a href={`https://github.com/react/react-native/blob/${getCoreBranchNameForCurrentVersion()}/packages/rn-tester/js/examples/LinearGradient/LinearGradientExample.js`}>LinearGradientExample.js</a>
 
 | 类型                                                                                            |
 | ----------------------------------------------------------------------------------------------- |

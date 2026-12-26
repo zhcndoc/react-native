@@ -13,7 +13,7 @@ React Native 月度会议继续进行中！让我们看看各团队最近在忙�
 ### Callstack
 
 - 我们一直在完善 React Native CI。最重要的是，我们已从 Travis 迁移到 Circle，使 React Native 只保留一个统一的 CI 流程。
-- 我们组织了 [Hacktoberfest - React Native 版本](https://blog.callstack.io/announcing-hacktoberfest-7313ea5ccf4f)，与参与者一起尝试向开源项目提交大量 Pull Request。
+- 我们组织了 [Hacktoberfest - React Native 版本](https://www.callstack.com/blog/callstack-hacktoberfest)，与参与者一起尝试向开源项目提交大量 Pull Request。
 - 我们持续开发 [Haul](https://github.com/callstack/haul)。上个月我们发布了两个新版本，包括 webpack 3 支持。我们计划添加对 [CRNA](https://github.com/react-community/create-react-native-app) 和 [Expo](https://github.com/expo/expo) 的支持，并改进热模块替换（HMR）。我们的路线图已在 issue 跟踪器公开。如果你想建议改进或提供反馈，欢迎告诉我们！
 
 ### Expo
@@ -42,7 +42,7 @@ React Native 月度会议继续进行中！让我们看看各团队最近在忙�
       - border(Left|Right)Width → border(Start|End)Width
       - border(Left|Right)Color → border(Start|End)Color
   - 在 RTL 中，“left”和“right” 在 position、margin、padding 和 border 样式中的含义被交换。几个月内，我们将移除此行为，使“left”始终表示“左”，“right”始终表示“右”。此破坏性更改被隐藏在一个开关下。在 React Native 组件中使用 `I18nManager.swapLeftAndRightInRTL(false)` 以启用此改动。
-- 正在为我们的内部原生模块添加 [Flow](https://github.com/facebook/flow) 类型，并利用这些类型生成 Java 中的接口和 ObjC 中的协议，原生实现必须遵循这些协议。我们希望这些代码生成工具最早能在明年开源。
+- 正在为我们的内部原生模块添加 [Flow](https://github.com/meta/flow) 类型，并利用这些类型生成 Java 中的接口和 ObjC 中的协议，原生实现必须遵循这些协议。我们希望这些代码生成工具最早能在明年开源。
 
 ### Infinite Red
 

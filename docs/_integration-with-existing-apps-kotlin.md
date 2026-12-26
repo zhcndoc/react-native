@@ -64,6 +64,8 @@ yarn install
 
 ## 3. 将 React Native 添加到你的应用中
 
+<a id="configuring-gradle"></a>
+
 ### 配置 Gradle
 
 React Native 使用 React Native Gradle Plugin 来配置你的依赖项和项目设置。

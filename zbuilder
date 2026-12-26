@@ -8,11 +8,17 @@ RUN corepack enable yarn
 
 COPY . .
 
-RUN yarn install --frozen-lockfile
+RUN --mount=type=cache,id=rn-docs-v1,target=/usr/local/share/.cache/yarn \
+    yarn install --frozen-lockfile
 
 RUN NODE_OPTIONS=--max-old-space-size=8192 yarn build
 
 FROM ikxin/caddy:latest
+
+# Versioned posts such as react-native-0.89 are HTML pages, even with a dotted suffix.
+RUN sed -i '/^[[:space:]]*@asset {/a\            not file {path}.html {path}/index.html' /etc/caddy/Caddyfile \
+    && caddy fmt --overwrite /etc/caddy/Caddyfile \
+    && caddy validate --config /etc/caddy/Caddyfile
 
 COPY --from=builder /app/website/build /usr/share/caddy
 

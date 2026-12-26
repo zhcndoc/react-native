@@ -54,6 +54,8 @@ Google 现在期望应用支持[大屏设备的自适应布局](https://develope
 
 此变更不影响使用 Hermes 的应用。
 
+<a id="experimental-precompiled-ios-builds"></a>
+
 ### 试验性预编译的 iOS 构建
 
 React Native 0.81 引入了预编译的 iOS 构建，在以 React Native 为主要依赖的项目中，编译时间最高可缩短 10 倍。该功能由 Expo 和 Meta 合作开发，扩展了我们此前在 React Native 0.80 中推出的工作，[详情见此](https://reactnative.dev/blog/2025/06/12/react-native-0.80#experimental---react-native-ios-dependencies-are-now-prebuilt)。
@@ -120,13 +122,13 @@ target_compile_reactnative_options(myLibraryName PRIVATE)
 - 我们将若干类设为内部（internal）。这些类并非公共 API，不应被访问。我们已通知或提交补丁至受影响的库：
   - `com.facebook.react.fabric.mounting.MountingManager`
   - `com.facebook.react.views.text.TextLayoutManager`
-- 我们将 `textAlignVertical` 的[本地属性](https://github.com/facebook/react-native/blob/841866c35401ae05fa9c6a2a3e9b42714bbd291e/packages/react-native/ReactCommon/react/renderer/attributedstring/ParagraphAttributes.h#L83)从 `TextAttribute.h` 移至 `ParagraphAttribute.h`
+- 我们将 `textAlignVertical` 的[本地属性](https://github.com/react/react-native/blob/841866c35401ae05fa9c6a2a3e9b42714bbd291e/packages/react-native/ReactCommon/react/renderer/attributedstring/ParagraphAttributes.h#L83)从 `TextAttribute.h` 移至 `ParagraphAttribute.h`
   - `textAlignVertical` 属性仅影响最顶层的文本视图（段落视图），但历史上属于文本属性。为更准确体现平台限制，它已移至段落属性。
   - 该变更**不**影响 `<Text>` 组件的 JS API。
   - 仅当你实现了与 C++ Text API 交互的 Fabric 组件时才受影响。
   - 若受影响，请将代码中的 `TextAttributes.h` 替换为 `ParagraphAttribute.h`。
 
-完整破坏性变更请参阅 [0.81 版本 CHANGELOG](https://github.com/facebook/react-native/blob/main/CHANGELOG.md#v0810)。
+完整破坏性变更请参阅 [0.81 版本 CHANGELOG](https://github.com/react/react-native/blob/main/CHANGELOG.md#v0810)。
 
 ## 致谢
 

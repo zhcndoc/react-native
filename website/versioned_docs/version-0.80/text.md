@@ -603,6 +603,16 @@ responder 已从 `View` 中被移除。可能是在调用 `onResponderTerminatio
 
 ---
 
+### `onStartShouldSetResponder`
+
+如果 `Text` 元素希望在触摸开始时成为响应者，则返回 `true`。
+
+| 类型   |
+| --------------------------------------------------------- |
+| `md ({nativeEvent: [PressEvent](pressevent)}) => boolean` |
+
+---
+
 ### `onStartShouldSetResponderCapture`
 
 如果父级 `View` 想在触摸开始时阻止子级 `View` 成为 responder，它应当使用此处理器并返回 `true`。

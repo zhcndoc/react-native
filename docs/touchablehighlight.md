@@ -1,10 +1,10 @@
 ---
 id: touchablehighlight
-title: TouchableHighlight
+title: '🗑️ TouchableHighlight'
 ---
 
-:::tip
-如果你正在寻找一种更全面、面向未来的方式来处理基于触摸的输入，可以看看 [Pressable](pressable.md) API。
+:::warning[Deprecated]
+`TouchableHighlight` 已弃用。请改用 [Pressable](pressable.md)。
 :::
 
 用于让视图正确响应触摸的包装组件。按下时，被包装视图的透明度会降低，从而使底层颜色显示出来，让视图变暗或带有色调。
@@ -143,16 +143,6 @@ export default TouchableHighlightExample;
 | 类型               |
 | ------------------ |
 | [color](colors.md) |
-
----
-
-### `hasTVPreferredFocus` <div className="label ios">iOS</div>
-
-_(仅限 Apple TV)_ TV 首选焦点（参见 View 组件的文档）。
-
-| 类型 |
-| ---- |
-| bool |
 
 ---
 

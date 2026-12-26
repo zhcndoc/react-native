@@ -5,7 +5,7 @@ title: 故障排除
 
 import Tabs from '@theme/Tabs'; import TabItem from '@theme/TabItem'; import constants from '@site/core/TabsConstants';
 
-这是在设置 React Native 时可能遇到的一些常见问题。如果你遇到此处未列出的问题，请尝试 [在 GitHub 中搜索该问题](https://github.com/facebook/react-native/issues/)。
+这是在设置 React Native 时可能遇到的一些常见问题。如果你遇到此处未列出的问题，请尝试 [在 GitHub 中搜索该问题](https://github.com/react/react-native/issues/)。
 
 ### 端口已被占用
 
@@ -61,7 +61,7 @@ sudo chown -R $USER /usr/local/lib/node_modules
 
 ### 缺少 React 库
 
-如果你是手动将 React Native 添加到项目中，请确保你包含了所有使用的相关依赖项，例如 `RCTText.xcodeproj`、`RCTImage.xcodeproj`。接下来，这些依赖项构建的二进制文件必须链接到你的应用二进制文件。在 Xcode 项目设置中使用 `Linked Frameworks and Binaries` 部分。更详细的步骤在这里：[链接库](linking-libraries-ios.md#content)。
+如果你是手动将 React Native 添加到项目中，请确保你包含了所有使用的相关依赖项，例如 `RCTText.xcodeproj`、`RCTImage.xcodeproj`。接下来，这些依赖项构建的二进制文件必须链接到你的应用二进制文件。在 Xcode 项目设置中使用 `Linked Frameworks and Binaries` 部分。更详细的步骤在这里：[链接库](linking-libraries-ios.md)。
 
 如果你使用的是 CocoaPods，请验证你已将 React 连同 subspecs 一起添加到 `Podfile` 中。例如，如果你使用的是 `<Text />`、`<Image />` 和 `fetch()` API，你需要在 `Podfile` 中添加这些：
 
@@ -88,7 +88,7 @@ pod 'React', :path => '../node_modules/react-native', :subspecs => [
 
 ### 没有可用的传输方式
 
-React Native 实现了 WebSockets 的 polyfill。这些 [polyfills](https://github.com/facebook/react-native/blob/main/packages/react-native/Libraries/Core/InitializeCore.js) 作为你通过 `import React from 'react'` 包含在应用程序中的 react-native 模块的一部分进行初始化。如果你加载另一个需要 WebSockets 的模块，例如 [Firebase](https://github.com/facebook/react-native/issues/3645)，请确保在 react-native 之后加载/要求它：
+React Native 实现了 WebSockets 的 polyfill。这些 [polyfills](https://github.com/react/react-native/blob/main/packages/react-native/Libraries/Core/InitializeCore.js) 作为你通过 `import React from 'react'` 包含在应用程序中的 react-native 模块的一部分进行初始化。如果你加载另一个需要 WebSockets 的模块，例如 [Firebase](https://github.com/react/react-native/issues/3645)，请确保在 react-native 之后加载/要求它：
 
 ```
 import React from 'react';
@@ -104,11 +104,11 @@ Execution failed for task ':app:installDebug'.
   com.android.builder.testing.api.DeviceException: com.android.ddmlib.ShellCommandUnresponsiveException
 ```
 
-尝试在 `android/build.gradle` 中 [将你的 Gradle 版本降级到 1.2.3](https://github.com/facebook/react-native/issues/2720)。
+尝试在 `android/build.gradle` 中 [将你的 Gradle 版本降级到 1.2.3](https://github.com/react/react-native/issues/2720)。
 
 ## react-native init 挂起
 
-如果你遇到运行 `npx react-native init` 在你的系统上挂起的问题，请尝试在详细模式下再次运行它，并参考 [#2797](https://github.com/facebook/react-native/issues/2797) 了解常见原因：
+如果你遇到运行 `npx react-native init` 在你的系统上挂起的问题，请尝试在详细模式下再次运行它，并参考 [#2797](https://github.com/react/react-native/issues/2797) 了解常见原因：
 
 ```shell
 npx react-native init --verbose

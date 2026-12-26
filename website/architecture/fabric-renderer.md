@@ -5,7 +5,7 @@ title: Fabric
 
 Fabric 是 React Native 的全新渲染系统，是对传统渲染系统的概念性进化。其核心原则是将更多的渲染逻辑统一到 C++ 中，提升与[宿主平台](architecture-glossary.md#host-platform)的互操作性，并为 React Native 解锁新的功能。该项目始于 2018 年，在 2021 年，Facebook 应用中的 React Native 已经采用了这一新渲染器。
 
-本文档提供了[新渲染器](architecture-glossary.md#fabric-render)及其概念的概述。文中避免了具体平台细节，也未包含任何代码片段或指示。本文档涵盖了关键概念、动机、优势以及不同场景下渲染管线的概述。
+本文档提供了[新渲染器](architecture-glossary.md#fabric-renderer)及其概念的概述。文中避免了具体平台细节，也未包含任何代码片段或指示。本文档涵盖了关键概念、动机、优势以及不同场景下渲染管线的概述。
 
 ## 新渲染器的动机与优势
 

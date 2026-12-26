@@ -84,3 +84,10 @@ export default TextWithRefs;
   - [`getRootNode()`](https://developer.mozilla.org/en-US/docs/Web/API/Node/getRootNode)
     - ℹ️ 如果组件未挂载，将返回指向其自身的引用。
   - [`hasChildNodes()`](https://developer.mozilla.org/en-US/docs/Web/API/Node/hasChildNodes)
+
+继承自 [`EventTarget`](https://developer.mozilla.org/en-US/docs/Web/API/EventTarget)：
+
+- 方法
+  - [`addEventListener()`](https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener)
+  - [`removeEventListener()`](https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/removeEventListener)
+  - [`dispatchEvent()`](https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/dispatchEvent)

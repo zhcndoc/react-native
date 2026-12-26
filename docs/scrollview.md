@@ -174,7 +174,7 @@ export default App;
 
 ### `contentContainerStyle`
 
-这些样式将应用于包裹所有子视图的滚动视图内容容器。示例：
+应用于包裹所有子视图的内容容器的样式。示例：
 
 ```
 return (
@@ -188,6 +188,13 @@ const styles = StyleSheet.create({
   }
 });
 ```
+
+**与 `contentInsetAdjustmentBehavior` 的交互（iOS）**
+
+通常可以使用 `contentContainerStyle` 让内容项与屏幕边缘或滚动指示器保持一定距离。设置了 [`contentInsetAdjustmentBehavior`](#contentinsetadjustmentbehavior-ios)（推荐）之后，`padding` 的应用方式与普通 `<View>` 略有不同：
+
+- **像素值：**如果某条边有安全区域内缩量，就使用 `padding` 与内缩量中**较大的值**。没有内缩量的边（例如位于标题栏下方的滚动视图的上边缘）会保留完整的 `padding`。
+- **百分比值：**在垂直于滚动轴的方向上，直接使用 `padding` 代替安全区域内缩量。在沿滚动轴的方向上，安全区域内缩量仍然生效，`padding` 会在此基础上叠加。
 
 | 类型                          |
 | ----------------------------- |
@@ -207,7 +214,12 @@ const styles = StyleSheet.create({
 
 ### `contentInsetAdjustmentBehavior` <div className="label ios">iOS</div>
 
-此属性指定安全区域 inset 如何用于修改滚动视图的内容区域。适用于 iOS 11 及更高版本。
+安全区域内缩量如何调整滚动视图的内容区域。
+
+- **沿滚动轴方向**，这些内缩量会变成内容内缩量，使内容能滚动到状态栏或主屏幕指示器等系统 UI 的下方。
+- **垂直于滚动轴的方向**，除了 `'never'` 之外的所有取值都会按内缩量为内容容器添加内边距，让内容避开系统 UI，例如 iPhone Duo 上的侧栏或横屏时的摄像头开孔。容器背景和滚动指示器仍然会延伸到屏幕边缘。
+
+在每条边上，[`contentContainerStyle`](#contentcontainerstyle) 设置的内边距都计入内缩量，因此内容与边缘的距离取两者中较大的值。
 
 | 类型                                                           | 默认值    |
 | -------------------------------------------------------------- | --------- |

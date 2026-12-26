@@ -32,7 +32,7 @@ React Native 定期发布稳定版本。
 
 破坏性变更对每个人都不方便，我们正试图将它们减少到最低限度。我们在每个稳定版本中发布的所有破坏性变更将在以下位置突出显示：
 
-- [React Native 变更日志](https://github.com/facebook/react-native/blob/main/CHANGELOG.md) 的 _Breaking_ 和 _Removed_ 部分
+- [React Native 变更日志](https://github.com/react/react-native/blob/main/CHANGELOG.md) 的 _Breaking_ 和 _Removed_ 部分
 - 每个发布博客文章的 _Breaking Changes_ 部分
 
 对于每个破坏性变更，我们致力于解释其背后的原因，如果可能提供替代 API，并尽量减少对最终用户的影响。
@@ -102,7 +102,7 @@ React Native 依赖一个蓬勃发展的开源社区来提交错误报告、开�
 
 ### nightly
 
-我们还发布 `nightly` 发布渠道。Nightly 版本每天从 [facebook/react-native](https://github.com/facebook/react-native) 的 `main` 分支发布。Nightly 版本被视为 React Native 的不稳定版本，不建议用于生产环境。
+我们还发布 `nightly` 发布渠道。Nightly 版本每天从 [facebook/react-native](https://github.com/react/react-native) 的 `main` 分支发布。Nightly 版本被视为 React Native 的不稳定版本，不建议用于生产环境。
 
 Nightly 版本遵循版本控制方案 `0.80.0-nightly-<DATE>-<SHA>`，其中 `<DATE>` 是 nightly 的日期，`<SHA>` 是用于发布此 nightly 的提交的 SHA。
 

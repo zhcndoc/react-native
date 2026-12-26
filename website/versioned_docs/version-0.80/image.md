@@ -109,7 +109,7 @@ dependencies {
 }
 ```
 
-> 注意：上面列出的版本可能未及时更新。请查看主仓库中的 [`packages/react-native/gradle/libs.versions.toml`](https://github.com/facebook/react-native/blob/main/packages/react-native/gradle/libs.versions.toml) 以查看特定标记版本中使用的 fresco 版本。
+> 注意：上面列出的版本可能未及时更新。请查看主仓库中的 [`packages/react-native/gradle/libs.versions.toml`](https://github.com/react/react-native/blob/main/packages/react-native/gradle/libs.versions.toml) 以查看特定标记版本中使用的 fresco 版本。
 
 ---
 
@@ -427,8 +427,8 @@ blurRadius：添加到图像的模糊滤镜的模糊半径。
 ### `style`
 
 | Type                                                                                                                                                 |
-| ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [Image 样式属性](image-style-props#props), [布局属性](layout-props#props), [阴影属性](shadow-props#props), [变换](transforms#props) |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Image 样式属性](image-style-props#props), [布局属性](layout-props#props), [阴影属性](shadow-props#props), [变换](transforms#transform) |
 
 ---
 

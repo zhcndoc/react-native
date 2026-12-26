@@ -10,6 +10,8 @@
 - **遗留原生组件** - 运行在旧 React Native 架构上的组件。
 - **遗留原生模块** - 运行在旧 React Native 架构上的模块。
 
+<a id="ii-codegen-typings"></a>
+
 ## II. Codegen 类型
 
 您可以使用下表作为参考，了解支持哪些类型以及它们在每个平台中的映射关系：

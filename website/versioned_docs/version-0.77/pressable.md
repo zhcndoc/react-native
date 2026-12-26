@@ -38,7 +38,7 @@ Pressable 是一个核心组件包装器，可以检测其任何定义子元素�
   </figcaption>
 </figure>
 
-> `Pressable` 使用 React Native 的 `Pressability` API。有关 Pressability 的状态机流程及其工作原理的更多信息，请查看 [Pressability](https://github.com/facebook/react-native/blob/main/packages/react-native/Libraries/Pressability/Pressability.js#L350) 的实现。
+> `Pressable` 使用 React Native 的 `Pressability` API。有关 Pressability 的状态机流程及其工作原理的更多信息，请查看 [Pressability](https://github.com/react/react-native/blob/main/packages/react-native/Libraries/Pressability/Pressability.js#L350) 的实现。
 
 ## 示例
 

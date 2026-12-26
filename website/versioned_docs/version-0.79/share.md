@@ -109,9 +109,9 @@ static share(content: ShareContent, options?: ShareOptions);
 **属性：**
 
 | 名称                                                         | 类型   | 描述                                                                                                                                                                                                                                                                                                                                                                                  |
-| ------------------------------------------------------------ | ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| content <div className="label basic required">必需</div> | object | `message` - 要分享的消息<br/>`url` - 要分享的 URL <div className="label ios">iOS</div><br/>`title` - 消息的标题 <div className="label android">Android</div><hr/>`url` 和 `message` 至少需要提供其中一个。                                                                                                                                                          |
-| options                                                      | object | `dialogTitle` <div className="label android">Android</div><br/>`excludedActivityTypes` <div className="label ios">iOS</div><br/>`subject` - 通过电子邮件分享的主题 <div className="label ios">iOS</div><br/>`tintColor` <div className="label ios">iOS</div><br/>`anchor` - 操作表应锚定到的节点（用于 iPad） <div className="label ios">iOS</div> |
+| ------------------------------------------------------------ | ---------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| content <div className="label basic required">必填</div> | [ShareContent](share#sharecontent) | `message` - 要分享的消息<br/>`url` - 要分享的 URL <div className="label ios">iOS</div><br/>`title` - 消息标题 <div className="label android">Android</div><hr/>`url` 和 `message` 至少需要提供一项。 |
+| options | [ShareOptions](share#shareoptions) | `dialogTitle` <div className="label android">Android</div><br/>`excludedActivityTypes` <div className="label ios">iOS</div><br/>`subject` - 通过电子邮件分享时的主题 <div className="label ios">iOS</div><br/>`tintColor` <div className="label ios">iOS</div><br/>`anchor` - 操作表应锚定到的节点（用于 iPad） <div className="label ios">iOS</div> |
 
 ---
 
@@ -134,3 +134,47 @@ static dismissedAction: 'dismissedAction';
 ```
 
 对话框已被关闭。
+
+## 类型定义
+
+### ShareContent
+
+此对象有两种形式，一种是 `message` 必填、`url` 可选，另一种是 `url` 必填、`message` 可选。
+
+| 类型 |
+| ------ |
+| object |
+
+**`message` 必填时的属性：**
+
+| 名称 | 类型 |
+| ------------------------------------------------------------ | ------ |
+| message <div className="label basic required">必填</div> | string |
+| title                                                        | string |
+| url                                                          | string |
+
+**`url` 必填时的属性：**
+
+| 名称 | 类型 |
+| -------------------------------------------------------- | ------ |
+| message                                                  | string |
+| title                                                    | string |
+| url <div className="label basic required">必填</div> | string |
+
+---
+
+### ShareOptions
+
+| 类型 |
+| ------ |
+| object |
+
+**属性：**
+
+| 名称 | 类型 |
+| --------------------- | ---------------- |
+| dialogTitle           | string           |
+| excludedActivityTypes | 字符串数组 |
+| tintColor | [颜色](colors) |
+| subject               | string           |
+| anchor                | number           |

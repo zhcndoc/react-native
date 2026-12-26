@@ -1,10 +1,10 @@
 ---
 id: touchableopacity
-title: TouchableOpacity
+title: '🗑️ TouchableOpacity'
 ---
 
-:::tip
-如果你正在寻找一种更全面、面向未来的方式来处理基于触摸的输入，可以查看 [Pressable](pressable.md) API。
+:::warning[Deprecated]
+`TouchableOpacity` 已弃用。请改用 [Pressable](pressable.md)。
 :::
 
 一个用于让视图对触摸正确响应的包装器。按下时，被包装视图的透明度会降低，从而变暗。
@@ -83,16 +83,6 @@ export default App;
 | 类型   |
 | ------ |
 | number |
-
----
-
-### `hasTVPreferredFocus` <div className="label ios">iOS</div>
-
-_(仅 Apple TV)_ TV 首选焦点（参见 View 组件文档）。
-
-| 类型 |
-| ---- |
-| bool |
 
 ---
 

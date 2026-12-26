@@ -1,4 +1,4 @@
-我会严格保留原始 Markdown 结构，只翻译可见文本与注释，代码标识符和属性值保持不变。现在直接开始转换。---
+---
 id: text
 title: Text
 ---
@@ -361,6 +361,18 @@ React Native 仍然具有样式继承的概念，但仅限于文本子树。在�
 表示可展开元素当前是展开还是折叠状态。
 
 | 类型    | 默认值 |
+| ------- | ------- |
+| boolean | false   |
+
+---
+
+### `aria-hidden`
+
+指示是否对辅助技术隐藏此元素。
+
+例如，在包含同级视图 `A` 和 `B` 的窗口中，如果将视图 `B` 的 `aria-hidden` 设为 `true`，VoiceOver 就会忽略 `B` 元素及其子元素。
+
+| 类型    | 默认值 |
 | ------- | ------ |
 | boolean | false  |
 
@@ -600,6 +612,16 @@ responder 已从 `View` 中被移走。可能是在调用 `onResponderTerminatio
 某个其他 `View` 想要成为 responder，并请求此 `View` 释放其 responder。返回 `true` 允许释放。
 
 | 类型                                                      |
+| --------------------------------------------------------- |
+| `md ({nativeEvent: [PressEvent](pressevent)}) => boolean` |
+
+---
+
+### `onStartShouldSetResponder`
+
+如果 `Text` 元素希望在触摸开始时成为响应者，则返回 `true`。
+
+| 类型   |
 | --------------------------------------------------------- |
 | `md ({nativeEvent: [PressEvent](pressevent)}) => boolean` |
 

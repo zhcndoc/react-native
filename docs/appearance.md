@@ -18,21 +18,21 @@ import {Appearance} from 'react-native';
 <TabItem value="web">
 
 :::info
-`Appearance` API 的灵感来自 W3C 的 [Media Queries 草案](https://drafts.csswg.org/mediaqueries-5/)。配色方案偏好是参照 [`prefers-color-scheme` CSS 媒体特性](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-color-scheme) 建模的。
+`Appearance` API 的灵感来自 W3C 的 [Media Queries 草案](https://drafts.csswg.org/mediaqueries-5/)。配色方案偏好是参照 [`prefers-color-scheme` CSS 媒体特性](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-color-scheme) 建模的。
 :::
 
 </TabItem>
 <TabItem value="android">
 
 :::info
-在 Android 10（API 级别 29）及更高版本设备上，配色方案偏好将映射为用户的浅色或 [深色主题](https://developer.android.com/guide/topics/ui/look-and-feel/darktheme) 偏好。
+在 Android 10（API 级别 29）及更高版本设备上，配色方案偏好将映射为用户的浅色或 [深色主题](https://developer.android.com/develop/ui/views/theming/darktheme) 偏好。
 :::
 
 </TabItem>
 <TabItem value="ios">
 
 :::info
-在 iOS 13 及更高版本设备上，配色方案偏好将映射为用户的浅色或 [深色模式](https://developer.apple.com/design/human-interface-guidelines/ios/visual-design/dark-mode/) 偏好。
+在 iOS 13 及更高版本设备上，配色方案偏好将映射为用户的浅色或 [深色模式](https://developer.apple.com/design/human-interface-guidelines/dark-mode) 偏好。
 :::
 
 :::note
@@ -126,3 +126,5 @@ static addChangeListener(
 ```
 
 添加一个事件处理程序，当外观偏好发生变化时触发。在 iOS 和 Android 上，回调中的 `colorScheme` 值始终为 `'light'` 或 `'dark'`。
+
+返回一个 [`EventSubscription`](eventsubscription)。

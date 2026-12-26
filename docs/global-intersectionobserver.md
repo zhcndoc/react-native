@@ -42,6 +42,7 @@ new IntersectionObserver(callback, options?)
 | -------------------- | -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `root`               | [Element](element-nodes) \| null | 目标元素的祖先元素，其边界矩形将被视为视口。如果未指定或为 `null`，则默认为根视口。                                              |
 | `rootMargin`         | string                           | 一个字符串，用于指定在计算交集时添加到根边界框的一组偏移量。默认为 `"0px 0px 0px 0px"`。                                                                      |
+| `scrollMargin` | string | 一个字符串，指定计算交集时要添加到根元素和目标元素之间每个滚动容器的裁剪框上的一组偏移量。默认为 `"0px 0px 0px 0px"`。 |
 | `threshold`          | number \| number[]               | 单个数字或介于 0.0 和 1.0 之间的数字数组，用于指定观察目标的交叉区域与总边界框面积的比率。如果未设置 `rnRootThreshold`，默认为 `[0]`。 |
 | `rnRootThreshold` ⚠️ | number \| number[]               | **React Native 特定。** 单个数字或介于 0.0 和 1.0 之间的数字数组，用于指定交叉区域与总根区域的比率。                                                     |
 
@@ -72,6 +73,12 @@ new IntersectionObserver(callback, options?)
 ```ts
 get rnRootThresholds(): ReadonlyArray<number> | null;
 ```
+
+### `scrollMargin`
+
+请参阅 [MDN 文档](https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserver/scrollMargin)。
+
+计算交集时，应用于根元素和目标元素之间每个滚动容器裁剪框的偏移矩形。与 `rootMargin` 不同，它不会改变根元素的边界框，因此也不会影响报告的 `rootBounds`。
 
 ### `thresholds`
 

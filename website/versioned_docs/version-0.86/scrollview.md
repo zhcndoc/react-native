@@ -74,7 +74,7 @@ export default App;
 
 ### `StickyHeaderComponent`
 
-一个 React 组件，用于渲染粘性头部，应与 `stickyHeaderIndices` 一起使用。如果你的粘性头部使用了自定义变换，你可能需要设置此组件，例如当你希望列表拥有一个可动画且可隐藏的头部时。如果未提供该组件，将使用默认的 [`ScrollViewStickyHeader`](https://github.com/facebook/react-native/blob/main/packages/react-native/Libraries/Components/ScrollView/ScrollViewStickyHeader.js) 组件。
+一个 React 组件，用于渲染粘性头部，应与 `stickyHeaderIndices` 一起使用。如果你的粘性头部使用了自定义变换，你可能需要设置此组件，例如当你希望列表拥有一个可动画且可隐藏的头部时。如果未提供该组件，将使用默认的 [`ScrollViewStickyHeader`](https://github.com/react/react-native/blob/main/packages/react-native/Libraries/Components/ScrollView/ScrollViewStickyHeader.js) 组件。
 
 | Type               |
 | ------------------ |

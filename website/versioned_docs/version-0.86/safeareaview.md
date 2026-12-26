@@ -50,5 +50,5 @@ export default App;
 继承 [View Props](view.md#props)。
 
 :::note
-由于该组件使用内边距来实现其行为，因此应用到 `SafeAreaView` 的样式中的 padding 规则会被忽略，并且可能会因平台不同而导致不同的结果。详情请参见 [#22211](https://github.com/facebook/react-native/issues/22211)。
+由于该组件使用内边距来实现其行为，因此应用到 `SafeAreaView` 的样式中的 padding 规则会被忽略，并且可能会因平台不同而导致不同的结果。详情请参见 [#22211](https://github.com/react/react-native/issues/22211)。
 :::

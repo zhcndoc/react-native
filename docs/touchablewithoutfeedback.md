@@ -1,10 +1,10 @@
 ---
 id: touchablewithoutfeedback
-title: TouchableWithoutFeedback
+title: '🗑️ TouchableWithoutFeedback'
 ---
 
-:::tip
-如果你在寻找一种更全面、面向未来的方式来处理基于触摸的输入，可以查看 [Pressable](pressable.md) API。
+:::warning[Deprecated]
+`TouchableWithoutFeedback` 已弃用。请改用 [Pressable](pressable.md)。
 :::
 
 除非你有非常充分的理由，否则不要使用。所有响应按压的元素在被触摸时都应有视觉反馈。
@@ -120,7 +120,7 @@ export default TouchableWithoutFeedbackExample;
 
 ### `accessibilityLanguage` <div className="label ios">iOS</div>
 
-指示当用户与该元素交互时，屏幕阅读器应使用的语言。它应遵循 [BCP 47 规范](https://www.rfc-editor.org/info/bcp47)。
+指示当用户与该元素交互时，屏幕阅读器应使用的语言。它应遵循 [BCP 47 规范](https://www.rfc-editor.org/info/bcp47/)。
 
 有关更多信息，请参阅 [iOS `accessibilityLanguage` 文档](https://developer.apple.com/documentation/objectivec/nsobject/1615192-accessibilitylanguage)。
 
@@ -300,7 +300,7 @@ export default TouchableWithoutFeedbackExample;
 
 ### `onAccessibilityAction`
 
-当用户执行辅助功能操作时调用。此函数唯一的参数是一个事件，其中包含要执行的操作名称。
+用户执行无障碍操作时调用。事件中包含操作名称。对于 Android 的 `setProgress` 操作，事件还可能包含请求设置的数值。
 
 有关更多信息，请参阅 [辅助功能指南](accessibility.md#accessibility-actions)。
 

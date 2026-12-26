@@ -121,6 +121,8 @@ static NSString *const RCTNativeLocalStorageKey = @"local-storage";
 
 - 你可以使用 Xcode 跳转到 Codegen `@protocol NativeLocalStorageSpec`。你也可以使用 Xcode 为你生成存根。
 
+<a id="register-the-native-module-in-your-app"></a>
+
 ## 在你的应用中注册原生模块
 
 最后一步是更新 `package.json`，以告知 React Native 原生模块的 JS 规范与原生代码中这些规范的具体实现之间的链接。

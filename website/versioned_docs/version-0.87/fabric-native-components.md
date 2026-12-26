@@ -115,7 +115,7 @@ export default (codegenNativeComponent<NativeProps>(
 - `NativeProps` 定义了我们可以在 component 上设置的 props。
 - `codegenNativeComponent` 语句允许我们为 custom component 生成代码，并定义用于匹配 native implementations 的 component 名称。
 
-与 Native Modules 一样，你可以在 `specs/` 目录中拥有多个规范文件。有关可以使用的类型，以及这些类型映射到的平台类型的更多信息，请参阅[附录](appendix.md#codegen-typings)。
+与 Native Modules 一样，你可以在 `specs/` 目录中拥有多个规范文件。有关可以使用的类型，以及这些类型映射到的平台类型的更多信息，请参阅[附录](appendix.md#ii-codegen-typings)。
 
 ## 2. 配置 Codegen 运行
 

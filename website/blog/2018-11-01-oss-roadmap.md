@@ -61,4 +61,4 @@ React Native 是[GitHub 上贡献者数量最多的开源项目之一](https://o
 
 ## 时间表
 
-我们计划在未来一年左右陆续完成这些项目。其中一些工作已在进行中，比如[JSI 已经开源](https://github.com/facebook/react-native/compare/e337bcafb0b017311c37f2dbc24e5a757af0a205...8427f64e06456f171f9df0316c6ca40613de7a20)。另一些工作会需要更长时间完成，比如缩小代码表面。我们会尽力及时向社区通报进展。请加入我们的[讨论与提案](https://github.com/react-native-community/discussions-and-proposals)仓库，这是 React Native 社区发起的一个项目，促成了本路线图中提及的多个计划。
+我们计划在未来一年左右陆续完成这些项目。其中一些工作已在进行中，比如[JSI 已经开源](https://github.com/react/react-native/compare/e337bcafb0b017311c37f2dbc24e5a757af0a205...8427f64e06456f171f9df0316c6ca40613de7a20)。另一些工作会需要更长时间完成，比如缩小代码表面。我们会尽力及时向社区通报进展。请加入我们的[讨论与提案](https://github.com/react-native-community/discussions-and-proposals)仓库，这是 React Native 社区发起的一个项目，促成了本路线图中提及的多个计划。

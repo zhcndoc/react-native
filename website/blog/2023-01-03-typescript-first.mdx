@@ -39,7 +39,7 @@ npx react-native init My71App --version 0.71.0
 
 将 TS 类型与 React Native 源码共置后，可见性和所有权提升。我们的团队正积极开发工具，保证 Flow 与 TS 之间的类型同步。
 
-此变化也删除了 React Native 用户需管理的一个依赖。升级到 0.71 或更高版本时，可以删除 `@types/react-native` 依赖。[请参阅新应用模板，了解如何设置 TypeScript 支持。](https://github.com/facebook/react-native/blob/main/template/tsconfig.json)
+此变化也删除了 React Native 用户需管理的一个依赖。升级到 0.71 或更高版本时，可以删除 `@types/react-native` 依赖。[请参阅新应用模板，了解如何设置 TypeScript 支持。](https://github.com/react/react-native/blob/main/template/tsconfig.json)
 
 我们计划在 0.73 及以后版本弃用 `@types/react-native`。具体来说：
 
@@ -66,19 +66,19 @@ npx react-native init My71App --version 0.71.0
 
 #### 依赖 `@types/react-native` 的 TypeScript 声明维护者
 
-请查看 [0.71 引入的重大变更](https://github.com/facebook/react-native/blob/main/CHANGELOG.md)，确认是否准备好迁移。
+请查看 [0.71 引入的重大变更](https://github.com/react/react-native/blob/main/CHANGELOG.md)，确认是否准备好迁移。
 
 ### 如果我使用 Flow 怎么办？
 
 Flow 用户仍可对 0.71+ 的应用进行类型检查，但模板中已不再内置相关配置逻辑。
 
-此前，Flow 用户通过合并新应用模板中的 `.flowconfig` 并手动更新 `flow-bin` 来升级 React Native 的 Flow 类型。新应用模板中已无 `.flowconfig`，但 [React Native 仓库中依然保留了一个](https://github.com/facebook/react-native/blob/main/.flowconfig)，可以用作你应用的基础。
+此前，Flow 用户通过合并新应用模板中的 `.flowconfig` 并手动更新 `flow-bin` 来升级 React Native 的 Flow 类型。新应用模板中已无 `.flowconfig`，但 [React Native 仓库中依然保留了一个](https://github.com/react/react-native/blob/main/.flowconfig)，可以用作你应用的基础。
 
-如果需要用 Flow 启动新 React Native 应用，可参考 [0.70 的新应用模板](https://github.com/facebook/react-native/tree/0.70-stable/template)。
+如果需要用 Flow 启动新 React Native 应用，可参考 [0.70 的新应用模板](https://github.com/react/react-native/tree/0.70-stable/template)。
 
 ### 如果我发现 TypeScript 声明有错误怎么办？
 
-无论你使用内置 TS 类型还是 `@types/react-native`，如果发现错误，请提交 PR 至 [React Native](https://github.com/facebook/react-native) 和 [DefinitelyTyped](https://github.com/DefinitelyTyped/DefinitelyTyped) 仓库。如果不知道如何修复，请在 React Native 仓库开启 issue，并在 issue 中提及 [@lunaleaps](https://github.com/lunaleaps)。
+无论你使用内置 TS 类型还是 `@types/react-native`，如果发现错误，请提交 PR 至 [React Native](https://github.com/react/react-native) 和 [DefinitelyTyped](https://github.com/DefinitelyTyped/DefinitelyTyped) 仓库。如果不知道如何修复，请在 React Native 仓库开启 issue，并在 issue 中提及 [@lunaleaps](https://github.com/lunaleaps)。
 
 ## 文档以 TypeScript 优先
 

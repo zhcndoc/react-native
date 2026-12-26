@@ -188,7 +188,7 @@ export default App;
 </Tabs>
 
 :::info
-默认情况下，iOS 9.0 或更高版本会强制启用 App Transport Security（ATS）。ATS 要求任何 HTTP 连接都必须使用 HTTPS。如果你需要从明文 URL（以 `http` 开头的 URL）获取内容，首先需要[添加一个 ATS 例外](integration-with-existing-apps.md#test-your-integration)。如果你提前知道需要访问哪些域名，最安全的做法是仅为这些域名添加例外；如果直到运行时才知道这些域名，你可以[完全禁用 ATS](publishing-to-app-store.md#1-enable-app-transport-security)。但请注意，从 2017 年 1 月起，[苹果 App Store 审核将要求对禁用 ATS 提供合理说明](https://forums.developer.apple.com/thread/48979)。更多信息请参阅 [Apple 的文档](https://developer.apple.com/library/ios/documentation/General/Reference/InfoPlistKeyReference/Articles/CocoaKeys.html#//apple_ref/doc/uid/TP40009251-SW33)。
+默认情况下，iOS 强制执行应用传输安全（ATS）策略，要求所有 HTTP 连接使用 HTTPS。如果需要从明文 URL（以 `http` 开头）获取数据，必须在 `Info.plist` 文件中通过 [`NSAppTransportSecurity`](https://developer.apple.com/documentation/bundleresources/information_property_list/nsapptransportsecurity) 配置 ATS 例外。建议仅使用 `NSExceptionDomains` 为特定域名添加例外，避免全局禁用 ATS（`NSAllowsArbitraryLoads`），因为 Apple 的 App Store 审核要求说明禁用 ATS 的理由。详情请参阅 Apple 的[防止不安全的网络连接](https://developer.apple.com/documentation/security/preventing_insecure_network_connections)文档。
 :::
 
 :::tip
@@ -254,11 +254,41 @@ ws.onclose = e => {
 以下选项目前在 `fetch` 中无法正常工作
 
 - `redirect:manual`
-- `credentials:omit`
 
 * 在 Android 上，名称相同的请求头最终只会保留最新的一个。临时解决方案请参阅：https://github.com/react/react-native/issues/18837#issuecomment-398779994。
 * 基于 Cookie 的身份验证目前不稳定。你可以在此查看已报告的问题：https://github.com/react/react-native/issues/23185
 * 至少在 iOS 上，通过 `302` 重定向时，如果存在 `Set-Cookie` 请求头，Cookie 将无法正确设置。由于无法手动处理重定向，如果重定向由会话过期导致，可能会造成无限请求。
+
+## 在 Android 上使用 OkHttp 5
+
+从 React Native 0.89.1 开始，你可以将 OkHttp 5 添加到 `android/app/build.gradle`，在 Android 应用中使用它：
+
+```groovy
+// android/app/build.gradle
+dependencies {
+  implementation("com.squareup.okhttp3:okhttp:5.5.1")
+}
+```
+
+如果应用或某个依赖库使用了 `JavaNetCookieJar` 或 `JavaNetAuthenticator`，还需要添加相同版本的 `okhttp-urlconnection`：
+
+```groovy
+// android/app/build.gradle
+dependencies {
+  implementation("com.squareup.okhttp3:okhttp-urlconnection:5.5.1")
+}
+```
+
+`react-android` 依赖 OkHttp 4 版的 `okhttp-urlconnection`，React Native 并未使用它，而且该版本与 OkHttp 5 不兼容。如果想从应用中移除它，可以在 `react-android` 以及其他引入它的依赖中将其排除：
+
+```groovy
+// android/app/build.gradle
+dependencies {
+  implementation("com.facebook.react:react-android") {
+    exclude group: "com.squareup.okhttp3", module: "okhttp-urlconnection"
+  }
+}
+```
 
 ## 在 iOS 上配置 NSURLSession
 

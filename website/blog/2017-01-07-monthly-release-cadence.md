@@ -14,13 +14,13 @@ tags: [announcement]
 
 ### 现在改为每月发布
 
-我们很高兴宣布新的每月发布节奏，以及 2016 年 12 月发布的版本 `v0.40`，该版本已经稳定了整整一个月，现在可以采用了。（只需要确保[在 iOS 上更新你原生模块的头文件](https://github.com/facebook/react-native/releases/tag/v0.40.0)）。
+我们很高兴宣布新的每月发布节奏，以及 2016 年 12 月发布的版本 `v0.40`，该版本已经稳定了整整一个月，现在可以采用了。（只需要确保[在 iOS 上更新你原生模块的头文件](https://github.com/react/react-native/releases/tag/v0.40.0)）。
 
 虽然发布时间可能会有几天的浮动以避免周末或处理不可预见的问题，但你现在可以期待每个月的第一个工作日可用发布版本，并在月底正式发布。
 
 ### 使用当月版本获得最佳支持
 
-1 月的候选版本已准备好试用，你可以[在这里查看有哪些新内容](https://github.com/facebook/react-native/releases/tag/v0.41.0-rc.0)。
+1 月的候选版本已准备好试用，你可以[在这里查看有哪些新内容](https://github.com/react/react-native/releases/tag/v0.41.0-rc.0)。
 
 为了了解即将到来的变更并给 React Native 贡献者提供更好的反馈，尽可能总是使用当月的候选版本。到每个月月底正式版本发布时，包含的变更已经在 Facebook 生产环境应用中运行超过两周。
 

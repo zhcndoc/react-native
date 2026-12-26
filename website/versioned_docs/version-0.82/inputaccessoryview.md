@@ -60,7 +60,7 @@ const styles = StyleSheet.create({
 export default App;
 ```
 
-此组件还可用于创建粘性文本输入框（即固定在键盘顶部的文本输入框）。要做到这一点，请用 `InputAccessoryView` 组件包裹一个 `TextInput`，并且不要设置 `nativeID`。示例请查看 [InputAccessoryViewExample.js](https://github.com/facebook/react-native/blob/main/packages/rn-tester/js/examples/InputAccessoryView/InputAccessoryViewExample.js)。
+此组件还可用于创建粘性文本输入框（即固定在键盘顶部的文本输入框）。要做到这一点，请用 `InputAccessoryView` 组件包裹一个 `TextInput`，并且不要设置 `nativeID`。示例请查看 [InputAccessoryViewExample.js](https://github.com/react/react-native/blob/main/packages/rn-tester/js/examples/InputAccessoryView/InputAccessoryViewExample.js)。
 
 ---
 
@@ -94,5 +94,5 @@ export default App;
 
 # 已知问题
 
-- [react-native#18997](https://github.com/facebook/react-native/issues/18997)：不支持多行 `TextInput`
-- [react-native#20157](https://github.com/facebook/react-native/issues/20157)：不能与底部标签栏一起使用
+- [react-native#18997](https://github.com/react/react-native/issues/18997)：不支持多行 `TextInput`
+- [react-native#20157](https://github.com/react/react-native/issues/20157)：不能与底部标签栏一起使用
